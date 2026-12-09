@@ -75,6 +75,8 @@ input[type=range]{width:360px;height:40px;accent-color:var(--bat)}
 .life3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:28px;line-height:1.5;text-align:center;margin-top:14px}
 .emo{display:block;font-size:100px;line-height:1.35}
 .bad{color:#D0263A}
+.why{display:none;margin-top:14px;font-size:28px;line-height:1.5;background:#FFF4D6;border-left:10px solid #F2B705;border-radius:10px;padding:10px 18px}
+.q:has(.opt.right) .why{display:block}
 </style>
 </head>
 <body>
@@ -259,29 +261,7 @@ input[type=range]{width:360px;height:40px;accent-color:var(--bat)}
 <!-- 8 測驗一 -->
 <section class="slide" data-steps="2">
   <div class="tag">光的反射與作用力｜小測驗</div>
-  <h2>小測驗 1（<span class="lrName">右打者</span>）</h2>
-  <div class="q">
-    <div class="qt">① 打得<b class="bad">太早</b>（擊球點在本壘板前面），球比較會飛向？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="1"><span class="L">A</span>左外野</div>
-      <div class="opt" data-ok="0"><span class="L">B</span>中外野</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>右外野</div>
-    </div>
-  </div>
-  <div class="q">
-    <div class="qt">② 打得<b class="bad">太晚</b>（球已經快到捕手了），球比較會飛向？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>左外野</div>
-      <div class="opt" data-ok="0"><span class="L">B</span>中外野</div>
-      <div class="opt" data-ok="1"><span class="L">C</span>右外野</div>
-    </div>
-  </div>
-</section>
-
-<!-- 9 測驗二 -->
-<section class="slide" data-steps="2">
-  <div class="tag">光的反射與作用力｜小測驗</div>
-  <h2>小測驗 2</h2>
+  <h2>小測驗</h2>
   <div class="q">
     <div class="qt">① 球打到球棒，入射角是 20°，反射角大約是？</div>
     <div class="opts qgroup">
@@ -289,7 +269,8 @@ input[type=range]{width:360px;height:40px;accent-color:var(--bat)}
       <div class="opt" data-ok="1"><span class="L">B</span>20°</div>
       <div class="opt" data-ok="0"><span class="L">C</span>40°</div>
     </div>
-  </div>
+  
+    <div class="why">💡 光的<b>反射定律</b>：入射角＝反射角。球棒面就像鏡子，入射 20°，反射也大約 20°。</div></div>
   <div class="q">
     <div class="qt">② 球棒推球的力是 100，那球推球棒的力是？</div>
     <div class="opts qgroup">
@@ -297,26 +278,10 @@ input[type=range]{width:360px;height:40px;accent-color:var(--bat)}
       <div class="opt" data-ok="0"><span class="L">B</span>比 100 小</div>
       <div class="opt" data-ok="1"><span class="L">C</span>也是 100</div>
     </div>
-  </div>
+  
+    <div class="why">💡 作用力與反作用力<b>一樣大</b>、方向相反、同時發生：球棒推球 100，球也推球棒 100。</div></div>
 </section>
 
-<!-- 新增：測驗三 -->
-<section class="slide" data-steps="2">
-  <div class="tag">光的反射與作用力｜小測驗</div>
-  <h2>小測驗 3（以右打者為例）</h2>
-  <div class="q"><div class="qt">① 右打者想把球「推」向右外野，擊球點要？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>早一點，在本壘板前面</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>晚一點，讓球深一點</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>跟平常一樣</div>
-    </div></div>
-  <div class="q"><div class="qt">② 內野手都站得很前面，打者可以？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>一定要觸擊</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>用力揮，打過他們頭上</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>站著不揮</div>
-    </div></div>
-</section>
 
 <!-- 10 國三預告 -->
 <section class="slide" data-steps="3">
@@ -662,8 +627,6 @@ const onStep={
   5:s=>{pushStep(s>=1);if(s>=2&&+$('#pull').value===0){$('#pull').value=300;drawScale(300)}if(s<2){$('#pull').value=0;drawScale(0)}
         cancelAnimationFrame(raf6);if(s===3)play6();else pose6()},
   10:quizStep(10),
-  11:quizStep(11),
-  12:quizStep(12),
 };
 function applyStep(){
   slides[cur].querySelectorAll('.step').forEach(el=>el.classList.toggle('on',+el.dataset.s<=step));
@@ -683,7 +646,6 @@ function setLefty(on){
   LEFTY=on;document.body.classList.toggle('lefty',on);
   document.querySelectorAll('.lrName').forEach(e=>e.textContent=on?'左打者':'右打者');
   $('#lrBtn').textContent=(on?'左打者':'右打者')+' ⇄';
-  slides[10].querySelectorAll('.qgroup').forEach((g,j)=>{const o=g.querySelectorAll('.opt');const right=(j===0)!==on?0:2;o.forEach((x,k)=>x.dataset.ok=k===right?'1':'0')});
   applyStep();if(cur===4)update5(t5);
 }
 $('#lrBtn').onclick=()=>setLefty(!LEFTY);

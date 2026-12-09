@@ -163,55 +163,21 @@
 <!-- 7 測驗一 -->
 <section class="slide" data-steps="2">
   <div class="tag">壓力｜小測驗</div>
-  <h2>小測驗 1</h2>
+  <h2>小測驗</h2>
   <div class="q"><div class="qt">① 一樣的重量，碰到的面積越小，壓力會？</div>
     <div class="opts qgroup">
       <div class="opt" data-ok="1"><span class="L">A</span>越大</div>
       <div class="opt" data-ok="0"><span class="L">B</span>越小</div>
       <div class="opt" data-ok="0"><span class="L">C</span>不變</div>
-    </div></div>
-  <div class="q"><div class="qt">② 穿高跟鞋走草地，鞋跟為什麼會陷進去？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>高跟鞋比較重</div>
-      <div class="opt" data-ok="0"><span class="L">B</span>草地會吸鞋子</div>
-      <div class="opt" data-ok="1"><span class="L">C</span>鞋跟很小，壓力很大</div>
-    </div></div>
-</section>
-
-<!-- 8 測驗二 -->
-<section class="slide" data-steps="2">
-  <div class="tag">壓力｜小測驗</div>
-  <h2>小測驗 2</h2>
-  <div class="q"><div class="qt">① 打擊預備時，重量要放在腳的哪裡？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>腳跟</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>腳掌前半</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>腳尖</div>
-    </div></div>
+    </div>
+    <div class="why">💡 <b>壓力＝力÷面積</b>。一樣的力，面積越小，每一小塊分到的力越多，壓力就越大。</div></div>
   <div class="q"><div class="qt">② 釘鞋的釘子為什麼抓得住地？</div>
     <div class="opts qgroup">
       <div class="opt" data-ok="0"><span class="L">A</span>釘子很重</div>
       <div class="opt" data-ok="1"><span class="L">B</span>面積小、壓力大，刺進土裡</div>
       <div class="opt" data-ok="0"><span class="L">C</span>釘子有磁力</div>
-    </div></div>
-</section>
-
-<!-- 新增：測驗三 -->
-<section class="slide" data-steps="2">
-  <div class="tag">壓力｜小測驗</div>
-  <h2>小測驗 3</h2>
-  <div class="q"><div class="qt">① 兩腳站得太寬（像蹲馬步），會怎樣？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="1"><span class="L">A</span>腰和髖轉不動</div>
-      <div class="opt" data-ok="0"><span class="L">B</span>很容易被推倒</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>球會變慢</div>
-    </div></div>
-  <div class="q"><div class="qt">② 投手的速球非常快，可以站在打擊區的哪裡？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>最前面</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>後面一點，多看一點時間</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>踩在本壘板上</div>
-    </div></div>
+    </div>
+    <div class="why">💡 鞋釘尖端面積很小，體重壓在小小的面積上，壓力很大，就能刺進土裡，揮棒時腳不會滑。</div></div>
 </section>
 
 
@@ -329,7 +295,7 @@ function drawTorq(s){
 
 /* ---------- 換頁設定 ---------- */
 Deck.onEnter={4:()=>drawFP('ball')};
-Deck.onStep={3:drawStance,5:drawSpike,9:Deck.quiz(9),10:Deck.quiz(10),11:Deck.quiz(11),12:drawTorq};
+Deck.onStep={3:drawStance,5:drawSpike,9:Deck.quiz(9),10:drawTorq};
 /* ---------- 新增：三種站法（俯視） ---------- */
 document.querySelectorAll('.topst').forEach(sv=>{
   const m=sv.dataset.m,fx=m==='open'?92:m==='close'?178:135,bx=135;

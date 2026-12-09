@@ -54,3 +54,5 @@ input[type=range]{width:360px;height:40px;accent-color:var(--bat)}
 /* 生活例子：三格大圖示 */
 .life3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:28px;line-height:1.5;text-align:center;margin-top:14px}
 .emo{display:block;font-size:100px;line-height:1.35}
+.why{display:none;margin-top:14px;font-size:28px;line-height:1.5;background:#FFF4D6;border-left:10px solid #F2B705;border-radius:10px;padding:10px 18px}
+.q:has(.opt.right) .why{display:block}

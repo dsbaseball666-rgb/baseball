@@ -163,55 +163,21 @@
 <!-- 7 測驗一 -->
 <section class="slide" data-steps="2">
   <div class="tag">力與運動｜小測驗</div>
-  <h2>小測驗 1</h2>
-  <div class="q"><div class="qt">① 力可以讓物體怎樣？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>只能讓物體開始動</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>開始動、變快、變慢、轉彎都可以</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>只能讓物體停下來</div>
-    </div></div>
-  <div class="q"><div class="qt">② 跨步時，是什麼讓身體開始往前動？</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 跨步時，是什麼讓身體開始往前動？</div>
     <div class="opts qgroup">
       <div class="opt" data-ok="1"><span class="L">A</span>後腳推地</div>
       <div class="opt" data-ok="0"><span class="L">B</span>球棒很重</div>
       <div class="opt" data-ok="0"><span class="L">C</span>投手投的球</div>
-    </div></div>
-</section>
-
-<!-- 8 測驗二 -->
-<section class="slide" data-steps="2">
-  <div class="tag">力與運動｜小測驗</div>
-  <h2>小測驗 2</h2>
-  <div class="q"><div class="qt">① 重心在哪裡時，站得最穩？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>後腳的後面</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>兩腳之間</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>前腳的前面</div>
-    </div></div>
+    </div>
+    <div class="why">💡 力可以讓靜止的東西動起來。後腳往後推地，地面也把身體往前推，身體就開始往前走。</div></div>
   <div class="q"><div class="qt">② 跨步後前腳落地，前腳要怎樣？</div>
     <div class="opts qgroup">
       <div class="opt" data-ok="0"><span class="L">A</span>繼續往前衝</div>
       <div class="opt" data-ok="1"><span class="L">B</span>踩穩、撐住</div>
       <div class="opt" data-ok="0"><span class="L">C</span>馬上抬起來</div>
-    </div></div>
-</section>
-
-<!-- 新增：測驗三 -->
-<section class="slide" data-steps="2">
-  <div class="tag">力與運動｜小測驗</div>
-  <h2>小測驗 3</h2>
-  <div class="q"><div class="qt">① 投手抬腿的時候，打者應該在做什麼？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>已經開始揮棒</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>後腳蓄力，準備跨步</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>站著不動，等球來</div>
-    </div></div>
-  <div class="q"><div class="qt">② 跨步時，頭和上半身應該？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>跟著往前衝</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>留在後面，保持穩定</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>往下蹲低</div>
-    </div></div>
+    </div>
+    <div class="why">💡 前腳像<b>煞車</b>：踩穩撐住，下半身停下來，上半身和球棒才會快速轉過來。</div></div>
 </section>
 
 
@@ -404,7 +370,7 @@ $('#brA').innerHTML=brakeSVG(false);$('#brB').innerHTML=brakeSVG(true);
 
 /* ---------- 換頁設定 ---------- */
 Deck.onEnter={0:()=>requestAnimationFrame(loopTitle),2:()=>{shown3='stance';trail=[];tipTrail=[]},4:()=>update5(55)};
-Deck.onStep={2:s=>to3(s),3:draw4,9:Deck.quiz(9),10:Deck.quiz(10),11:Deck.quiz(11)};
+Deck.onStep={2:s=>to3(s),3:draw4,9:Deck.quiz(9)};
 Deck.start();
 </script>
 </body>

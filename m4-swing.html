@@ -81,6 +81,8 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 .emo{display:block;font-size:100px;line-height:1.35}
 .bad{color:#D0263A}
 .note{font-size:23px;color:#5A6272;line-height:1.5}
+.why{display:none;margin-top:14px;font-size:28px;line-height:1.5;background:#FFF4D6;border-left:10px solid #F2B705;border-radius:10px;padding:10px 18px}
+.q:has(.opt.right) .why{display:block}
 </style>
 </head>
 <body>
@@ -241,54 +243,23 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 
 <!-- 7 測驗一 -->
-<section class="slide" data-steps="1" id="quiz1">
+<section class="slide" data-steps="2" id="quiz1">
   <div class="tag">重力｜小測驗</div>
-  <h2>小測驗 1：哪一個是正確的揮棒線？</h2>
-  <p style="font-size:28px;color:var(--muted)">橘色＝球的路線　藍色＝球棒的路線</p>
-  <div class="opts3 qgroup">
-    <div class="opt" data-ok="0"><span class="L">A</span><svg class="mini" data-deg="38"></svg><span class="cap bad">✗ 撈球（太往上）</span></div>
-    <div class="opt" data-ok="1"><span class="L">B</span><svg class="mini" data-deg="9"></svg><span class="cap ok">✓ 貼著來球線</span></div>
-    <div class="opt" data-ok="0"><span class="L">C</span><svg class="mini" data-deg="-25"></svg><span class="cap bad">✗ 砍劈（太往下）</span></div>
-  </div>
-</section>
-
-<!-- 8 測驗二 -->
-<section class="slide" data-steps="2">
-  <div class="tag">重力｜小測驗</div>
-  <h2>小測驗 2</h2>
-  <div class="q">
-    <div class="qt">① 球飛過來時，為什麼會往下掉？</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 球飛過來時，為什麼會往下掉？</div>
     <div class="opts qgroup">
       <div class="opt" data-ok="0"><span class="L">A</span>被風吹下來</div>
       <div class="opt" data-ok="1"><span class="L">B</span>地球的重力一直往下拉</div>
       <div class="opt" data-ok="0"><span class="L">C</span>球飛一飛會變重</div>
     </div>
-  </div>
-  <div class="q">
-    <div class="qt">② 球棒路線和球的路線，重疊得越＿＿，越容易打到球？</div>
-    <div class="opts qgroup" style="width:66%">
-      <div class="opt" data-ok="0"><span class="L">A</span>短</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>長</div>
-    </div>
-  </div>
-</section>
-
-<!-- 新增：測驗三 -->
-<section class="slide" data-steps="2">
-  <div class="tag">重力｜小測驗</div>
-  <h2>小測驗 3</h2>
-  <div class="q"><div class="qt">① 低球來了，正確的做法是？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>只把棒頭往下垂</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>膝蓋彎下去，身體一起降低</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>低球都不要打</div>
-    </div></div>
+    <div class="why">💡 地球的<b>重力</b>一直把球往下拉，所以投手投出來的球是往下彎的弧線，不是直線。</div></div>
   <div class="q"><div class="qt">② 一直打成高飛球被接殺，最可能的原因是？</div>
     <div class="opts qgroup">
       <div class="opt" data-ok="1"><span class="L">A</span>揮棒由下往上「撈」</div>
       <div class="opt" data-ok="0"><span class="L">B</span>揮得太快</div>
       <div class="opt" data-ok="0"><span class="L">C</span>站得太穩</div>
-    </div></div>
+    </div>
+    <div class="why">💡 由下往上撈，會打到球的下半部，球就被往上打成高飛球。揮棒要貼著球路，稍微往上就好。</div></div>
 </section>
 
 
@@ -663,9 +634,7 @@ const onStep={
   1:s=>{if(s<2)resetPitch1();if(s===2)playPitch1()},
   3:s=>{sw4.stop();sw4.show('bl blT',s>=1);sw4.show('arc arcT',s>=2);sw4.show('band bandT',s>=3);
         if(s===1)sw4.play(0,false);if(s===2)sw4.play(0,true)},
-  9:s=>{const g=slides[9].querySelector('.qgroup');s>=1?reveal(g):unreveal(g)},
-  10:s=>{const gs=slides[10].querySelectorAll('.qgroup');s>=1?reveal(gs[0]):unreveal(gs[0]);s>=2?reveal(gs[1]):unreveal(gs[1])},
-  11:s=>{slides[11].querySelectorAll('.qgroup').forEach((g,j)=>s>=j+1?reveal(g):unreveal(g))},
+  9:s=>{slides[9].querySelectorAll('.qgroup').forEach((g,j)=>s>=j+1?reveal(g):unreveal(g))},
 };
 function applyStep(){
   slides[cur].querySelectorAll('.step').forEach(el=>el.classList.toggle('on',+el.dataset.s<=step));

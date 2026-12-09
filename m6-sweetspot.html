@@ -155,55 +155,21 @@
 <!-- 7 測驗一 -->
 <section class="slide" data-steps="2">
   <div class="tag">聲音｜小測驗</div>
-  <h2>小測驗 1</h2>
+  <h2>小測驗</h2>
   <div class="q"><div class="qt">① 聲音是怎麼產生的？</div>
     <div class="opts qgroup">
       <div class="opt" data-ok="1"><span class="L">A</span>物體振動</div>
       <div class="opt" data-ok="0"><span class="L">B</span>物體發光</div>
       <div class="opt" data-ok="0"><span class="L">C</span>物體變熱</div>
-    </div></div>
-  <div class="q"><div class="qt">② 打到甜蜜點時，球棒會？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>振動得最厲害</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>幾乎不振動</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>斷掉</div>
-    </div></div>
-</section>
-
-<!-- 8 測驗二 -->
-<section class="slide" data-steps="2">
-  <div class="tag">聲音｜小測驗</div>
-  <h2>小測驗 2</h2>
-  <div class="q"><div class="qt">① 打完球聽到悶悶的「咚～」、手會麻，表示？</div>
+    </div>
+    <div class="why">💡 聲音來自<b>振動</b>：球棒被球打到會振動，振動推動空氣，傳到耳朵就聽到聲音。</div></div>
+  <div class="q"><div class="qt">② 打完球聽到悶悶的「咚～」、手會麻，表示？</div>
     <div class="opts qgroup">
       <div class="opt" data-ok="0"><span class="L">A</span>打到甜蜜點了</div>
       <div class="opt" data-ok="1"><span class="L">B</span>沒打到甜蜜點</div>
       <div class="opt" data-ok="0"><span class="L">C</span>球被打破了</div>
-    </div></div>
-  <div class="q"><div class="qt">② 收棒時應該？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>碰到球就馬上停</div>
-      <div class="opt" data-ok="0"><span class="L">B</span>打完把球棒丟出去</div>
-      <div class="opt" data-ok="1"><span class="L">C</span>揮過去，順著轉身慢慢停</div>
-    </div></div>
-</section>
-
-<!-- 新增：測驗三 -->
-<section class="slide" data-steps="2">
-  <div class="tag">聲音｜小測驗</div>
-  <h2>小測驗 3</h2>
-  <div class="q"><div class="qt">① 打到靠近手的地方，手又麻又痛，是因為？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="1"><span class="L">A</span>球棒的振動傳到手上</div>
-      <div class="opt" data-ok="0"><span class="L">B</span>球太重了</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>天氣太冷</div>
-    </div></div>
-  <div class="q"><div class="qt">② 哪一種球棒的甜蜜點比較大？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>木棒</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>鋁棒</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>一樣大</div>
-    </div></div>
+    </div>
+    <div class="why">💡 沒打到甜蜜點，球棒會大力振動，能量變成振動和聲音，手會麻，球也飛不遠。</div></div>
 </section>
 
 
@@ -338,7 +304,7 @@ Deck.onEnter={4:()=>{batScene(bat5);vis(bat5,'sweet',false);['#m5a','#m5b','#m5c
 Deck.onStep={
   2:s=>{if(s===1)flick(false);if(s===2)flick(true)},
   3:s=>{cancelAnimationFrame(bat4._raf);batScene(bat4);if(s>=1)vibrate(bat4,60,{ghost:true,dur:Infinity});vis(bat4,'sweet',s>=2)},
-  9:Deck.quiz(9),10:Deck.quiz(10),11:Deck.quiz(11),
+  9:Deck.quiz(9),
 };
 Deck.start();
 </script>

@@ -170,55 +170,21 @@
 <!-- 7 測驗一 -->
 <section class="slide" data-steps="2">
   <div class="tag">摩擦力｜小測驗</div>
-  <h2>小測驗 1</h2>
+  <h2>小測驗</h2>
   <div class="q"><div class="qt">① 揮棒時，是什麼力讓球棒不會從手中滑出去？</div>
     <div class="opts qgroup">
       <div class="opt" data-ok="0"><span class="L">A</span>重力</div>
       <div class="opt" data-ok="1"><span class="L">B</span>摩擦力</div>
       <div class="opt" data-ok="0"><span class="L">C</span>磁力</div>
-    </div></div>
-  <div class="q"><div class="qt">② 下面哪一個會讓摩擦力<b class="bad">變小</b>？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>戴打擊手套</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>手流汗</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>纏握把布</div>
-    </div></div>
-</section>
-
-<!-- 8 測驗二 -->
-<section class="slide" data-steps="2">
-  <div class="tag">摩擦力｜小測驗</div>
-  <h2>小測驗 2</h2>
-  <div class="q"><div class="qt">① 正確的握棒方法是？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="1"><span class="L">A</span>用手指握，敲門指節對齊</div>
-      <div class="opt" data-ok="0"><span class="L">B</span>用手掌心緊緊包住</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>兩手分開越遠越好</div>
-    </div></div>
+    </div>
+    <div class="why">💡 手和球棒之間有<b>摩擦力</b>，會擋住球棒往外滑。握得越緊、表面越粗糙，摩擦力就越大。</div></div>
   <div class="q"><div class="qt">② 什麼時候要握最緊？</div>
     <div class="opts qgroup">
       <div class="opt" data-ok="0"><span class="L">A</span>一直都要最緊</div>
       <div class="opt" data-ok="1"><span class="L">B</span>擊球的那一刻</div>
       <div class="opt" data-ok="0"><span class="L">C</span>打完收棒時</div>
-    </div></div>
-</section>
-
-<!-- 新增：測驗三 -->
-<section class="slide" data-steps="2">
-  <div class="tag">摩擦力｜小測驗</div>
-  <h2>小測驗 3</h2>
-  <div class="q"><div class="qt">① 兩好球後，很多打者會「握短一點」，為什麼？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="1"><span class="L">A</span>比較好控制、揮得快</div>
-      <div class="opt" data-ok="0"><span class="L">B</span>球會飛得比較遠</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>看起來比較帥</div>
-    </div></div>
-  <div class="q"><div class="qt">② 用「手掌心」整個包住球棒，會怎樣？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="1"><span class="L">A</span>手腕卡住，揮不快</div>
-      <div class="opt" data-ok="0"><span class="L">B</span>揮得更快</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>完全沒差</div>
-    </div></div>
+    </div>
+    <div class="why">💡 碰到球的瞬間，球會把球棒往回推，這時握緊，力量才送得到球上。</div></div>
 </section>
 
 
@@ -226,7 +192,7 @@
 <section class="slide" data-steps="3">
   <div class="tag">摩擦力｜國三小預告（可跳過）</div>
   <h2>手只動一點點，棒頭為什麼跑那麼遠？</h2>
-  <p class="lead">像<b>時鐘的指針</b>：中心幾乎不動，針尖卻繞一大圈。國三理化學「<b>槓桿</b>」時會再看到它。</p>
+  <p class="lead">像<b>時鐘的指針</b>：中心幾乎不動，針尖卻繞一大圈。國三學「<b>槓桿</b>」時會再看到。</p>
   <div class="row" style="gap:30px;align-items:flex-start;margin-top:10px">
     <svg id="lever" viewBox="0 0 760 330" style="width:760px;height:330px"></svg>
     <div class="side" style="flex:1">
@@ -318,7 +284,7 @@ function drawLever(s){
 
 /* ---------- 換頁設定 ---------- */
 Deck.onEnter={3:()=>{mu=.6;grip=50;$('#gripR').value=50;update4()}};
-Deck.onStep={4:drawHands,9:Deck.quiz(9),10:Deck.quiz(10),11:Deck.quiz(11),12:drawLever};
+Deck.onStep={4:drawHands,9:Deck.quiz(9),10:drawLever};
 Deck.start();
 </script>
 </body>

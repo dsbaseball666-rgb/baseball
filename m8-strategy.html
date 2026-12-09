@@ -362,56 +362,23 @@
 <!-- 11 測驗一 -->
 <section class="slide" id="p11" data-steps="2">
   <div class="tag">孫子兵法｜小測驗</div>
-  <h2>小測驗 1：這是哪一句兵法？</h2>
+  <h2>小測驗</h2>
   <div class="q"><div class="qt">① 投手抬腿很慢、沒注意跑者，跑者趁機盜壘成功。</div>
     <div class="opts qgroup">
       <div class="opt kai" data-ok="1"><span class="L">A</span>攻其無備</div>
       <div class="opt kai" data-ok="0"><span class="L">B</span>上下同欲者勝</div>
       <div class="opt kai" data-ok="0"><span class="L">C</span>不動如山</div>
-    </div></div>
+    </div>
+    <div class="why">💡 「<b>攻其無備</b>」：在對方沒有防備時出手。投手抬腿慢、沒注意跑者，就是盜壘的好時機。</div></div>
   <div class="q"><div class="qt">② 三壘手站得很後面，打者突然把球短打到他前面。</div>
     <div class="opts qgroup">
       <div class="opt kai" data-ok="0"><span class="L">A</span>多算勝</div>
       <div class="opt kai" data-ok="1"><span class="L">B</span>避實而擊虛</div>
       <div class="opt kai" data-ok="0"><span class="L">C</span>其徐如林</div>
-    </div></div>
+    </div>
+    <div class="why">💡 「<b>避實擊虛</b>」：避開防守站好的地方，打向空檔。三壘手站很後面，他的前面就是空檔。</div></div>
 </section>
 
-<!-- 12 測驗二 -->
-<section class="slide" id="p12" data-steps="2">
-  <div class="tag">孫子兵法｜小測驗</div>
-  <h2>小測驗 2：這是哪一句兵法？</h2>
-  <div class="q"><div class="qt">① 打者都不追壞球，等投手被逼著投好球再出手。</div>
-    <div class="opts qgroup">
-      <div class="opt kai" data-ok="1"><span class="L">A</span>先為不可勝，以待敵之可勝</div>
-      <div class="opt kai" data-ok="0"><span class="L">B</span>兵者，詭道也</div>
-      <div class="opt kai" data-ok="0"><span class="L">C</span>侵掠如火</div>
-    </div></div>
-  <div class="q"><div class="qt">② 打者打出高飛球自己出局，讓三壘隊友跑回來得分。</div>
-    <div class="opts qgroup">
-      <div class="opt kai" data-ok="0"><span class="L">A</span>知彼知己</div>
-      <div class="opt kai" data-ok="0"><span class="L">B</span>以正合</div>
-      <div class="opt kai" data-ok="1"><span class="L">C</span>上下同欲者勝</div>
-    </div></div>
-</section>
-
-<!-- @quiz3 -->
-<section class="slide" id="pquiz3" data-steps="2">
-  <div class="tag">孫子兵法｜小測驗</div>
-  <h2>小測驗 3：跑壘與戰術</h2>
-  <div class="q"><div class="qt">① 你是一壘跑者（一出局），打者打出平飛球，你應該？</div>
-    <div class="opts qgroup">
-      <div class="opt" data-ok="0"><span class="L">A</span>全力衝二壘</div>
-      <div class="opt" data-ok="1"><span class="L">B</span>先停下來、回一壘</div>
-      <div class="opt" data-ok="0"><span class="L">C</span>跑到一半坐下</div>
-    </div></div>
-  <div class="q"><div class="qt">② 一壘跑者故意被夾殺，讓三壘跑者回本壘得分。這是？</div>
-    <div class="opts qgroup">
-      <div class="opt kai" data-ok="0"><span class="L">A</span>不動如山</div>
-      <div class="opt kai" data-ok="1"><span class="L">B</span>利而誘之，亂而取之</div>
-      <div class="opt kai" data-ok="0"><span class="L">C</span>先為不可勝</div>
-    </div></div>
-</section>
 
 <!-- 13 申論題 -->
 <section class="slide" id="p13" data-steps="3">
@@ -577,7 +544,7 @@ const SI=id=>[...document.querySelectorAll('.slide')].indexOf(document.getElemen
 Deck.onEnter={[SI('p8')]:reset8,[SI('pjudge')]:()=>judge('g')};
 Deck.onStep={[SI('p5')]:s=>show($('#f5'),s),[SI('p6')]:s=>show($('#f6'),s),[SI('p9')]:s=>show($('#f9'),s),
   [SI('plineup')]:snake,[SI('phitrun')]:s=>show($('#fhr'),s),[SI('psqueeze')]:s=>show($('#fsq'),s),[SI('plure')]:s=>show($('#flu'),s),
-  [SI('p11')]:Deck.quiz(SI('p11')),[SI('p12')]:Deck.quiz(SI('p12')),[SI('pquiz3')]:Deck.quiz(SI('pquiz3'))};
+  [SI('p11')]:Deck.quiz(SI('p11'))};
 Deck.start();
 </script>
 </body>
