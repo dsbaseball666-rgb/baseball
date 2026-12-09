@@ -17,7 +17,7 @@ html,body{width:100%;height:100%;background:#1a1d23;overflow:hidden;font-family:
 #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;background:#F7F5EE;padding:70px 90px}
 h1{font-size:72px;font-weight:900}
 .sub{font-size:30px;color:#5A6272;margin:10px 0 44px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
 .card{display:block;text-decoration:none;color:inherit;background:#fff;border:4px solid #DAD5C8;border-radius:22px;padding:28px 32px;height:270px}
 .card .n{font-size:28px;color:#5A6272;font-weight:700}
 .card .t{font-size:42px;font-weight:900;margin:8px 0 12px}
@@ -31,16 +31,16 @@ a.card:hover{transform:translateY(-3px)}
 <body>
 <div id="stage">
   <h1>棒球打擊教學</h1>
-  <div class="sub">國二・用理化看懂打擊　｜　點選要上的模組</div>
+  <div class="sub">國二・用理化看懂打擊　｜　點選要上的單元</div>
   <div class="grid">
-    <a class="card" href="m1-grip.html"><div class="n">模組一</div><div class="t">握棒</div><div class="d">摩擦力：球棒不會飛走<br>▶ 開始上課</div></a>
-    <a class="card" href="m2-stance.html"><div class="n">模組二</div><div class="t">站姿</div><div class="d">壓力：腳底怎麼踩<br>▶ 開始上課</div></a>
-    <a class="card" href="m3-stride.html"><div class="n">模組三</div><div class="t">跨步與重心</div><div class="d">力改變運動<br>▶ 開始上課</div></a>
-    <a class="card" href="m4-swing.html"><div class="n">模組四</div><div class="t">揮棒水平線</div><div class="d">重力：球會往下掉<br>▶ 開始上課</div></a>
-    <a class="card" href="m5-eyes.html"><div class="n">模組五</div><div class="t">擊球點與看球</div><div class="d">光：眼睛怎麼看到球<br>▶ 開始上課</div></a>
-    <a class="card" href="m6-sweetspot.html"><div class="n">模組六</div><div class="t">甜蜜點與收棒</div><div class="d">聲音：振動與甜蜜點<br>▶ 開始上課</div></a>
-    <a class="card" href="m7-direction.html"><div class="n">模組七</div><div class="t">擊球方向</div><div class="d">俯視圖：光的反射、<br>作用力與反作用力<br>▶ 開始上課</div></a>
-    <a class="card" href="m8-strategy.html"><div class="n">模組八</div><div class="t">場上策略</div><div class="d">用孫子兵法想棒球<br>▶ 開始上課</div></a>
+    <a class="card" href="m1-grip.html"><div class="n">握棒</div><div class="t">摩擦力</div><div class="d">球棒為什麼不會飛走<br>▶ 開始上課</div></a>
+    <a class="card" href="m2-stance.html"><div class="n">站姿</div><div class="t">壓力</div><div class="d">腳底怎麼踩才站得穩<br>▶ 開始上課</div></a>
+    <a class="card" href="m3-stride.html"><div class="n">跨步與重心</div><div class="t">力與運動</div><div class="d">揮棒的力量從腳開始<br>▶ 開始上課</div></a>
+    <a class="card" href="m4-swing.html"><div class="n">揮棒水平線</div><div class="t">重力</div><div class="d">球會往下掉<br>▶ 開始上課</div></a>
+    <a class="card" href="m5-eyes.html"><div class="n">擊球點與看球</div><div class="t">光</div><div class="d">眼睛怎麼看到球<br>▶ 開始上課</div></a>
+    <a class="card" href="m6-sweetspot.html"><div class="n">甜蜜點與收棒</div><div class="t">聲音</div><div class="d">振動與甜蜜點<br>▶ 開始上課</div></a>
+    <a class="card" href="m7-direction.html"><div class="n">擊球方向</div><div class="t" style="font-size:34px;white-space:nowrap">光的反射與作用力</div><div class="d">球往哪裡飛<br>▶ 開始上課</div></a>
+    <a class="card" href="m8-strategy.html"><div class="n">場上策略</div><div class="t">孫子兵法</div><div class="d">用兵法想棒球戰術<br>▶ 開始上課</div></a>
   </div>
   <div class="help">上課操作：← → 或簡報筆換頁　F 全螢幕</div>
 </div>

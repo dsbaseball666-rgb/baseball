@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="棒球打擊">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="lib/mobile.js"></script>
-<title>模組四｜揮棒水平線</title>
+<title>重力｜揮棒水平線</title>
 <style>
 :root{--bg:#F7F5EE;--ink:#1B2230;--muted:#5A6272;--ball:#E4572E;--bat:#1F63D6;--ok:#178A3E;--bad:#D0263A;--line:#DAD5C8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -91,8 +91,8 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
   <div class="tag">棒球打擊教學</div>
   <div class="row" style="flex:1;gap:50px">
     <div style="flex:0 0 560px">
-      <div style="font-size:36px;color:var(--muted);font-weight:700">模組四</div>
-      <div style="font-size:110px;font-weight:900;line-height:1.15;margin:10px 0 30px">揮棒<br>水平線</div>
+      <div style="font-size:36px;color:var(--muted);font-weight:700">揮棒水平線</div>
+      <div style="font-size:120px;font-weight:900;line-height:1.15;margin:10px 0 30px">重力</div>
       <p class="lead">球棒要「貼著」<br>球飛來的路線揮</p>
     </div>
     <svg id="swTitle" viewBox="0 0 1420 520" style="flex:1"></svg>
@@ -101,7 +101,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 2 提問 -->
 <section class="slide" data-steps="3">
-  <div class="tag">模組四｜揮棒水平線</div>
+  <div class="tag">重力｜揮棒水平線</div>
   <h2>球是「直直」飛過來的嗎？</h2>
   <svg id="pitch1" viewBox="0 0 1420 480" style="width:100%"></svg>
   <div class="key step" data-s="3" style="margin-top:6px">不是！球會<span class="bad">斜斜往下掉</span>，進本壘時大約往下 6～10 度。</div>
@@ -109,7 +109,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 3 重力 -->
 <section class="slide" data-steps="3">
-  <div class="tag">模組四｜揮棒水平線</div>
+  <div class="tag">重力｜揮棒水平線</div>
   <h2>為什麼會往下掉？因為 <span class="bad">重力</span></h2>
   <svg id="pitch2" viewBox="0 0 1420 480" style="width:100%"></svg>
   <div class="key step" data-s="3" style="margin-top:6px">投手一放手，地球就一直把球往下拉 → 球越飛越往下掉</div>
@@ -117,7 +117,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 4 揮棒線 -->
 <section class="slide" data-steps="3">
-  <div class="tag">模組四｜揮棒水平線</div>
+  <div class="tag">重力｜揮棒水平線</div>
   <h2>揮棒線：球棒的路線 vs 球的路線</h2>
   <div class="legend">
     <span><i style="background:var(--ball)"></i>球的路線</span>
@@ -130,7 +130,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 5 三種揮法（互動） -->
 <section class="slide" data-steps="0">
-  <div class="tag">模組四｜揮棒水平線</div>
+  <div class="tag">重力｜揮棒水平線</div>
   <h2>三種揮法，哪一種最好打？</h2>
   <div class="row" style="justify-content:space-between">
     <div class="row" id="typeBtns">
@@ -156,7 +156,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 6 影片／照片檢測 -->
 <section class="slide" data-steps="0">
-  <div class="tag">模組四｜揮棒水平線</div>
+  <div class="tag">重力｜揮棒水平線</div>
   <h2>揮棒檢測：用影片看揮棒線</h2>
   <div class="row" style="align-items:flex-start;gap:28px">
     <div style="width:1000px">
@@ -195,7 +195,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 新增：撈球砍球 -->
 <section class="slide" id="m4err" data-steps="4">
-  <div class="tag">模組四｜揮棒水平線</div>
+  <div class="tag">重力｜揮棒水平線</div>
   <h2>常見錯誤：「撈球」和「砍球」</h2>
   <div class="cards" style="grid-template-columns:repeat(3,1fr)">
     <div class="card step" data-s="1"><div class="tn bad">✗ 撈球（由下往上）</div>
@@ -214,7 +214,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 新增：高球低球 -->
 <section class="slide" id="m4hilo" data-steps="3">
-  <div class="tag">模組四｜揮棒水平線</div>
+  <div class="tag">重力｜揮棒水平線</div>
   <h2>高球、低球怎麼辦？</h2>
   <div class="cards" style="grid-template-columns:1fr 1fr;gap:30px">
     <div class="card step" data-s="1"><div class="tn">⬇️ 低球</div>
@@ -229,7 +229,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 新增：練習方法 -->
 <section class="slide" id="m4drill" data-steps="4">
-  <div class="tag">模組四｜揮棒水平線・練習</div>
+  <div class="tag">重力｜揮棒水平線・練習</div>
   <h2>練習方法：T座、拋打、空揮</h2>
   <div class="life3" style="gap:24px">
     <div class="card step" data-s="1"><span class="emo">🏌️</span><b>T座打擊</b><br><span style="font-size:25px">球放在固定的座上<br>專心練揮棒線<br>和擊球點</span></div>
@@ -242,7 +242,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 7 測驗一 -->
 <section class="slide" data-steps="1" id="quiz1">
-  <div class="tag">模組四｜小測驗</div>
+  <div class="tag">重力｜小測驗</div>
   <h2>小測驗 1：哪一個是正確的揮棒線？</h2>
   <p style="font-size:28px;color:var(--muted)">橘色＝球的路線　藍色＝球棒的路線</p>
   <div class="opts3 qgroup">
@@ -254,7 +254,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 8 測驗二 -->
 <section class="slide" data-steps="2">
-  <div class="tag">模組四｜小測驗</div>
+  <div class="tag">重力｜小測驗</div>
   <h2>小測驗 2</h2>
   <div class="q">
     <div class="qt">① 球飛過來時，為什麼會往下掉？</div>
@@ -275,7 +275,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 新增：測驗三 -->
 <section class="slide" data-steps="2">
-  <div class="tag">模組四｜小測驗</div>
+  <div class="tag">重力｜小測驗</div>
   <h2>小測驗 3</h2>
   <div class="q"><div class="qt">① 低球來了，正確的做法是？</div>
     <div class="opts qgroup">
@@ -294,7 +294,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 
 <!-- 9 國三預告 -->
 <section class="slide" data-steps="3">
-  <div class="tag">模組四｜國三小預告（可跳過）</div>
+  <div class="tag">重力｜國三小預告（可跳過）</div>
   <h2>為什麼「揮快」比「用蠻力」更重要？</h2>
   <p class="lead">國三理化會學到「<b>動能</b>」：東西跑得越快，帶的能量越大。</p>
   <div class="bars">
