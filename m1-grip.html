@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1F63D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>模組一｜握棒</title>
+<link rel="stylesheet" href="lib/deck.css">
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">棒球打擊教學</div>
+  <div class="row" style="flex:1;gap:40px">
+    <div style="flex:0 0 640px">
+      <div style="font-size:36px;color:var(--muted);font-weight:700">模組一</div>
+      <div style="font-size:120px;font-weight:900;line-height:1.15;margin:10px 0 30px">握棒</div>
+      <p class="lead">球棒為什麼不會飛出去？<br>靠的是<b>摩擦力</b></p>
+    </div>
+    <svg id="tGrip" viewBox="0 0 700 460" style="flex:1;height:560px"></svg>
+  </div>
+</section>
+
+<!-- 2 摩擦力 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組一｜握棒</div>
+  <h2>生活中的「摩擦力」：讓東西不會滑走</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr;gap:30px">
+    <div class="card step" data-s="1" style="border-color:#178A3E"><div class="tn ok">有摩擦力，才做得到</div>
+      <div class="life3">
+        <div><span class="emo">🚶</span>走路<br>不會滑倒</div>
+        <div><span class="emo">🥤</span>手拿得住<br>杯子</div>
+        <div><span class="emo">🚲</span>腳踏車<br>煞得住</div>
+      </div></div>
+    <div class="card step" data-s="2" style="border-color:#E4572E"><div class="tn bad">摩擦力太小，就會滑</div>
+      <div class="life3">
+        <div><span class="emo">🧼</span>手上有肥皂，<br>東西拿不住</div>
+        <div><span class="emo">🧊</span>在冰上走路<br>會滑倒</div>
+        <div><span class="emo">💦</span>地板濕濕的<br>很容易滑</div>
+      </div></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:24px">揮棒時球棒會想「甩出去」，就是靠<b>手和握把之間的摩擦力</b>把它抓住！</div>
+</section>
+
+<!-- 3 摩擦力跟什麼有關 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組一｜握棒</div>
+  <h2>怎樣才抓得更牢？兩個方法</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr;gap:30px">
+    <div class="card step" data-s="1"><div class="tn">① 讓表面「粗」一點</div>
+      <div class="life3">
+        <div><span class="emo">👟</span>球鞋底<br>有紋路</div>
+        <div><span class="emo">🧤</span>戴手套<br>開瓶蓋</div>
+        <div><span class="emo">⚾</span>球棒纏<br>握把布</div>
+      </div>
+      <p style="text-align:center">流汗、手滑時，可以擦乾手或戴打擊手套</p></div>
+    <div class="card step" data-s="2"><div class="tn">② 握「緊」一點</div>
+      <div class="life3">
+        <div><span class="emo">🫙</span>開很緊的瓶蓋，<br>要用力握</div>
+        <div><span class="emo">🧗</span>攀岩時<br>抓緊石頭</div>
+        <div><span class="emo">🤝</span>握手握緊，<br>就拉不走</div>
+      </div>
+      <p style="text-align:center">壓得越緊，摩擦力越大</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:20px">🧪 試試看：用一根手指 vs 整隻手握住鉛筆，請同學拉拉看，哪個比較難拉走？</div>
+</section>
+
+<!-- 4 互動 -->
+<section class="slide" data-steps="0">
+  <div class="tag">模組一｜握棒</div>
+  <h2>試試看：握多緊、什麼表面，球棒才不會飛走？</h2>
+  <div class="row" id="surfBtns">
+    <span style="font-size:28px;font-weight:700">表面</span>
+    <button class="btn" data-m="0.3">🧼 手流汗（很滑）</button>
+    <button class="btn" data-m="0.6">一般的手</button>
+    <button class="btn" data-m="0.9">🧤 戴打擊手套</button>
+  </div>
+  <div class="row" style="align-items:flex-start;gap:24px;margin-top:14px">
+    <div class="panel" style="padding:8px"><svg id="g4" viewBox="0 0 760 420" style="width:760px;height:420px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="row" style="font-size:26px;font-weight:700">握力 輕 <input type="range" id="gripR" min="5" max="100" style="width:260px"> 緊</div>
+      <button class="btn go" id="swing4" style="align-self:flex-start">▶ 揮棒</button>
+      <div style="font-size:24px;font-weight:700">手能抓住的力（摩擦力）</div><div class="meter"><div id="mF"></div></div>
+      <div style="font-size:24px;font-weight:700">球棒想甩出去的力</div><div class="meter"><div style="width:45%;background:var(--bad)"></div></div>
+      <div id="v4" style="font-size:30px;font-weight:900"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 正確握法 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組一｜握棒</div>
+  <h2>正確的握棒方法</h2>
+  <div class="row" style="align-items:flex-start;gap:24px">
+    <div class="panel" style="padding:8px"><svg id="hands" viewBox="0 0 760 460" style="width:760px;height:460px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1"><b>① 用手指握，不是手掌心</b><br><span style="font-size:26px">像提水桶、拿雨傘那樣用手指勾著，手腕才轉得動</span></div>
+      <div class="step" data-s="2"><b>② 兩手靠在一起</b><br><span style="font-size:26px">右打者：左手在下、右手在上（左打者相反）</span></div>
+      <div class="step" data-s="3"><b>③ 「敲門指節」對齊</b><br><span style="font-size:26px">平常「叩叩」敲門用的那排指節，兩手排成一直線</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 握太緊 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組一｜握棒</div>
+  <h2>是不是握越緊越好？</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card step" data-s="1"><div class="tn bad">✗ 一直死命握緊</div><p style="font-size:28px">手臂的肌肉都變硬 → <b>揮不快</b>，手腕也轉不動。</p></div>
+    <div class="card step" data-s="2"><div class="tn ok">✓ 準備時輕輕握</div><p style="font-size:28px">像拿著一隻小鳥：<br>不會飛走、也不會捏痛牠。</p></div>
+    <div class="card step" data-s="3"><div class="tn ok">✓ 擊球那一刻握緊</div><p style="font-size:28px">球會把球棒往回推（模組七）。<br>碰到球的瞬間握緊，摩擦力最大。</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:24px">🧪 試試看：用力握拳揮手臂 vs 輕輕握揮手臂，哪個比較快？</div>
+</section>
+
+<!-- 新增：常見錯誤 -->
+<section class="slide" id="m1err" data-steps="4">
+  <div class="tag">模組一｜握棒</div>
+  <h2>常見握棒錯誤：你中了幾個？</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card step" data-s="1"><div class="tn bad">✗ 用手掌心包住</div><span class="emo" style="text-align:center">🔨</span>
+      <p style="font-size:27px">像握榔頭一樣整隻手包住 → 手腕被卡住，<b>揮不快</b>。</p>
+      <p style="font-size:27px;font-weight:800" class="ok">✓ 改成：握在手指根部，像提水桶</p></div>
+    <div class="card step" data-s="2"><div class="tn bad">✗ 兩手分開</div><span class="emo" style="text-align:center">👐</span>
+      <p style="font-size:27px">兩隻手各出各的力，像兩個人搶同一把掃把 → <b>力量互相抵消</b>。</p>
+      <p style="font-size:27px;font-weight:800" class="ok">✓ 改成：兩手貼緊，中間不留縫</p></div>
+    <div class="card step" data-s="3"><div class="tn bad">✗ 指節沒對齊</div><span class="emo" style="text-align:center">✊</span>
+      <p style="font-size:27px">上面的手轉太多 → 手腕翻不過去，<b>球棒推不出去</b>。</p>
+      <p style="font-size:27px;font-weight:800" class="ok">✓ 改成：敲門指節排成一直線</p></div>
+  </div>
+  <div class="key step" data-s="4" style="margin-top:22px">🔍 兩人一組互相檢查：握好後把手指張開，握把是不是在<b>手指根部</b>？</div>
+</section>
+
+<!-- 新增：握長握短 -->
+<section class="slide" id="m1choke" data-steps="3">
+  <div class="tag">模組一｜握棒</div>
+  <h2>握長還是握短？像拿掃把一樣</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr;gap:30px">
+    <div class="card step" data-s="1"><div class="tn" style="color:var(--bat)">📏 握長（握在最尾端）</div>
+      <p style="font-size:29px">✓ 棒頭繞的圈比較大 → 球<b>打得比較遠</b><br>✗ 感覺比較重，<b>比較難控制</b></p>
+      <p style="font-size:26px;color:var(--muted)">🧹 像握掃把尾端：一掃一大片，但掃不準角落</p></div>
+    <div class="card step" data-s="2"><div class="tn" style="color:var(--ball)">✂️ 握短（往上移 1～2 個拳頭）</div>
+      <p style="font-size:29px">✓ 比較輕、<b>好控制、揮得快</b><br>✗ 力量小一點，球飛得近一點</p>
+      <p style="font-size:26px;color:var(--muted)">🧹 像握掃把中間：掃角落很精準</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:24px">什麼時候握短？<b>兩好球後</b>、或遇到<b>速球很快的投手</b> → 先求碰到球（模組八「先為不可勝」）</div>
+</section>
+
+<!-- 新增：在家練習 -->
+<section class="slide" id="m1drill" data-steps="4">
+  <div class="tag">模組一｜握棒・練習</div>
+  <h2>在家也能練：讓手更有力、更有感覺</h2>
+  <div class="life3" style="font-size:30px;gap:24px">
+    <div class="card step" data-s="1"><span class="emo">🧺</span><b>擰毛巾</b><br><span style="font-size:25px">把濕毛巾用力擰乾<br>練手腕和握力</span></div>
+    <div class="card step" data-s="2"><span class="emo">🎾</span><b>捏網球</b><br><span style="font-size:25px">看電視時捏一捏<br>左右手各 20 下</span></div>
+    <div class="card step" data-s="3"><span class="emo">📰</span><b>單手抓報紙</b><br><span style="font-size:25px">用一隻手把一張報紙<br>抓成一顆球</span></div>
+  </div>
+  <div class="key step" data-s="4" style="margin-top:26px">⚠️ 練握力是為了「<b>擊球那一刻握得住</b>」—— 準備時還是要像拿小鳥一樣輕輕握。</div>
+</section>
+
+
+<!-- 7 測驗一 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組一｜小測驗</div>
+  <h2>小測驗 1</h2>
+  <div class="q"><div class="qt">① 揮棒時，是什麼力讓球棒不會從手中滑出去？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>重力</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>摩擦力</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>磁力</div>
+    </div></div>
+  <div class="q"><div class="qt">② 下面哪一個會讓摩擦力<b class="bad">變小</b>？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>戴打擊手套</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>手流汗</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>纏握把布</div>
+    </div></div>
+</section>
+
+<!-- 8 測驗二 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組一｜小測驗</div>
+  <h2>小測驗 2</h2>
+  <div class="q"><div class="qt">① 正確的握棒方法是？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>用手指握，敲門指節對齊</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>用手掌心緊緊包住</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>兩手分開越遠越好</div>
+    </div></div>
+  <div class="q"><div class="qt">② 什麼時候要握最緊？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>一直都要最緊</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>擊球的那一刻</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>打完收棒時</div>
+    </div></div>
+</section>
+
+<!-- 新增：測驗三 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組一｜小測驗</div>
+  <h2>小測驗 3</h2>
+  <div class="q"><div class="qt">① 兩好球後，很多打者會「握短一點」，為什麼？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>比較好控制、揮得快</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>球會飛得比較遠</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>看起來比較帥</div>
+    </div></div>
+  <div class="q"><div class="qt">② 用「手掌心」整個包住球棒，會怎樣？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>手腕卡住，揮不快</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>揮得更快</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>完全沒差</div>
+    </div></div>
+</section>
+
+
+<!-- 9 國三預告 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組一｜國三小預告（可跳過）</div>
+  <h2>手只動一點點，棒頭為什麼跑那麼遠？</h2>
+  <p class="lead">像<b>時鐘的指針</b>：中心幾乎不動，針尖卻繞一大圈。國三理化學「<b>槓桿</b>」時會再看到它。</p>
+  <div class="row" style="gap:30px;align-items:flex-start;margin-top:10px">
+    <svg id="lever" viewBox="0 0 760 330" style="width:760px;height:330px"></svg>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1">手（靠近轉動中心）<br>只移動 <b style="color:var(--ball)">一小段</b></div>
+      <div class="step" data-s="2">棒頭（離轉動中心很遠）<br>同時間移動 <b style="color:var(--bat)">一大段</b> → 速度很快！</div>
+    </div>
+  </div>
+  <div class="key step" data-s="3">離轉動中心越遠，跑得越快 → 用棒頭附近擊球（國三上「槓桿與簡單機械」）</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script>
+/* ---------- 球棒與手（側面示意） ---------- */
+function batShape(x0,y0,len,ang=0,col='#1F63D6'){  // 從握把尾端 (x0,y0) 往 ang 方向畫
+  const r=s=>s<.1?11:s<.45?8:s<.75?lerp(8,20,(s-.45)/.3):20;
+  const N=30,top=[],bot=[];for(let i=0;i<=N;i++){const s=i/N,c=pt([x0,y0],ang,len*s),n=pt(c,ang-90,r(s)),m=pt(c,ang+90,r(s));top.push(n);bot.push(m)}
+  return `<path d="M${top.map(P).join(' L')} L${bot.reverse().map(P).join(' L')}Z" fill="${col}"/>`;
+}
+const fist=(x,y,ang=0,lab='')=>`<g transform="translate(${x} ${y}) rotate(${ang})"><rect x="-26" y="-34" width="52" height="68" rx="22" fill="#F2C9A0" stroke="#C99B6E" stroke-width="3"/>
+  ${[-21,-7,7,21].map(d=>`<circle cx="22" cy="${d}" r="6" fill="#E9B88C"/>`).join('')}${lab?`<text y="70" font-size="20" text-anchor="middle" fill="#5A6272">${lab}</text>`:''}</g>`;
+
+/* ---------- 1 標題 ---------- */
+$('#tGrip').innerHTML=`<defs>${marker('tg','#D0263A')}${marker('tf','#178A3E')}</defs>${batShape(130,330,520,-35)}${fist(180,295,-35)}${fist(222,265,-35)}
+  <line x1="520" y1="110" x2="620" y2="40" stroke="#D0263A" stroke-width="9" marker-end="url(#tg)"/><text class="halo" x="560" y="40" font-size="26" font-weight="800" fill="#D0263A" text-anchor="end">往外甩</text>
+  <line x1="300" y1="240" x2="230" y2="290" stroke="#178A3E" stroke-width="9" marker-end="url(#tf)"/><text class="halo" x="300" y="300" font-size="26" font-weight="800" fill="#178A3E">摩擦力</text>`;
+
+/* ---------- 4 互動 ---------- */
+let mu=.6,grip=50,raf4;const NEED=45;
+const g4=$('#g4');
+function draw4(slide=0,rot=0){
+  const c=[180,250];
+  g4.innerHTML=`<circle cx="${c[0]}" cy="${c[1]}" r="12" fill="#5A6272"/><text x="${c[0]}" y="${c[1]+40}" font-size="20" fill="#5A6272" text-anchor="middle">身體</text>
+   <g transform="rotate(${rot} ${c[0]} ${c[1]})">
+     <g transform="translate(${slide} 0)">${batShape(c[0]+40,c[1],420,0,mu<.4?'#5E8FDF':'#1F63D6')}</g>
+     ${fist(c[0]+90,c[1],0)}${fist(c[0]+136,c[1],0)}
+     <rect x="${c[0]+60}" y="${c[1]-40}" width="${grip*1.1+10}" height="8" rx="4" fill="#7A3FC2" opacity=".7"/>
+   </g>`;
+}
+function maxF(){return mu*grip*1.6}
+function update4(){
+  const F=maxF();$('#mF').style.width=Math.min(100,F)+'%';$('#mF').style.background=F>=NEED?'var(--ok)':'var(--bad)';
+  document.querySelectorAll('#surfBtns .btn').forEach(b=>b.classList.toggle('sel',+b.dataset.m===mu));
+  $('#v4').innerHTML='';draw4();
+}
+function swing4(){
+  cancelAnimationFrame(raf4);let t0=null;const F=maxF(),slip=F<NEED,tight=grip>88;
+  const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/(tight?1500:900));
+    const rot=-150+160*k,sl=slip?Math.max(0,(k-.45))*700:0;
+    draw4(sl,rot);
+    if(k<1)raf4=requestAnimationFrame(f);
+    else $('#v4').innerHTML=slip?'<span class="bad">✗ 球棒滑出去了！<br><span style="font-size:24px">摩擦力不夠：握緊一點或讓表面粗一點</span></span>'
+      :tight?'<span style="color:#C08A00">△ 握住了，但揮得很慢<br><span style="font-size:24px">握太緊，手臂變硬</span></span>'
+      :'<span class="ok">✓ 握得剛好！<br><span style="font-size:24px">球棒沒滑掉，也揮得快</span></span>'};
+  raf4=requestAnimationFrame(f);
+}
+$('#gripR').oninput=e=>{grip=+e.target.value;update4()};
+document.querySelectorAll('#surfBtns .btn').forEach(b=>b.onclick=()=>{mu=+b.dataset.m;update4()});
+$('#swing4').onclick=swing4;
+
+/* ---------- 5 握法 ---------- */
+function drawHands(s){
+  const a=-30,b=[150,380],e=pt(b,a,600);
+  const h1=pt(b,a,70),h2=pt(b,a,122);
+  const kn=[pt(h1,a-90,-2),pt(h2,a-90,-2)];
+  $('#hands').innerHTML=`<defs>${marker('hk','#178A3E')}</defs>${batShape(b[0],b[1],600,a)}
+    <text x="${e[0]+6}" y="${e[1]-26}" font-size="22" font-weight="700" fill="#5A6272" text-anchor="middle">棒頭</text>
+    <g opacity="${s>=2?1:.25}">${fist(h1[0],h1[1],a+90,'')}${fist(h2[0],h2[1],a+90,'')}</g>
+    ${s>=2?`<text class="halo" x="${h1[0]-14}" y="${h1[1]+72}" font-size="22" font-weight="800" fill="#5A6272" text-anchor="end">下面的手</text><text class="halo" x="${h2[0]-6}" y="${h2[1]-58}" font-size="22" font-weight="800" fill="#5A6272" text-anchor="end">上面的手</text>`:''}
+    ${s>=1?`<g><g transform="translate(-300,0)"><rect x="460" y="40" width="270" height="140" rx="14" fill="#fff" stroke="#DAD5C8" stroke-width="3"/>
+       <text x="595" y="72" font-size="22" font-weight="800" text-anchor="middle">握把放在這裡</text>
+       <rect x="490" y="90" width="210" height="60" rx="20" fill="#F2C9A0"/>${[0,1,2,3].map(i=>`<line x1="${515+i*52}" y1="90" x2="${515+i*52}" y2="150" stroke="#C99B6E" stroke-width="3"/>`).join('')}
+       <rect x="490" y="132" width="210" height="16" fill="#1F63D6" opacity=".8"/><text x="595" y="172" font-size="18" fill="#1F63D6" text-anchor="middle">↑ 手指根部（不是手掌心）</text></g></g>`:''}
+    ${s>=3?`<line x1="${kn[0][0]-60}" y1="${kn[0][1]+35}" x2="${kn[1][0]+70}" y2="${kn[1][1]-40}" stroke="#178A3E" stroke-width="5" stroke-dasharray="10 7"/>
+       <text class="halo" x="${kn[1][0]+80}" y="${kn[1][1]-40}" font-size="24" font-weight="900" fill="#178A3E">敲門指節排一直線</text>`:''}`;
+}
+
+/* ---------- 9 槓桿 ---------- */
+function drawLever(s){
+  const c=[120,300];
+  $('#lever').innerHTML=`<circle cx="${c[0]}" cy="${c[1]}" r="12" fill="#5A6272"/><text x="${c[0]-22}" y="${c[1]+8}" font-size="20" text-anchor="end" fill="#5A6272">轉動中心</text>
+   <g opacity=".25">${batShape(c[0],c[1],520,-34)}</g>${batShape(c[0],c[1],520,-2)}
+   ${s>=1?`<path d="${arcD(c,110,-34,-2)}" stroke="#E4572E" stroke-width="10" fill="none"/>`:''}
+   ${s>=2?`<path d="${arcD(c,500,-34,-2)}" stroke="#1F63D6" stroke-width="10" fill="none" stroke-dasharray="14 8"/>`:''}`;
+}
+
+/* ---------- 換頁設定 ---------- */
+Deck.onEnter={3:()=>{mu=.6;grip=50;$('#gripR').value=50;update4()}};
+Deck.onStep={4:drawHands,9:Deck.quiz(9),10:Deck.quiz(10),11:Deck.quiz(11),12:drawLever};
+Deck.start();
+</script>
+</body>
+</html>

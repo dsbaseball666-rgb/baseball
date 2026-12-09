@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1F63D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>模組三｜跨步與重心</title>
+<link rel="stylesheet" href="lib/deck.css">
+<style>
+.ph{font-size:28px;font-weight:800;padding:10px 16px;border-radius:12px;border:3px solid var(--line);background:#fff;transition:all .3s}
+.ph.cur{border-color:var(--ink);background:#FFF4D6}
+.ph small{display:block;font-size:23px;font-weight:400;color:var(--muted);margin-top:4px;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">棒球打擊教學</div>
+  <div class="row" style="flex:1;gap:40px">
+    <div style="flex:0 0 620px">
+      <div style="font-size:36px;color:var(--muted);font-weight:700">模組三</div>
+      <div style="font-size:104px;font-weight:900;line-height:1.15;margin:10px 0 30px">跨步<br>與重心</div>
+      <p class="lead">揮棒的力量，<br>是從<b>腳</b>開始的</p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 440" style="flex:1;height:560px"></svg>
+  </div>
+</section>
+
+<!-- 2 力會改變運動 -->
+<section class="slide" data-steps="4">
+  <div class="tag">模組三｜跨步與重心</div>
+  <h2>複習：力可以改變物體的運動</h2>
+  <p style="font-size:26px;color:var(--muted)">紅點＝每隔一樣的時間，球在哪裡　　<b style="color:var(--nrm)">紫色箭頭</b>＝力</p>
+  <div class="cards" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card step" data-s="1"><div class="tn">① 開始動</div><svg class="mv" data-k="start" viewBox="0 0 320 150"></svg><p>本來不動 → 被推一下就動了<br><b>例：投手把球投出去</b></p></div>
+    <div class="card step" data-s="2"><div class="tn">② 變快</div><svg class="mv" data-k="fast" viewBox="0 0 320 150"></svg><p>順著運動方向推 → 越來越快<br><b>例：揮棒越揮越快</b></p></div>
+    <div class="card step" data-s="3"><div class="tn">③ 變慢、停下</div><svg class="mv" data-k="slow" viewBox="0 0 320 150"></svg><p>反方向推 → 越來越慢<br><b>例：手套把球接住</b></p></div>
+    <div class="card step" data-s="4"><div class="tn">④ 改變方向</div><svg class="mv" data-k="turn" viewBox="0 0 320 150"></svg><p>從旁邊推 → 轉彎<br><b>例：球棒把球打回去</b></p></div>
+  </div>
+  <div class="key step" data-s="4" style="margin-top:22px">打擊時，我們的<b>身體</b>也是靠「力」來開始動、停下、轉向！</div>
+</section>
+
+<!-- 3 揮棒四步驟 -->
+<section class="slide" data-steps="4">
+  <div class="tag">模組三｜跨步與重心</div>
+  <h2>揮棒的四個步驟：重心怎麼移動？</h2>
+  <div class="row" style="align-items:flex-start;gap:24px">
+    <div class="panel" style="padding:8px"><svg id="sFig" viewBox="0 0 700 440" style="width:820px;height:515px"></svg></div>
+    <div class="side" style="flex:1;gap:12px">
+      <div class="ph" data-p="1">① 蓄力（抬前腳）<small>重心移到<b>後腳</b>，像拉弓</small></div>
+      <div class="ph" data-p="2">② 跨步<small><b style="color:var(--bat)">後腳推地</b> → 身體<b>開始往前動</b></small></div>
+      <div class="ph" data-p="3">③ 前腳打直、轉髖擊球<small><b style="color:var(--ball)">前腳打直撐住</b> → 身體往前<b>停下來</b>，<br><b style="color:#7A3FC2">髖（屁股）一轉</b>，球棒甩出去（<b>改變方向</b>）；<br><b style="color:var(--bat)">頭和上半身留在後面</b>，不要跟著衝</small></div>
+      <div class="ph" data-p="4">④ 收棒<small>球棒順勢揮完，身體保持平衡</small></div>
+      <div style="font-size:22px;color:var(--muted)"><span style="color:var(--cg);font-size:30px">●</span> 黃點＝重心　虛線＝重心走過的路</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 重心 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組三｜跨步與重心</div>
+  <h2>什麼是「重心」？怎樣才站得穩？</h2>
+  <div class="key" style="font-size:32px">重心：身體的重量好像都集中在這「一點」（大約在肚臍附近）</div>
+  <div class="row" style="align-items:flex-start;gap:24px;margin-top:18px">
+    <div class="card step" data-s="1" style="flex:1"><div class="tn">✗ 兩腳併攏，被輕推一下</div><svg id="stA" viewBox="0 0 560 345" style="height:330px"></svg><p>重心一下就跑出腳的外面 → <b class="bad">站不穩</b></p></div>
+    <div class="card step" data-s="2" style="flex:1"><div class="tn">✓ 兩腳張開（比肩膀寬）</div><svg id="stB" viewBox="0 0 560 345" style="height:330px"></svg><p>重心還在兩腳之間 → <b class="ok">站得穩</b></p></div>
+  </div>
+  <div class="row step" data-s="3" style="justify-content:space-between;margin-top:14px">
+    <div class="key" style="font-size:32px">重心在<b>兩腳之間</b>，才站得穩</div>
+    <div class="note">🧪 試試看：兩人一組，一人併腳站、一人張腳站，輕輕推肩膀比較看看</div>
+  </div>
+</section>
+
+<!-- 5 互動：重心位置 -->
+<section class="slide" data-steps="0">
+  <div class="tag">模組三｜跨步與重心</div>
+  <h2>擊球時，重心要放在哪裡？</h2>
+  <div class="row" id="cgBtns">
+    <button class="btn" data-w="10">留在後腳</button>
+    <button class="btn" data-w="55">✓ 兩腳中間</button>
+    <button class="btn" data-w="88">太往前衝</button>
+    <button class="btn" data-w="112">衝出前腳</button>
+  </div>
+  <div class="row" style="align-items:flex-start;gap:24px;margin-top:12px">
+    <div class="panel" style="padding:8px"><svg id="cgFig" viewBox="0 0 700 440" style="width:780px;height:490px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="row" style="font-size:26px;font-weight:700">後腳 <input type="range" id="cgR" min="0" max="115" style="width:300px"> 前腳</div>
+      <div id="cgV" style="font-size:36px;font-weight:900"></div>
+      <div id="cgT" style="font-size:28px"></div>
+      <div style="font-size:26px;font-weight:700">揮棒力量</div><div class="meter"><div id="cgM"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 前腳＝煞車 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組三｜跨步與重心</div>
+  <h2>前腳要「撐住」：像煞車一樣</h2>
+  <div class="row" style="align-items:flex-start;gap:24px">
+    <div class="card" style="flex:1"><div class="tn">🧪 先試試看</div>
+      <p style="font-size:28px">快走兩步，然後<b>突然停下來</b>。<br>你的上半身會怎樣？</p>
+      <p class="step" data-s="1" style="font-size:28px;color:var(--ball);font-weight:800">→ 上半身會往前「甩」出去！</p>
+      <p class="step" data-s="1" style="font-size:24px;color:var(--muted)">腳停了，上半身還想繼續往前。</p>
+    </div>
+    <div class="card step" data-s="2" style="flex:1"><div class="tn bad">✗ 前腳軟軟的、身體一直往前飄</div>
+      <svg id="brA" viewBox="0 0 400 260" style="height:250px"></svg>
+      <div class="row" style="font-size:24px;font-weight:700">球棒速度 <div class="meter" style="width:220px"><div style="width:35%;background:var(--bad)"></div></div></div></div>
+    <div class="card step" data-s="3" style="flex:1"><div class="tn ok">✓ 前腳打直撐住</div>
+      <svg id="brB" viewBox="0 0 400 260" style="height:250px"></svg>
+      <div class="row" style="font-size:24px;font-weight:700">球棒速度 <div class="meter" style="width:220px"><div style="width:92%"></div></div></div></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:20px">下半身停住 → 上半身和球棒被「甩」出去 → 揮得更快</div>
+</section>
+
+<!-- 新增：跨步常見錯誤 -->
+<section class="slide" id="m3err" data-steps="4">
+  <div class="tag">模組三｜跨步與重心</div>
+  <h2>跨步常見錯誤：你中了幾個？</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card step" data-s="1"><div class="tn bad">✗ 跨太大步</div><p style="font-size:26px">重心掉下去、頭跟著上下晃 → 球看不清楚。</p><p class="ok" style="font-size:26px;font-weight:800">✓ 大約一個半腳掌長，輕輕踩下去</p></div>
+    <div class="card step" data-s="2"><div class="tn bad">✗ 上半身跟著衝出去</div><p style="font-size:26px">頭往前跑 → 球看起來變快，擊球點太前面。</p><p class="ok" style="font-size:26px;font-weight:800">✓ 頭和上半身留在兩腳中間</p></div>
+    <div class="card step" data-s="3"><div class="tn bad">✗ 前腳尖太早朝投手打開</div><p style="font-size:26px">髖提早轉開 → 力量漏掉，外角球打不到。</p><p class="ok" style="font-size:26px;font-weight:800">✓ 腳尖稍微朝內，落地後再轉髖</p></div>
+    <div class="card step" data-s="4"><div class="tn bad">✗ 前膝軟掉</div><p style="font-size:26px">像煞車沒踩住，身體一直往前滑。</p><p class="ok" style="font-size:26px;font-weight:800">✓ 前腳打直撐住，像煞車一樣</p></div>
+  </div>
+</section>
+
+<!-- 新增：跨步時機 -->
+<section class="slide" id="m3timing" data-steps="4">
+  <div class="tag">模組三｜跨步與重心</div>
+  <h2>什麼時候跨？跟著投手的節奏</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr);text-align:center">
+    <div class="card step" data-s="1"><div style="font-size:26px;color:var(--muted)">投手</div><span class="emo">🦵</span><div class="tn">抬腿</div>
+      <div style="font-size:40px;color:var(--muted)">⬇</div><div style="font-size:26px;color:var(--muted)">打者</div><div class="tn" style="color:var(--bat)">後腳蓄力</div><p>重心慢慢放到後腳</p></div>
+    <div class="card step" data-s="2"><div style="font-size:26px;color:var(--muted)">投手</div><span class="emo">🏃</span><div class="tn">往前跨</div>
+      <div style="font-size:40px;color:var(--muted)">⬇</div><div style="font-size:26px;color:var(--muted)">打者</div><div class="tn" style="color:var(--bat)">前腳跨出去</div><p>輕輕地、小小地踩</p></div>
+    <div class="card step" data-s="3"><div style="font-size:26px;color:var(--muted)">投手</div><span class="emo">⚾</span><div class="tn">球出手</div>
+      <div style="font-size:40px;color:var(--muted)">⬇</div><div style="font-size:26px;color:var(--muted)">打者</div><div class="tn" style="color:var(--bat)">前腳已經站穩</div><p>決定：揮，還是不揮</p></div>
+  </div>
+  <div class="key step" data-s="4" style="margin-top:20px">口訣：「<b>他抬我蓄、他跨我跨、球出手我站穩</b>」—— 跨太晚會來不及，太早會等太久。</div>
+</section>
+
+<!-- 新增：跨步練習 -->
+<section class="slide" id="m3drill" data-steps="4">
+  <div class="tag">模組三｜跨步與重心・練習</div>
+  <h2>練習方法：三個小練習</h2>
+  <div class="life3" style="gap:24px">
+    <div class="card step" data-s="1"><span class="emo">🧱</span><b>牆壁前跨步</b><br><span style="font-size:24px">面向投手方向站在牆前，<br>頭離牆一個拳頭；<br>跨步時頭<b>不可以碰到牆</b><br>→ 練上半身留在後面</span></div>
+    <div class="card step" data-s="2"><span class="emo">🧘</span><b>跨完停住數 1、2、3</b><br><span style="font-size:24px">跨完不動，<br>身體不會晃<br>→ 重心放對了</span></div>
+    <div class="card step" data-s="3"><span class="emo">🧻</span><b>毛巾當記號</b><br><span style="font-size:24px">把毛巾放在前腳<br>該落地的位置，<br>每次都踩同一個地方</span></div>
+  </div>
+  <div class="key step" data-s="4" style="margin-top:24px">先<b>慢慢做、做對</b>，再慢慢加快 —— 做錯一百次，不如做對十次。</div>
+</section>
+
+
+<!-- 7 測驗一 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組三｜小測驗</div>
+  <h2>小測驗 1</h2>
+  <div class="q"><div class="qt">① 力可以讓物體怎樣？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>只能讓物體開始動</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>開始動、變快、變慢、轉彎都可以</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>只能讓物體停下來</div>
+    </div></div>
+  <div class="q"><div class="qt">② 跨步時，是什麼讓身體開始往前動？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>後腳推地</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>球棒很重</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>投手投的球</div>
+    </div></div>
+</section>
+
+<!-- 8 測驗二 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組三｜小測驗</div>
+  <h2>小測驗 2</h2>
+  <div class="q"><div class="qt">① 重心在哪裡時，站得最穩？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>後腳的後面</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>兩腳之間</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>前腳的前面</div>
+    </div></div>
+  <div class="q"><div class="qt">② 跨步後前腳落地，前腳要怎樣？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>繼續往前衝</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>踩穩、撐住</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>馬上抬起來</div>
+    </div></div>
+</section>
+
+<!-- 新增：測驗三 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組三｜小測驗</div>
+  <h2>小測驗 3</h2>
+  <div class="q"><div class="qt">① 投手抬腿的時候，打者應該在做什麼？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>已經開始揮棒</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>後腳蓄力，準備跨步</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>站著不動，等球來</div>
+    </div></div>
+  <div class="q"><div class="qt">② 跨步時，頭和上半身應該？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>跟著往前衝</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>留在後面，保持穩定</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>往下蹲低</div>
+    </div></div>
+</section>
+
+
+<!-- 9 國三預告 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組三｜國三小預告（可跳過）</div>
+  <h2>為什麼腳停下來，上半身反而甩出去？</h2>
+  <p class="lead">國三理化會學到「<b>慣性</b>」：東西會想<b>保持原來的運動</b>。</p>
+  <div class="cards" style="grid-template-columns:1fr 1fr;margin-top:18px">
+    <div class="card step" data-s="1"><div class="tn">🚌 公車突然煞車</div><p style="font-size:30px">車停了，人還想往前 → <b>人往前倒</b></p></div>
+    <div class="card step" data-s="2"><div class="tn">⚾ 前腳撐住</div><p style="font-size:30px">下半身停了，上半身和球棒還想往前 → <b>甩出去</b></p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:24px">這叫「牛頓第一運動定律（慣性定律）」，國三上會正式學</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script>
+/* ---------- 打者側面火柴人（面向右邊＝投手方向） ---------- */
+const GY=400;     // 地面
+const POSE={
+  stance:{head:[293,112],neck:[295,150],hip:[300,262],bk:[245,332],ba:[230,400],fk:[358,332],fa:[370,400],hands:[250,140],tip:[205,40]},
+  load:  {head:[262,114],neck:[266,152],hip:[272,262],bk:[240,332],ba:[230,400],fk:[338,312],fa:[345,372],hands:[226,146],tip:[178,46]},
+  stride:{head:[306,117],neck:[306,155],hip:[322,264],bk:[255,334],ba:[230,400],fk:[408,330],fa:[430,400],hands:[252,146],tip:[196,46]},
+  slot:  {head:[308,118],neck:[314,156],hip:[332,263],bk:[272,336],ba:[236,398],fk:[396,334],fa:[430,400],hands:[318,214],tip:[184,226]},
+  hit:   {head:[310,118],neck:[318,156],hip:[340,262],bk:[290,338],ba:[244,396],fk:[388,338],fa:[430,400],hands:[386,226],tip:[526,212]},
+  extend:{head:[312,119],neck:[322,157],hip:[342,262],bk:[296,340],ba:[248,395],fk:[389,337],fa:[430,400],hands:[420,214],tip:[568,198]},
+  wrap:  {head:[318,120],neck:[328,158],hip:[345,262],bk:[302,342],ba:[252,394],fk:[390,336],fa:[430,400],hands:[380,160],tip:[448,34]},
+  finish:{head:[324,120],neck:[330,158],hip:[346,262],bk:[306,344],ba:[256,394],fk:[391,336],fa:[430,400],hands:[276,160],tip:[170,96]},
+};
+/* 棒頭路線：穿過各姿勢的棒頭位置，畫成平滑弧線 */
+const ARC=['stride','slot','hit','extend','wrap','finish'];
+function tipAt(u){
+  const P=ARC.map(n=>POSE[n].tip),n=P.length-1;u=Math.max(0,Math.min(n,u));
+  const i=Math.min(n-1,Math.floor(u)),t=u-i,g=j=>P[Math.max(0,Math.min(n,j))];
+  const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);
+  return [0,1].map(k=>.5*(2*b[k]+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t));
+}
+function poseBetween(na,nb,k){                       // 兩個姿勢之間；揮棒段的棒頭走弧線
+  const p=lerpPose(POSE[na],POSE[nb],k),ia=ARC.indexOf(na),ib=ARC.indexOf(nb);
+  if(ia>=0&&ib===ia+1)p.tip=tipAt(ia+k);
+  return p;
+}
+const lerpPose=(a,b,k)=>{const o={};for(const j in a)o[j]=[lerp(a[j][0],b[j][0],k),lerp(a[j][1],b[j][1],k)];return o};
+function cog(p){                                       // 粗略重心：軀幹為主，腿為輔
+  const x=p.hip[0]*.55+p.neck[0]*.25+p.head[0]*.05+(p.bk[0]+p.fk[0])/2*.15;
+  return [x,p.hip[1]-28];
+}
+function figSVG(p,o={}){
+  const L=(a,b,w=15,c='#3B4252')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const c=cog(p);
+  return `${L(p.hip,p.bk)}${L(p.bk,p.ba)}${L(p.hip,p.fk)}${L(p.fk,p.fa)}
+    <path d="M${p.ba[0]-14} ${p.ba[1]+2} h38" stroke="#222" stroke-width="12" stroke-linecap="round"/>
+    <path d="M${p.fa[0]-14} ${p.fa[1]+2} h38" stroke="#222" stroke-width="12" stroke-linecap="round"/>
+    ${L(p.neck,p.hip,22)}${L(p.neck,p.hands,11,'#5B6475')}
+    ${L(p.hands,p.tip,13,'#1F63D6')}
+    <circle cx="${p.hands[0]}" cy="${p.hands[1]}" r="10" fill="#F2C9A0"/>
+    <circle cx="${p.head[0]}" cy="${p.head[1]}" r="27" fill="#3B4252"/>
+    ${o.cg===false?'':`<line x1="${c[0]}" y1="${c[1]}" x2="${c[0]}" y2="${GY}" stroke="#C08A00" stroke-width="3" stroke-dasharray="8 7"/>
+    <circle cx="${c[0]}" cy="${c[1]}" r="15" fill="#F2B705" stroke="#fff" stroke-width="4"/>`}`;
+}
+function groundSVG(id,p){
+  return `<defs>${marker('a'+id,'#1F63D6')}${marker('b'+id,'#E4572E')}</defs>
+   <rect x="0" y="${GY}" width="700" height="40" fill="#E2CFA9"/><line x1="0" y1="${GY}" x2="700" y2="${GY}" stroke="#A8834D" stroke-width="4"/>
+   <text x="690" y="34" font-size="22" fill="#5A6272" text-anchor="end">投手方向 →</text>`;
+}
+
+/* ---------- 1 標題：循環動畫 ---------- */
+const tFig=$('#tFig'),SEQ=['stance','load','stride','slot','hit','extend','wrap','finish','stance'];
+function loopTitle(ts){
+  const T=ts/900%SEQ.length,i=Math.floor(T),k=T-i,ease=k<.5?2*k*k:1-2*(1-k)**2;
+  const p=poseBetween(SEQ[i],SEQ[Math.min(i+1,SEQ.length-1)],ease);
+  tFig.innerHTML=groundSVG('t',p)+figSVG(p);
+  if(Deck.cur===0)requestAnimationFrame(loopTitle);
+}
+
+/* ---------- 2 力改變運動的小圖 ---------- */
+document.querySelectorAll('svg.mv').forEach(s=>{
+  const k=s.dataset.k,id='mv'+k;let xs,ys=[90,90,90,90,90],F='';
+  if(k==='start'){xs=[40,40,52,80,124];F=`<line x1="10" y1="40" x2="70" y2="40" stroke="#7A3FC2" stroke-width="8" marker-end="url(#${id})"/>`}
+  if(k==='fast'){xs=[30,62,104,156,218];F=`<line x1="120" y1="40" x2="200" y2="40" stroke="#7A3FC2" stroke-width="8" marker-end="url(#${id})"/>`}
+  if(k==='slow'){xs=[30,98,150,186,206];F=`<line x1="260" y1="40" x2="180" y2="40" stroke="#7A3FC2" stroke-width="8" marker-end="url(#${id})"/><path d="M226 70 q22 20 0 40" stroke="#8B5A2B" stroke-width="10" fill="none"/>`}
+  if(k==='turn'){xs=[30,90,146,186,206];ys=[120,118,104,72,28];F=`<line x1="270" y1="100" x2="200" y2="70" stroke="#7A3FC2" stroke-width="8" marker-end="url(#${id})"/>`}
+  s.innerHTML=`<defs>${marker(id,'#7A3FC2')}</defs>`+xs.map((x,i)=>`<circle cx="${x}" cy="${ys[i]}" r="13" fill="#E4572E" opacity="${.3+i*.17}"/>`).join('')+F;
+});
+
+/* ---------- 3 揮棒四步驟 ---------- */
+const sFig=$('#sFig'),STEP_POSE=['stance','load','stride','hit','finish'];
+let raf3,shown3='stance',trail=[],tipTrail=[];
+const PATH3={0:['stance'],1:['load'],2:['stride'],3:['slot','hit'],4:['extend','wrap','finish']};
+function draw3(p,s){
+  let extra='';
+  if(s===2)extra+=`<line x1="${p.ba[0]+20}" y1="${GY+18}" x2="${p.ba[0]-80}" y2="${GY+18}" stroke="#1F63D6" stroke-width="10" marker-end="url(#as)"/><text class="halo" x="${p.ba[0]-20}" y="${GY-14}" font-size="24" font-weight="800" fill="#1F63D6" text-anchor="middle">後腳推地</text>
+    <line x1="${p.hip[0]-10}" y1="200" x2="${p.hip[0]+90}" y2="200" stroke="#7A3FC2" stroke-width="8" marker-end="url(#ms)" opacity=".8"/>`;
+  if(s===3)extra+=`<line x1="${p.hip[0]}" y1="${p.hip[1]}" x2="${p.fa[0]}" y2="${p.fa[1]}" stroke="#E4572E" stroke-width="30" stroke-linecap="round" opacity=".28"/>
+    <text class="halo" x="${p.fa[0]+28}" y="${GY-40}" font-size="26" font-weight="900" fill="#E4572E">前腳打直</text>
+    <path d="M${p.hip[0]-58} ${p.hip[1]+6} A62 22 0 0 0 ${p.hip[0]+58} ${p.hip[1]+6}" stroke="#7A3FC2" stroke-width="7" fill="none" marker-end="url(#ms)"/>
+    <text class="halo" x="${p.hip[0]-66}" y="${p.hip[1]+40}" font-size="26" font-weight="900" fill="#7A3FC2" text-anchor="end">轉髖</text>
+    <line x1="${(p.ba[0]+p.fa[0])/2}" y1="70" x2="${(p.ba[0]+p.fa[0])/2}" y2="${GY}" stroke="#1F63D6" stroke-width="3" stroke-dasharray="6 8" opacity=".6"/>
+    <text class="halo" x="${p.head[0]-40}" y="62" font-size="26" font-weight="900" fill="#1F63D6" text-anchor="end">上半身留在後面</text>
+    <line x1="${p.head[0]-36}" y1="72" x2="${p.head[0]-22}" y2="${p.head[1]-24}" stroke="#1F63D6" stroke-width="5" marker-end="url(#as)"/>`;
+  const tt=tipTrail.length>1?`<path d="M${tipTrail.map(P).join(' L')}" stroke="#1F63D6" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" fill="none" opacity=".7"/>`:'';
+  if(s===3)extra+=`<line x1="180" y1="${p.tip[1]+22}" x2="600" y2="${p.tip[1]+22}" stroke="#1F63D6" stroke-width="2" opacity=".35"/><text class="halo" x="600" y="${p.tip[1]+52}" font-size="24" font-weight="900" fill="#1F63D6" text-anchor="end">球棒水平揮過去</text>`;
+  const tr=trail.length>1?`<path d="M${trail.map(P).join(' L')}" stroke="#C08A00" stroke-width="4" stroke-dasharray="4 8" fill="none"/>`:'';
+  sFig.innerHTML=groundSVG('s',p).replace('</defs>',marker('ms','#7A3FC2')+'</defs>')+tr+tt+figSVG(p)+extra;
+}
+function to3(s){
+  cancelAnimationFrame(raf3);
+  if(s===0)trail=[];
+  if(s<3)tipTrail=[];
+  document.querySelectorAll('#stage .ph').forEach(e=>e.classList.toggle('cur',+e.dataset.p===s));
+  const keys=[shown3,...PATH3[s]],seg=keys.length-1,dur=s>=3?1300:900;let t0=null;
+  const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/dur),e=k<.5?2*k*k:1-2*(1-k)**2;
+    const x=Math.min(seg-1e-9,e*seg),i=Math.floor(x),p=poseBetween(keys[i],keys[i+1],x-i);
+    if(s>0)trail.push(cog(p));if(s>=3)tipTrail.push(p.tip.slice());
+    draw3(p,s);if(k<1)raf3=requestAnimationFrame(f);else shown3=PATH3[s][PATH3[s].length-1]};
+  raf3=requestAnimationFrame(f);
+}
+
+/* ---------- 4 站得穩 ---------- */
+function stanceSVG(wide,tilt){
+  const ax=wide?170:255,bx=wide?390:305,mid=(ax+bx)/2,G=300;
+  const piv=wide?[mid,G]:[bx,G];                         // 窄站：以前腳為支點倒
+  const hip=[mid,180],neck=[mid,80],head=[mid,46];
+  const c=[mid,155];
+  const rot=`rotate(${tilt} ${piv[0]} ${piv[1]})`;
+  const out=!wide&&tilt>0;
+  return `<defs>${marker('pu'+wide,'#7A3FC2')}</defs>
+    <rect x="${ax-10}" y="${G-4}" width="${bx-ax+44}" height="14" fill="${out?'#F4C7C7':'#BFE3C8'}" rx="4"/>
+    <line x1="0" y1="${G+10}" x2="560" y2="${G+10}" stroke="#A8834D" stroke-width="4"/>
+    <g transform="${rot}"><line x1="${hip[0]}" y1="${hip[1]}" x2="${ax+10}" y2="${G}" stroke="#3B4252" stroke-width="14" stroke-linecap="round"/>
+      <line x1="${hip[0]}" y1="${hip[1]}" x2="${bx+10}" y2="${G}" stroke="#3B4252" stroke-width="14" stroke-linecap="round"/>
+      <line x1="${neck[0]}" y1="${neck[1]}" x2="${hip[0]}" y2="${hip[1]}" stroke="#3B4252" stroke-width="22" stroke-linecap="round"/>
+      <circle cx="${head[0]}" cy="${head[1]}" r="26" fill="#3B4252"/>
+      <circle cx="${c[0]}" cy="${c[1]}" r="14" fill="#F2B705" stroke="#fff" stroke-width="4"/></g>
+    ${(()=>{const r=rad(tilt),dx=c[0]-piv[0],dy=c[1]-piv[1],cx=piv[0]+dx*Math.cos(r)-dy*Math.sin(r);
+      return `<line x1="${cx}" y1="${piv[1]+dx*Math.sin(r)+dy*Math.cos(r)}" x2="${cx}" y2="${G}" stroke="#C08A00" stroke-width="3" stroke-dasharray="8 7"/>`})()}
+    <line x1="${mid-170}" y1="90" x2="${mid-80}" y2="90" stroke="#7A3FC2" stroke-width="8" marker-end="url(#pu${wide})"/>
+    <text x="${mid-175}" y="70" font-size="22" fill="#7A3FC2" font-weight="700">輕推</text>
+    <text x="${(ax+bx)/2+16}" y="${G+36}" font-size="20" fill="#5A6272" text-anchor="middle">${wide?'兩腳之間很寬':'兩腳之間很窄'}</text>`;
+}
+const stA=$('#stA'),stB=$('#stB');
+function draw4(s){stA.innerHTML=stanceSVG(false,s>=1?30:0);stB.innerHTML=stanceSVG(true,s>=2?3:0)}
+
+/* ---------- 5 互動：重心位置 ---------- */
+const cgFig=$('#cgFig');
+function poseAt(w){                                    // w：0＝後腳，100＝前腳
+  const k=Math.min(w,100)/100,base=lerpPose(POSE.load,POSE.hit,Math.min(1,k*1.1));
+  const p=lerpPose({...base,ba:[230,400],fa:[430,400]},base,0);
+  p.ba=[230,400];p.fa=[430,400];
+  const shift=(w-55)*1.6;                              // 重心前後移
+  ['hip','neck','head','hands','tip'].forEach(j=>{p[j]=[p[j][0]+shift*(j==='hip'?1:1.3),p[j][1]]});
+  p.bk=[lerp(p.hip[0],230,.55),338];p.fk=[lerp(p.hip[0],430,.6),325];
+  if(w>100){const e=(w-100)*2.2;p.hip=[p.hip[0]+e*1.8,p.hip[1]+e*.3];['neck','head','hands','tip'].forEach(j=>{p[j]=[p[j][0]+e*3,p[j][1]+e*1.2]})}
+  return p;
+}
+function update5(w){
+  $('#cgR').value=w;const p=poseAt(w),c=cog(p);
+  const inside=c[0]>=230&&c[0]<=444;
+  cgFig.innerHTML=groundSVG('c',p)+
+    `<rect x="216" y="${GY-6}" width="244" height="14" rx="4" fill="${inside?'#BFE3C8':'#F4C7C7'}"/>
+     <text x="338" y="${GY+32}" font-size="20" text-anchor="middle" fill="#5A6272">兩腳之間（站得穩的範圍）</text>`+figSVG(p);
+  let v,t,m,col;
+  if(w<35){v='✗ 重心留在後腳';t='身體沒有往前，揮棒沒力，還容易往上「撈」球。';m=35;col='var(--bad)'}
+  else if(w<=72){v='✓ 兩腳中間';t='後腳推、前腳撐住，上半身留在後面，力量最大，身體也穩。';m=95;col='var(--ok)'}
+  else if(w<=100){v='△ 太往前衝';t='身體先衝出去，手跟不上；遇到慢的球容易被騙。';m=55;col='#C08A00'}
+  else{v='✗ 重心衝出前腳';t='重心跑到兩腳外面 → 站不穩，會往前跌倒。';m=15;col='var(--bad)'}
+  $('#cgV').textContent=v;$('#cgV').style.color=col;$('#cgT').textContent=t;
+  $('#cgM').style.width=m+'%';$('#cgM').style.background=col;
+  document.querySelectorAll('#cgBtns .btn').forEach(b=>b.classList.toggle('sel',+b.dataset.w===w));
+}
+$('#cgR').oninput=e=>update5(+e.target.value);
+document.querySelectorAll('#cgBtns .btn').forEach(b=>b.onclick=()=>update5(+b.dataset.w));
+
+/* ---------- 6 前腳煞車小圖 ---------- */
+function brakeSVG(good){
+  const p=lerpPose(POSE.stride,POSE.hit,.85),s=.6,tx=good?0:60;
+  const q={};for(const j in p)q[j]=[p[j][0]*s-60+tx,p[j][1]*s+10];
+  if(!good){q.fk=[q.fk[0]+18,q.fk[1]+22];q.hip=[q.hip[0]+20,q.hip[1]+8]}
+  const G=250;
+  return `<defs>${marker('br'+good,good?'#E4572E':'#7A3FC2')}</defs><line x1="0" y1="${G}" x2="400" y2="${G}" stroke="#A8834D" stroke-width="4"/>
+   <g transform="translate(0 ${G-GY*s-10})">${figSVG(q,{cg:false}).replace(/stroke-width="(\d+)"/g,(m,n)=>`stroke-width="${Math.max(3,n*.7)}"`)}</g>
+   ${good?`<line x1="${q.fa[0]+50}" y1="${G-10}" x2="${q.fa[0]+8}" y2="${G-50}" stroke="#E4572E" stroke-width="8" marker-end="url(#br${good})"/><text class="halo" x="${q.fa[0]+56}" y="${G-34}" font-size="20" font-weight="800" fill="#E4572E">撐住</text>`
+         :`<line x1="${q.hip[0]-120}" y1="40" x2="${q.hip[0]-30}" y2="40" stroke="#7A3FC2" stroke-width="8" marker-end="url(#br${good})"/><text class="halo" x="${q.hip[0]-130}" y="24" font-size="20" font-weight="800" fill="#7A3FC2">一直往前飄</text>`}`;
+}
+$('#brA').innerHTML=brakeSVG(false);$('#brB').innerHTML=brakeSVG(true);
+
+/* ---------- 換頁設定 ---------- */
+Deck.onEnter={0:()=>requestAnimationFrame(loopTitle),2:()=>{shown3='stance';trail=[];tipTrail=[]},4:()=>update5(55)};
+Deck.onStep={2:s=>to3(s),3:draw4,9:Deck.quiz(9),10:Deck.quiz(10),11:Deck.quiz(11)};
+Deck.start();
+</script>
+</body>
+</html>

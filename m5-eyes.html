@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1F63D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>模組五｜擊球點與看球</title>
+<link rel="stylesheet" href="lib/deck.css">
+<style>
+#rtBox{width:820px;height:470px;border-radius:20px;background:#2B3140;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;color:#fff;font-size:44px;font-weight:900;text-align:center;line-height:1.4}
+#rtBox.go{background:#178A3E}
+#rtBox.early{background:#D0263A}
+#rtBall{width:150px;height:150px;border-radius:50%;background:#fff;border:10px solid #E4572E;margin-bottom:18px;display:none}
+.hist{display:flex;gap:10px;flex-wrap:wrap;font-size:26px}
+.hist span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 12px}
+.tl{display:flex;height:70px;border-radius:12px;overflow:hidden;font-size:24px;font-weight:800;color:#fff}
+.tl div{display:flex;align-items:center;justify-content:center;transition:width .5s;white-space:nowrap;overflow:hidden}
+.flow path{fill:none;stroke:#8FB3E8;stroke-width:3;stroke-dasharray:14 16;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-30}}
+.seam{transform-box:view-box;animation:sp .5s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fade{transition:opacity .4s}
+#spinA text,#spinB text{paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">棒球打擊教學</div>
+  <div class="row" style="flex:1;gap:40px">
+    <div style="flex:0 0 640px">
+      <div style="font-size:36px;color:var(--muted);font-weight:700">模組五</div>
+      <div style="font-size:104px;font-weight:900;line-height:1.15;margin:10px 0 30px">擊球點<br>與看球</div>
+      <p class="lead">看得到球，才打得到球<br>——眼睛靠的是<b>光</b></p>
+    </div>
+    <svg id="tEye" viewBox="0 0 720 460" style="flex:1;height:560px"></svg>
+  </div>
+</section>
+
+<!-- 2 怎麼看到球 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組五｜擊球點與看球</div>
+  <h2>眼睛怎麼「看到」球？</h2>
+  <svg id="see" viewBox="0 0 1420 520" style="width:100%;height:540px"></svg>
+  <div class="key step" data-s="3">光照到球 → 從球<b>反射</b> → 直直進到眼睛 → 我們才看到球</div>
+</section>
+
+<!-- 3 頭要穩 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組五｜擊球點與看球</div>
+  <h2>光走直線：頭一晃，球就「跳」</h2>
+  <div class="row" style="align-items:flex-start;gap:24px">
+    <div class="card step" data-s="1" style="flex:1"><div class="tn ok">✓ 頭穩穩的</div><svg id="hdA" viewBox="0 0 620 330" style="height:330px"></svg><p>球走過來的路很順，<b>眼睛看得清楚</b></p></div>
+    <div class="card step" data-s="2" style="flex:1"><div class="tn bad">✗ 頭跟著亂動</div><svg id="hdB" viewBox="0 0 620 330" style="height:330px"></svg><p>看到的球位置一直跳，<b>判斷不準</b></p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:16px">就像拍照：相機一晃，照片就糊 → 打擊時<b>頭要穩、兩眼平視</b></div>
+</section>
+
+<!-- 4 球飛來要多久 -->
+<section class="slide" data-steps="0">
+  <div class="tag">模組五｜擊球點與看球</div>
+  <h2>球從投手到本壘，只要多久？</h2>
+  <div class="row" id="spBtns">
+    <span style="font-size:28px;font-weight:700">球速</span>
+    <button class="btn" data-v="80">80 公里/時</button>
+    <button class="btn" data-v="100">100 公里/時</button>
+    <button class="btn" data-v="120">120 公里/時</button>
+    <button class="btn" data-v="140">140 公里/時</button>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <div style="font-size:30px;line-height:1.6">投手到本壘約 <b>18 公尺</b>　→　球飛過來只要 <b id="tFly" style="font-size:44px;color:var(--ball)"></b> 秒</div>
+    <div class="tl" style="margin-top:14px"><div id="tlSee" style="background:#7A3FC2">看球、判斷</div><div id="tlSwing" style="background:#1F63D6">揮棒 約 0.2 秒</div></div>
+    <div class="row" style="justify-content:space-between;font-size:24px;color:var(--muted);margin-top:8px"><span>← 投手放球</span><span>球到本壘 →</span></div>
+  </div>
+  <div class="key" style="margin-top:18px">揮棒本身要 0.2 秒 → 真正能「看球、決定要不要揮」的時間只剩 <b id="tLeft" style="color:var(--nrm)"></b> 秒！</div>
+  <p class="note" style="margin-top:8px">＊時間 ＝ 距離 ÷ 速度（實際上投手跨步出手，距離會再短一點）</p>
+</section>
+
+<!-- 5 反應測驗 -->
+<section class="slide" data-steps="0">
+  <div class="tag">模組五｜擊球點與看球</div>
+  <h2>反應測驗：看到球就按！</h2>
+  <div class="row" style="align-items:flex-start;gap:28px">
+    <div id="rtBox"><div id="rtBall"></div><div id="rtMsg">點這裡（或按 Enter）開始</div></div>
+    <div class="side" style="flex:1">
+      <div>1. 點一下開始，出現「準備……」</div>
+      <div>2. 等<b style="color:var(--ball)">球出現</b>、畫面變綠</div>
+      <div>3. 馬上再點一下（或按 Enter）</div>
+      <div class="note">太早按會顯示「太早了」</div>
+      <div style="font-weight:800">最近的成績（秒）：</div>
+      <div class="hist" id="rtHist"></div>
+      <div id="rtCmp" style="font-size:26px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 擊球點 -->
+<section class="slide" data-steps="0">
+  <div class="tag">模組五｜擊球點與看球</div>
+  <h2>擊球點：內角打前面、外角打後面</h2>
+  <div class="row" id="locBtns">
+    <span style="font-size:28px;font-weight:700">來球位置（右打者）</span>
+    <button class="btn" data-l="in">內角（靠近身體）</button>
+    <button class="btn" data-l="mid">中間</button>
+    <button class="btn" data-l="out">外角（離身體遠）</button>
+  </div>
+  <div class="row" style="align-items:flex-start;gap:24px;margin-top:12px">
+    <div class="panel" style="padding:8px"><svg id="loc" viewBox="0 0 700 520" style="width:700px;height:520px"></svg></div>
+    <div class="side" style="flex:1">
+      <div id="locT" style="font-size:34px;font-weight:900"></div>
+      <div id="locD" style="font-size:28px"></div>
+      <div class="note">俯視圖（從上往下看）。紅點＝擊球點<br>球打出去的方向，請看「模組七 擊球方向」。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 看球三重點 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組五｜擊球點與看球</div>
+  <h2>看球的三個重點</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card step" data-s="1"><div class="tn">① 頭穩、兩眼平視</div><p style="font-size:28px">頭不要跟著揮棒轉。<br>光走直線，頭一動，看到的球就跳。</p></div>
+    <div class="card step" data-s="2"><div class="tn">② 從投手手上開始看</div><p style="font-size:28px">球只飛 0.5～0.7 秒，<br>越早看到，越有時間判斷。</p></div>
+    <div class="card step" data-s="3"><div class="tn">③ 看到擊球點</div><p style="font-size:28px">眼睛追著球，<br>一直看到球碰到球棒。</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:22px">🧪 練習：拋打時，請拋球的人在球上寫數字，打者要說出看到的數字</div>
+</section>
+
+<!-- 新增：好球帶 -->
+<section class="slide" id="m5zone" data-steps="3">
+  <div class="tag">模組五｜擊球點與看球</div>
+  <h2>好球帶在哪裡？</h2>
+  <div class="row" style="align-items:flex-start;gap:30px">
+    <div class="panel" style="padding:8px"><svg viewBox="0 0 640 470" style="width:640px;height:470px">
+      <line x1="20" y1="440" x2="620" y2="440" stroke="#C9C2B0" stroke-width="4"/>
+      <g stroke="#5A6272" stroke-width="12" stroke-linecap="round" fill="none">
+        <circle cx="160" cy="80" r="30" fill="#5A6272" stroke="none"/>
+        <path d="M160 112 L170 250"/><path d="M170 250 L140 340 L130 438"/><path d="M170 250 L215 340 L225 438"/>
+        <path d="M163 140 L225 170 L250 120"/><path d="M163 140 L240 128"/></g>
+      <line x1="250" y1="120" x2="210" y2="20" stroke="#1F63D6" stroke-width="12" stroke-linecap="round"/>
+      <rect x="300" y="428" width="200" height="14" fill="#fff" stroke="#5A6272" stroke-width="3"/><text x="400" y="466" font-size="20" fill="#5A6272" text-anchor="middle">本壘板（寬 43 公分）</text>
+      <g class="step" data-s="1"><rect x="300" y="195" width="200" height="145" fill="#178A3E" fill-opacity=".18" stroke="#178A3E" stroke-width="5"/>
+        <line x1="175" y1="195" x2="300" y2="195" stroke="#178A3E" stroke-width="3" stroke-dasharray="8 6"/><line x1="215" y1="340" x2="300" y2="340" stroke="#178A3E" stroke-width="3" stroke-dasharray="8 6"/>
+        <text class="halo" x="515" y="202" font-size="22" font-weight="800" fill="#178A3E">胸口</text><text class="halo" x="515" y="347" font-size="22" font-weight="800" fill="#178A3E">膝蓋</text></g>
+      <g class="step" data-s="2" stroke="#178A3E" stroke-width="2"><line x1="367" y1="195" x2="367" y2="340"/><line x1="433" y1="195" x2="433" y2="340"/><line x1="300" y1="243" x2="500" y2="243"/><line x1="300" y1="292" x2="500" y2="292"/></g>
+    </svg></div>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1"><b>高度</b>：從<b>胸口</b>（肩膀和腰帶中間）到<b>膝蓋</b><br><b>寬度</b>：本壘板的寬度</div>
+      <div class="step" data-s="2"><b>分成九宮格</b>：每個人都有自己<b>最會打</b>的格子，也有最不會打的格子。</div>
+      <div class="key step" data-s="3" style="font-size:28px">兩好球之前：只打你最會打的格子（模組八「先為不可勝」）</div>
+    </div>
+  </div>
+</section>
+
+<!-- 新增：打擊挑戰（打者視角） -->
+<section class="slide" id="m5num" data-steps="0">
+  <div class="tag">模組五｜擊球點與看球・互動</div>
+  <h2>打擊挑戰：你是打者，球朝你飛過來！</h2>
+  <div class="row" id="numBtns" style="gap:10px">
+    <button class="btn sm" data-t="1.8">🐢 慢動作</button><button class="btn sm sel" data-t="0.66">⚾ 國中 100 km/h</button><button class="btn sm" data-t="0.46">🔥 職棒 145 km/h</button>
+    <button class="btn go" id="numGo" style="margin-left:12px">▶ 投球</button>
+    <button class="btn" id="numSw" style="background:var(--ball);border-color:var(--ball);color:#fff">🏏 揮棒</button>
+    <button class="btn" id="numAns">看答案</button>
+    <button class="btn sm" id="numLR" style="margin-left:6px">右打者 ⇄</button>
+  </div>
+  <div class="panel noswipe" id="numPanel" style="margin-top:12px;padding:0;overflow:hidden;cursor:pointer"><svg id="numSv" viewBox="0 0 1400 520" style="width:100%;height:auto;display:block"></svg></div>
+  <div id="numV" style="margin-top:10px;font-size:28px;font-weight:900"></div>
+</section>
+
+<!-- 新增：看球練習 -->
+<section class="slide" id="m5drill" data-steps="4">
+  <div class="tag">模組五｜擊球點與看球・練習</div>
+  <h2>眼睛也要訓練：三個看球練習</h2>
+  <div class="life3" style="gap:24px">
+    <div class="card step" data-s="1"><span class="emo">🔢</span><b>數字球</b><br><span style="font-size:25px">在球上寫大大的數字，<br>拋過來時<br>喊出數字再打</span></div>
+    <div class="card step" data-s="2"><span class="emo">🎨</span><b>顏色球</b><br><span style="font-size:25px">兩種顏色的球混著拋：<br>紅色才揮、白色不揮<br>→ 練習「判斷」</span></div>
+    <div class="card step" data-s="3"><span class="emo">🎯</span><b>先盯出手點</b><br><span style="font-size:25px">眼睛先看投手<br>「手放球的地方」，<br>不要看投手的臉</span></div>
+  </div>
+  <div class="key step" data-s="4" style="margin-top:24px">越早看到球，就有越多時間決定「<b>揮，還是不揮</b>」。</div>
+</section>
+
+
+<!-- 進階：球為什麼會轉彎 -->
+<section class="slide" id="m5spin" data-steps="3">
+  <div class="tag">模組五｜進階：會轉彎的球</div>
+  <h2>球為什麼會轉彎？旋轉把空氣「甩」向一邊</h2>
+  <div class="row" id="spinBtns">
+    <span style="font-size:28px;font-weight:700">球種（右投手）</span>
+    <button class="btn" data-k="fast">直球</button>
+    <button class="btn" data-k="change">變速球</button>
+    <button class="btn" data-k="curve">曲球</button>
+    <button class="btn" data-k="slider">滑球</button>
+    <button class="btn" data-k="split">指叉球</button>
+  </div>
+  <div class="row" style="align-items:flex-start;gap:24px;margin-top:14px">
+    <div class="panel" style="padding:8px 10px">
+      <div id="spinView" style="font-size:24px;font-weight:700;color:var(--muted);padding:2px 8px"></div>
+      <svg id="spinA" viewBox="0 0 760 400" style="width:760px;height:400px"></svg>
+    </div>
+    <div class="panel step" data-s="2" style="padding:8px 10px;width:600px">
+      <div style="font-size:24px;font-weight:700;color:var(--muted);padding:2px 8px">從捕手後面看：球到本壘的位置</div>
+      <svg id="spinB" viewBox="0 0 560 300" style="width:560px;height:300px"></svg>
+      <div id="spinRes" style="font-size:27px;font-weight:700;line-height:1.45;padding:4px 10px;white-space:normal"></div>
+    </div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:16px;font-size:30px">空氣被甩向一邊，空氣也把球推向另一邊（模組七的<b>作用力與反作用力</b>）<br><span style="font-size:24px;font-weight:400">＊這叫「馬格努斯效應」，高中物理會再學。</span></div>
+</section>
+
+<!-- 進階：打擊時怎麼看會轉彎的球（投手投球動畫） -->
+<section class="slide" id="m5throw" data-steps="4">
+  <div class="tag">模組五｜進階：會轉彎的球</div>
+  <h2>打擊時，怎麼對付會轉彎的球？</h2>
+  <div class="row" id="thBtns">
+    <span style="font-size:28px;font-weight:700">投一球看看</span>
+    <button class="btn" data-k="fast">直球</button>
+    <button class="btn" data-k="change">變速球</button>
+    <button class="btn" data-k="curve">曲球</button>
+    <button class="btn" data-k="slider">滑球</button>
+    <button class="btn" data-k="split">指叉球</button>
+    <button class="btn go" id="thGo" style="margin-left:auto">▶ 再投一次</button>
+  </div>
+  <div class="panel" style="padding:6px 10px;margin-top:12px">
+    <svg id="thSide" viewBox="0 0 1390 250" style="width:1390px;height:250px"></svg>
+    <svg id="thTop" viewBox="0 0 1390 124" style="width:1390px;height:124px;border-top:2px dashed #E3DED3"></svg>
+  </div>
+  <div class="cards" style="grid-template-columns:repeat(4,1fr);margin-top:14px;gap:16px">
+    <div class="card step" data-s="1"><div class="tn" style="font-size:25px">🔴 看球怎麼轉</div><p style="font-size:22px;margin:0">每種球轉的樣子不一樣，<br>越早認出來越好</p></div>
+    <div class="card step" data-s="2"><div class="tn" style="font-size:25px">⤵️ 曲球：等一下再揮</div><p style="font-size:22px;margin:0">到本壘前才往下掉，<br>不追打膝蓋下的球</p></div>
+    <div class="card step" data-s="3"><div class="tn" style="font-size:25px">⬆️ 直球：瞄準上半部</div><p style="font-size:22px;margin:0">直球掉得比你想的少，<br>常常揮在球的下面</p></div>
+    <div class="card step" data-s="4"><div class="tn" style="font-size:25px">🐢 變速球：重心留後面</div><p style="font-size:22px;margin:0">手臂像直球、球卻比較慢，<br>不要太早往前衝</p></div>
+  </div>
+</section>
+
+
+<!-- 8 測驗一 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組五｜小測驗</div>
+  <h2>小測驗 1</h2>
+  <div class="q"><div class="qt">① 我們為什麼看得到球？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>眼睛發出光照到球</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>光從球反射進眼睛</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>球自己會發光</div>
+    </div></div>
+  <div class="q"><div class="qt">② 打擊時，頭應該怎樣？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>跟著球棒用力轉</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>穩住、兩眼平視</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>閉上眼睛用力揮</div>
+    </div></div>
+</section>
+
+<!-- 9 測驗二 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組五｜小測驗</div>
+  <h2>小測驗 2（右打者）</h2>
+  <div class="q"><div class="qt">① 內角球（靠近身體）的擊球點要在？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>本壘板前面一點</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>本壘板後面一點</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>捕手手套裡</div>
+    </div></div>
+  <div class="q"><div class="qt">② 球速 100 公里/時，球飛到本壘大約要？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>3 秒</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>1.5 秒</div>
+      <div class="opt" data-ok="1"><span class="L">C</span>0.65 秒</div>
+    </div></div>
+</section>
+
+<!-- 新增：測驗三 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組五｜小測驗</div>
+  <h2>小測驗 3</h2>
+  <div class="q"><div class="qt">① 好球帶的高度大約是？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>頭到腰</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>胸口到膝蓋</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>腰到腳踝</div>
+    </div></div>
+  <div class="q"><div class="qt">② 「數字球」練習，主要在練什麼？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>手臂的力量</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>眼睛看清楚球</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>跑步的速度</div>
+    </div></div>
+</section>
+
+
+<!-- 新增：測驗四（會轉彎的球） -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組五｜小測驗</div>
+  <h2>小測驗 4：會轉彎的球</h2>
+  <div class="q"><div class="qt">① 曲球往前滾著轉，把空氣甩到上面，球會？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>往上飄</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>掉得更多</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>直直飛，不受影響</div>
+    </div></div>
+  <div class="q"><div class="qt">② 球會轉彎，和模組七的哪一個觀念有關？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>光的反射</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>作用力與反作用力</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>聲音的振動</div>
+    </div></div>
+</section>
+
+
+<!-- 10 國三預告 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組五｜國三小預告（可跳過）</div>
+  <h2>怎麼算出球飛多久？</h2>
+  <p class="lead">國三理化會學「<b>速度</b>」：速度 ＝ 距離 ÷ 時間</p>
+  <div class="panel step" data-s="1" style="font-size:34px;line-height:1.8;margin-top:18px">
+    100 公里/時 ＝ 每秒約 <b>27.8 公尺</b>（100000 公尺 ÷ 3600 秒）
+  </div>
+  <div class="panel step" data-s="2" style="font-size:34px;line-height:1.8;margin-top:14px">
+    時間 ＝ 距離 ÷ 速度 ＝ 18 ÷ 27.8 ≈ <b style="color:var(--ball)">0.65 秒</b>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:18px">國三上「直線運動」會學到怎麼換算單位和計算速度</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script>
+/* ---------- 共用：眼睛、燈、球 ---------- */
+const eyeSVG=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0 Q0 -46 60 0 Q0 46 -60 0Z" fill="#fff" stroke="#3B4252" stroke-width="6"/><circle r="22" fill="#5B7BD6"/><circle r="10" fill="#111"/><circle cx="-6" cy="-7" r="4" fill="#fff"/></g>`;
+const ballSVG=(x,y,r=34)=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#E4572E" stroke-width="5"/><path d="M${x-r*.55} ${y-r*.8} q${r*.4} ${r*.8} 0 ${r*1.6} M${x+r*.55} ${y-r*.8} q${-r*.4} ${r*.8} 0 ${r*1.6}" stroke="#D0263A" stroke-width="3" fill="none" stroke-dasharray="5 4"/></g>`;
+const sunSVG=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="44" fill="#F2B705"/>${[...Array(10)].map((_,i)=>{const a=i*36,p1=pt([x,y],a,56),p2=pt([x,y],a,76);return `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#F2B705" stroke-width="7" stroke-linecap="round"/>`}).join('')}</g>`;
+
+/* ---------- 1 標題 ---------- */
+$('#tEye').innerHTML=`<defs>${marker('te','#F2B705')}</defs>${sunSVG(110,100)}${ballSVG(520,190,50)}${eyeSVG(160,360,1.3)}
+  <line x1="170" y1="140" x2="462" y2="182" stroke="#F2B705" stroke-width="7" marker-end="url(#te)"/>
+  <line x1="480" y1="226" x2="250" y2="338" stroke="#F2B705" stroke-width="7" marker-end="url(#te)"/>`;
+
+/* ---------- 2 怎麼看到球 ---------- */
+const see=$('#see');
+see.innerHTML=`<defs>${marker('sy','#F2B705')}</defs>${sunSVG(170,110)}
+  <text x="170" y="230" font-size="28" font-weight="700" text-anchor="middle" fill="#8A6A00">光源（太陽、燈）</text>
+  ${ballSVG(760,260,52)}<text x="760" y="352" font-size="28" font-weight="700" text-anchor="middle" fill="#5A6272">球（自己不會發光）</text>
+  ${eyeSVG(1250,300,1.4)}<text x="1250" y="390" font-size="28" font-weight="700" text-anchor="middle" fill="#5A6272">眼睛</text>
+  <g class="s1 fd"><line x1="240" y1="140" x2="690" y2="240" stroke="#F2B705" stroke-width="9" marker-end="url(#sy)"/>
+    <text class="halo" x="450" y="160" font-size="30" font-weight="800" fill="#8A6A00">① 光照到球</text></g>
+  <g class="s2 fd"><line x1="820" y1="270" x2="1150" y2="296" stroke="#F2B705" stroke-width="9" marker-end="url(#sy)"/>
+    <text class="halo" x="980" y="250" font-size="30" font-weight="800" fill="#8A6A00" text-anchor="middle">② 從球反射出來</text></g>
+  <g class="s3 fd"><text class="halo" x="1250" y="200" font-size="30" font-weight="800" fill="#178A3E" text-anchor="middle">③ 進到眼睛 → 看到了！</text>
+    <text x="710" y="470" font-size="26" fill="#5A6272" text-anchor="middle">光是<tspan font-weight="900">直直</tspan>前進的（光的直線傳播）</text></g>`;
+
+/* ---------- 3 頭穩 vs 頭晃 ---------- */
+function headSVG(shaky){
+  const xs=[60,170,280,390,500],ys=shaky?[150,110,190,90,200]:[118,132,146,160,174];
+  let path='M'+xs.map((x,i)=>x+' '+ys[i]).join(' L');
+  return `<rect x="20" y="40" width="580" height="250" rx="14" fill="#EAF2E3"/>
+    <text x="40" y="76" font-size="22" fill="#5A6272">眼睛看到的畫面</text>
+    <path d="${path}" stroke="${shaky?'#D0263A':'#178A3E'}" stroke-width="5" fill="none" stroke-dasharray="${shaky?'10 8':'0'}"/>
+    ${xs.map((x,i)=>`<circle cx="${x}" cy="${ys[i]}" r="${14+i*4}" fill="#fff" stroke="#E4572E" stroke-width="4" opacity="${.35+i*.16}"/>`).join('')}
+    <rect x="${shaky?522:520}" y="200" width="70" height="80" fill="none" stroke="#1F63D6" stroke-width="3" stroke-dasharray="6 5"/>
+    <text x="556" y="300" font-size="18" fill="#1F63D6" text-anchor="middle">好球帶</text>`;
+}
+$('#hdA').innerHTML=headSVG(false);$('#hdB').innerHTML=headSVG(true);
+
+/* ---------- 4 球飛多久 ---------- */
+function update4(v){
+  const t=18/(v*1000/3600),left=Math.max(0,t-.2);
+  $('#tFly').textContent=t.toFixed(2);$('#tLeft').textContent=left.toFixed(2);
+  $('#tlSee').style.width=(left/t*100)+'%';$('#tlSee').textContent=`看球、判斷 ${left.toFixed(2)} 秒`;
+  $('#tlSwing').style.width=(.2/t*100)+'%';
+  document.querySelectorAll('#spBtns .btn').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v));
+}
+document.querySelectorAll('#spBtns .btn').forEach(b=>b.onclick=()=>update4(+b.dataset.v));
+
+/* ---------- 5 反應測驗 ---------- */
+let rtState='idle',rtTimer,rtStart,rtList=[];
+const rtBox=$('#rtBox'),rtMsg=$('#rtMsg'),rtBall=$('#rtBall');
+function rtSet(state,msg){rtState=state;rtBox.className=state==='go'?'go':state==='early'?'early':'';rtMsg.innerHTML=msg;rtBall.style.display=state==='go'?'block':'none'}
+function rtClick(){
+  if(rtState==='idle'||rtState==='done'||rtState==='early'){
+    rtSet('wait','準備……<br><span style="font-size:30px">看到球就按！</span>');
+    rtTimer=setTimeout(()=>{rtSet('go','按！');rtStart=performance.now()},1200+Math.random()*2500);
+  }else if(rtState==='wait'){clearTimeout(rtTimer);rtSet('early','太早了！<br><span style="font-size:30px">點一下再試一次</span>')}
+  else if(rtState==='go'){
+    const t=(performance.now()-rtStart)/1000;rtList.unshift(t);rtList=rtList.slice(0,8);
+    rtSet('done',`${t.toFixed(2)} 秒<br><span style="font-size:30px">點一下再試一次</span>`);
+    $('#rtHist').innerHTML=rtList.map(x=>`<span>${x.toFixed(2)}</span>`).join('');
+    $('#rtCmp').innerHTML=`100 公里/時的球只飛 <b>0.65 秒</b>：你的反應用掉了 <b style="color:var(--ball)">${Math.min(100,t/.65*100).toFixed(0)}%</b>`;
+  }
+}
+rtBox.addEventListener('pointerdown',rtClick);
+
+/* ---------- 6 擊球點（俯視） ---------- */
+const LOC={
+  in: {x:330,y:250,t:'內角球 → 擊球點在「前面」',d:'球靠近身體，要<b>早一點</b>在本壘板前面打，手才伸得開，不會被球「塞」住。'},
+  mid:{x:360,y:300,t:'中間的球 → 擊球點在「中間」',d:'在本壘板前緣附近打到。'},
+  out:{x:400,y:350,t:'外角球 → 擊球點在「後面」',d:'球離身體遠，可以<b>等久一點</b>，讓球飛進來一點再打。'},
+};
+function drawLoc(k){
+  const L=LOC[k],plate=[360,330];
+  const box=`<rect x="95" y="240" width="140" height="190" fill="none" stroke="#B9B2A0" stroke-width="3" stroke-dasharray="10 8"/>
+    <ellipse cx="150" cy="350" rx="34" ry="62" fill="#9AA1AD"/><circle cx="150" cy="350" r="26" fill="#6B7280"/>
+    <text x="150" y="455" font-size="20" text-anchor="middle" fill="#5A6272">右打者</text>`;
+  const lanes={in:322,mid:360,out:398};
+  $('#loc').innerHTML=`<defs>${marker('lc','#E4572E')}</defs>
+    <text x="350" y="30" font-size="22" text-anchor="middle" fill="#5A6272">↑ 投手方向</text>
+    <text x="350" y="510" font-size="22" text-anchor="middle" fill="#5A6272">↓ 捕手方向</text>
+    ${box}<path d="M315 330h90v32l-45 36l-45-36z" fill="#fff" stroke="#888" stroke-width="3"/>
+    <rect x="300" y="160" width="120" height="20" fill="#FDE3D6"/><text x="440" y="176" font-size="20" fill="#E4572E">前面</text>
+    <rect x="300" y="390" width="120" height="20" fill="#E3ECFA"/><text x="440" y="406" font-size="20" fill="#1F63D6">後面</text>
+    ${Object.entries(lanes).map(([n,x])=>`<line x1="${x}" y1="50" x2="${x}" y2="470" stroke="${n===k?'#E4572E':'#DDD'}" stroke-width="${n===k?6:3}" ${n===k?'marker-end="url(#lc)"':''} stroke-dasharray="${n===k?0:'6 6'}"/>`).join('')}
+    ${(()=>{const C=[lanes[k],k==='in'?220:k==='out'?355:300],d=Math.hypot(C[0]-180,C[1]-300),e=[180+(C[0]-180)/d*(d+70),300+(C[1]-300)/d*(d+70)];return `<line x1="180" y1="300" x2="${e[0]}" y2="${e[1]}" stroke="#1F63D6" stroke-width="16" stroke-linecap="round"/>`})()}
+    <circle cx="180" cy="300" r="10" fill="#F2B705"/>
+    <circle cx="${lanes[k]}" cy="${k==='in'?220:k==='out'?355:300}" r="16" fill="#E4572E" stroke="#fff" stroke-width="4"/>`;
+  $('#locT').innerHTML=L.t;$('#locD').innerHTML=L.d;
+  document.querySelectorAll('#locBtns .btn').forEach(b=>b.classList.toggle('sel',b.dataset.l===k));
+}
+document.querySelectorAll('#locBtns .btn').forEach(b=>b.onclick=()=>drawLoc(b.dataset.l));
+
+/* ---------- 換頁設定 ---------- */
+Deck.onEnter={3:()=>update4(100),4:()=>rtSet('idle','點這裡（或按 Enter）開始'),5:()=>drawLoc('in')};
+Deck.onStep={1:s=>{vis(see,'s1',s>=1);vis(see,'s2',s>=2);vis(see,'s3',s>=3)}};
+document.querySelectorAll('.slide').forEach((sl,i)=>{if(sl.querySelector('.qgroup'))Deck.onStep[i]=Deck.quiz(i)});
+
+Deck.keyHook=e=>{if(Deck.cur===4&&e.key==='Enter'){e.preventDefault();rtClick();return true}return false};
+/* ---------- 新增：打擊挑戰（打者視角，透視投影） ---------- */
+// 打者眼睛當相機：X 往右、Y 往上（離地高度，公尺）、Z 往投手方向（公尺）
+// 座標原點＝本壘板中心；X 往一壘側、Z 往投手。右打者站在本壘板左邊，眼睛在 X=-0.85
+const NF=280,NCX=700,NCY=330,EYE=1.6,ZEND=0.45,BALLR=0.037*3,CAMZ=-0.1;   // 頭盔攝影機：在打者頭上   // 球放大 3 倍，比較看得到數字
+let LH=false,SG=1,CAMX=-0.85,CYW=1,SYW=0;          // LH＝左打者（站本壘板右邊，整個畫面左右相反）
+function numSide(lh){LH=lh;SG=lh?-1:1;CAMX=-0.75*SG;const y=SG*42*Math.PI/180;CYW=Math.cos(y);SYW=Math.sin(y)}   // 頭轉向本壘板（像頭盔攝影機）
+numSide(false);
+const PIT=38*Math.PI/180,CP=Math.cos(PIT),SPT=Math.sin(PIT),HZ=NCY-NF*Math.tan(PIT);   // 低頭看本壘板（HZ＝地平線）
+const nC=(X,Y,Z)=>{const dx=X-CAMX,dz=Z-CAMZ,y=EYE-Y,z=dx*SYW+dz*CYW;return [dx*CYW-dz*SYW,y*CP-z*SPT,z*CP+y*SPT]};
+const nPr=c=>[NCX+NF*c[0]/c[2],NCY+NF*c[1]/c[2]];
+const nP=(X,Y,Z)=>nPr(nC(X,Y,Z)),nZ=(X,Y,Z)=>nC(X,Y,Z)[2];
+function nClip(pts,near=.25){const o=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],ia=a[2]>=near,ib=b[2]>=near;
+  if(ia)o.push(a);if(ia!==ib){const t=(near-a[2])/(b[2]-a[2]);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,near])}}return o}
+const nPoly=(wp,Y=0)=>nClip(wp.map(([X,Z])=>nC(X,Y,Z))).map(nPr).map(P).join(' ');
+function nSeg(a,b){let A=nC(a[0],0,a[1]),B=nC(b[0],0,b[1]);if(A[2]<.25&&B[2]<.25)return '';
+  const cut=(p,q)=>{const t=(.25-p[2])/(q[2]-p[2]);return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,.25]};if(A[2]<.25)A=cut(A,B);if(B[2]<.25)B=cut(B,A);return `M${P(nPr(A))} L${P(nPr(B))}`}
+const WIND=.9,SWC=.15,SWT=.42;              // 投手準備時間、按下到擊球 0.15 秒、整個揮棒動作
+const HAND=[700,515],BATL=560,REST=-28;   // 右打者的握把位置；左打者左右鏡像               // 球棒握把（畫面外下方）與長度
+let numT=0.66,numN=0,numRaf,G=null,SC={hit:0,sw:0,p:0};
+function numField(){
+  const arc=(cx,cz,r,a0,a1,n=36)=>{const o=[];for(let i=0;i<=n;i++){const t=(a0+(a1-a0)*i/n)*Math.PI/180;o.push([cx+r*Math.sin(t),cz+r*Math.cos(t)])}return o};
+  const fair=[[0,0],...arc(0,18.4,28.9,71.8,-71.8)];                       // 內野紅土：界內、半徑 29 公尺的弧
+  const grass=[[0,2.6],[12.4,15.0],[0,27.4],[-12.4,15.0]];              // 內野草地（壘包之間）
+  const mound=arc(0,18.4,2.7,0,360,24);
+  return `<rect width="1400" height="${HZ}" fill="#BFDDF2"/><rect y="${HZ-18}" width="1400" height="18" fill="#2E6B3A"/>
+   <rect y="${HZ}" width="1400" height="${520-HZ}" fill="#7DB36B"/>
+   <polygon points="${nPoly(fair)}" fill="#C9A57A"/>
+   <polygon points="${nPoly(grass)}" fill="#8CC07A"/>
+   <polygon points="${nPoly(arc(0,0,4.6,0,360,40))}" fill="#C9A57A"/>
+   <path d="${nSeg([.3,.3],[70,70])} ${nSeg([-.3,.3],[-70,70])}" stroke="#fff" stroke-width="5"/>
+   <path d="${[-1,1].map(k=>{const a=k*.37,b=k*1.59;return [[[a,-.9],[a,.9]],[[b,-.9],[b,.9]],[[a,-.9],[b,-.9]],[[a,.9],[b,.9]]].map(([p,q])=>nSeg(p,q)).join(' ')}).join(' ')}" stroke="#fff" stroke-width="3" opacity=".85" fill="none"/>
+   <polygon points="${nPoly([[-.215,.215],[.215,.215],[.215,0],[0,-.215],[-.215,0]])}" fill="#fff" stroke="#BDB5A2" stroke-width="2"/>
+   ${[[13.7,13.7],[0,27.4],[-13.7,13.7]].map(([x,z])=>`<polygon points="${nPoly([[x-.25,z-.25],[x+.25,z-.25],[x+.25,z+.25],[x-.25,z+.25]])}" fill="#fff"/>`).join("")}
+   <polygon points="${nPoly(mound)}" fill="#C9A57A"/>
+   <polygon points="${nPoly([[-.3,18.35],[.3,18.35],[.3,18.5],[-.3,18.5]],.25)}" fill="#fff"/>`;
+}
+function numPitcher(p){   // p: 0 準備 → 1 球出手 → >1 收尾
+  const Z=18.0,b=.25,O=nP(0,b,Z),K=NF/nZ(0,1,Z),S=(x,y)=>[O[0]+x*K,O[1]-y*K];   // 直立畫（不受低頭的透視影響）
+  const knee=p<.45?[lerp(.12,.28,p/.45),lerp(.5,1.0,p/.45)]:p<.8?[lerp(.28,.32,(p-.45)/.35),lerp(1.0,.45,(p-.45)/.35)]:[.32,.45];
+  const foot=p<.45?[lerp(.12,.2,p/.45),lerp(0,.55,p/.45)]:p<.8?[lerp(.2,.38,(p-.45)/.35),lerp(.55,0,(p-.45)/.35)]:[.38,0];
+  const hip=p<.45?[0,1]:[0,lerp(1,.9,Math.min(1,(p-.45)/.35))];
+  const hand=p<.55?[-.45,1.05]:p<.85?[-.45,lerp(1.05,1.95,(p-.55)/.3)]:p<=1?[lerp(-.45,-.3,(p-.85)/.15),lerp(1.95,1.8,(p-.85)/.15)]:[.15,.95];
+  const sh=[hip[0],hip[1]+.48],hd=[hip[0],hip[1]+.72],zp=nZ(0,1,Z),w=NF*.11/zp;
+  const L=(a,c)=>{const A=S(...a),C=S(...c);return `M${P(A)} L${P(C)}`};
+  return `<g stroke="#2B3A55" stroke-width="${w}" stroke-linecap="round" fill="none">
+     <path d="${L(hip,[-.12,.5])} ${L([-.12,.5],[-.12,0])} ${L(hip,knee)} ${L(knee,foot)} ${L(hip,sh)} ${L(sh,hand)} ${L(sh,[.3,1.3])}"/></g>
+     <circle cx="${S(...hd)[0]}" cy="${S(...hd)[1]}" r="${NF*.13/zp}" fill="#2B3A55"/><circle cx="${S(.3,1.3)[0]}" cy="${S(.3,1.3)[1]}" r="${NF*.1/zp}" fill="#7A4A22"/>
+     ${p<=1?`<circle cx="${S(...hand)[0]}" cy="${S(...hand)[1]}" r="2.5" fill="#fff"/>`:''}`;
+}
+function numBall(X,Y,Z,n,off=[0,0]){
+  let [x,y]=nP(X,Y,Z);x+=off[0];y+=off[1];const r=NF*BALLR/nZ(X,Y,Z),fs=r*1.15;
+  return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#BDB5A2" stroke-width="${Math.max(1,r*.06)}"/>
+    <path d="M${x-r*.75} ${y-r*.55} Q${x-r*.35} ${y} ${x-r*.75} ${y+r*.55} M${x+r*.75} ${y-r*.55} Q${x+r*.35} ${y} ${x+r*.75} ${y+r*.55}" stroke="#D0263A" stroke-width="${Math.max(.6,r*.05)}" fill="none" opacity=".7"/>
+    ${r>3?`<text x="${x}" y="${y+fs*.36}" font-size="${fs}" font-weight="900" fill="#1B2230" text-anchor="middle">${n}</text>`:''}</g>`;
+}
+function numHands(H){return `<g><ellipse cx="${H[0]-22}" cy="${H[1]-8}" rx="42" ry="34" fill="#22304D" stroke="#0F1626" stroke-width="3"/><ellipse cx="${H[0]+24}" cy="${H[1]-30}" rx="40" ry="32" fill="#C23A3A" stroke="#6B1A1A" stroke-width="3"/><path d="M${H[0]-4} ${H[1]-58} q22 -6 40 4" stroke="#fff" stroke-width="6" fill="none"/></g>`}
+function numBatAt(ang){return LH?numBat(180-ang,[1400-HAND[0],HAND[1]])+numHands([1400-HAND[0],HAND[1]]):numBat(ang)+numHands(HAND)}
+function numBat(ang,H=HAND){   // 從畫面下方的手往外伸的球棒（第一人稱）
+  const N=16,top=[],bot=[];for(let i=0;i<=N;i++){const s=i/N,w=s<.35?7:lerp(7,22,Math.min(1,(s-.35)/.4)),c=pt(H,ang,BATL*s);top.push(pt(c,ang-90,w));bot.push(pt(c,ang+90,w))}
+  return `<path d="M${top.map(P).join(' L')} L${bot.reverse().map(P).join(' L')}Z" fill="#9A6A3A" stroke="#5E3D1E" stroke-width="3"/>`;
+}
+function numZone(){const q=[[-.215,1.1],[.215,1.1],[.215,.5],[-.215,.5]].map(([x,y])=>P(nP(x,y,ZEND))).join(' ');
+  return `<polygon points="${q}" fill="#178A3E" fill-opacity=".12" stroke="#178A3E" stroke-width="4" stroke-dasharray="12 8"/>`}
+function numMeter(e){   // 時機條：e 是「真實時間」的誤差（秒），負＝太早
+  const x0=430,x1=970,cx=(x0+x1)/2,sx=(x1-x0)/2/.08,m=Math.max(x0,Math.min(x1,cx+e*sx));
+  return `<g transform="translate(395,-438)"><rect x="${x0-20}" y="452" width="${x1-x0+40}" height="60" rx="12" fill="#fff" opacity=".92"/>
+   <rect x="${cx-.06*sx}" y="470" width="${.12*sx}" height="14" fill="#F2B705" opacity=".5"/><rect x="${cx-.035*sx}" y="470" width="${.07*sx}" height="14" fill="#7DB36B"/><rect x="${cx-.015*sx}" y="470" width="${.03*sx}" height="14" fill="#178A3E"/>
+   <text x="${x0}" y="503" font-size="18" font-weight="800" fill="#5A6272">◀ 太早</text><text x="${cx}" y="503" font-size="18" font-weight="800" fill="#178A3E" text-anchor="middle">剛好</text><text x="${x1}" y="503" font-size="18" font-weight="800" fill="#5A6272" text-anchor="end">太晚 ▶</text>
+   <path d="M${m} 462 l-10 -12 h20z" fill="#D0263A"/><line x1="${m}" y1="462" x2="${m}" y2="490" stroke="#D0263A" stroke-width="4"/></g>`;
+}
+const OUT={ // 擊球結果：飛去哪（X,Z,最高點）、說明
+  hit:{X:0,Z:70,H:5,t:'🎉 安打！時機剛好，打向中外野',c:'#178A3E'},
+  pull:{X:-24,Z:55,H:4,get t(){return `✓ 安打！早一點 → 拉打到${LH?'右':'左'}外野`},c:'#178A3E'},
+  push:{X:24,Z:55,H:4,get t(){return `✓ 安打！晚一點 → 推打到${LH?'左':'右'}外野`},c:'#178A3E'},
+  foulL:{X:-46,Z:34,H:6,get t(){return `界外球：太早了，球被拉到${LH?'右':'左'}邊界外`},c:'#C08A00'},
+  foulR:{X:40,Z:24,H:7,get t(){return `界外球：太晚了，只擦到球，往${LH?'左':'右'}邊飛出界`},c:'#C08A00'},
+  miss:{t:'',c:'#D0263A'}};
+function numScore(){}
+const numScoreSvg=()=>SC.p?`<text class="halo" x="24" y="40" font-size="26" font-weight="900" fill="#1B2230">安打 ${SC.hit}／揮棒 ${SC.sw}／投球 ${SC.p}</text>`:'';
+function numReset(){cancelAnimationFrame(numRaf);G=null;$('#numSv').innerHTML=numField()+numPitcher(0)+numBatAt(REST)+numScoreSvg();
+  $('#numV').innerHTML='按「▶ 投球」→ 時機對了按「🏏 揮棒」（也可以按<b>空白鍵</b>或<b>點畫面</b>）！'}
+function numGo(){
+  cancelAnimationFrame(numRaf);let n;do{n=1+Math.floor(Math.random()*9)}while(n===numN);numN=n;
+  const strike=Math.random()<.6,X1=strike?lerp(-.18,.18,Math.random()):SG*(Math.random()<.5?lerp(-.45,-.3,Math.random()):lerp(.3,.48,Math.random())),
+        Y1=strike?lerp(.55,1.05,Math.random()):(Math.random()<.5?lerp(.42,.48,Math.random()):lerp(1.2,1.35,Math.random()));
+  const TR=Math.min(numT,.66);
+  G={X0:-.3,Y0:2.05,Z0:17.9,X1,Y1,ok:Math.abs(X1)<=.252&&Y1>=.463&&Y1<=1.137,C:9.8*TR*TR/2,
+     sc:numT/TR,tRel:WIND*1000,tArr:(WIND+numT)*1000,sw:null,res:null,hitAt:null,t0:performance.now(),done:false};
+  SC.p++;numScore();$('#numV').textContent='投手準備……';
+  numRaf=requestAnimationFrame(numFrame);
+}
+function ballAt(u){const Z=u<=1?lerp(G.Z0,ZEND,u):Math.max(0,ZEND-(u-1)*15),uu=Math.min(u,1.08);
+  return [lerp(G.X0,G.X1,uu),lerp(G.Y0,G.Y1,uu)+G.C*uu*(1-uu),Z]}
+function numSwing(){
+  if(!G||G.done){if(!G||G.done)numGo();return}
+  if(G.sw!==null)return;
+  G.sw=performance.now()-G.t0;SC.sw++;numScore();
+}
+function numFrame(ts){
+  const t=Math.max(0,ts-G.t0);let svg=numField(),msg=null;
+  svg+=numPitcher(t<G.tRel?t/G.tRel:1+Math.min(1,(t-G.tRel)/(numT*1000)));
+  const uOf=tt=>(tt-G.tRel)/(numT*1000);
+  // 擊球判定（球棒碰到的那一刻）
+  if(G.sw!==null&&!G.res){const tc=G.sw+SWC*G.sc*1000;
+    if(t>=tc){const e=(tc-G.tArr)/1000/G.sc,a=Math.abs(e);G.e=e;
+      G.res=a<=.015?'hit':a<=.035?(e<0?'pull':'push'):a<=.06?(e<0?'foulL':'foulR'):'miss';
+      $('#numV').textContent=G.res==='miss'?'揮空……':'💥 打到了！';if(G.res!=='miss'){G.hitAt=t;G.hp=ballAt(Math.min(1.06,Math.max(.85,uOf(tc))));if(G.res!=='foulL'&&G.res!=='foulR')SC.hit++;numScore()}}}
+  // 球
+  if(G.hitAt!==null){const o=OUT[G.res],v=Math.min(1,(t-G.hitAt)/1400),[X,Y,Z]=G.hp;
+    const w=v*v;if(v<1)svg+=numBall(lerp(X,o.X*SG,w),lerp(Y,1,w)+o.H*4*w*(1-w),lerp(Z,o.Z,w),numN);
+  }else if(t>=G.tRel){const u=uOf(t);if(u<=1.03){const O=nP(0,.25,18),K=NF/nZ(0,1,18),B=nP(G.X0,G.Y0,G.Z0),q=Math.pow(Math.max(0,1-u),3);   // 剛出手時把球對齊投手的手
+    svg+=numBall(...ballAt(u),numN,[(O[0]-.3*K-B[0])*q,(O[1]-1.8*K-B[1])*q])}}
+  // 球棒
+  if(G.sw!==null){const k=(t-G.sw)/(SWT*G.sc*1000),kc=SWC/SWT;
+    let [bx,by]=nP(G.X1,G.Y1,ZEND);if(LH)bx=1400-bx;const ac=Math.atan2(by-HAND[1],bx-HAND[0])*180/Math.PI;
+    const ang=k<=kc?lerp(REST,ac,Math.pow(k/kc,1.6)):ac-150*Math.pow(Math.min(1,(k-kc)/(1-kc)),1.2);svg+=numBatAt(ang)}else svg+=numBatAt(REST);
+  if(G.res)svg+=numMeter(G.e);svg+=numScoreSvg();
+  $('#numSv').innerHTML=svg;
+  if(t>=G.tRel&&t<G.tArr&&!G.res)$('#numV').textContent='看球！';
+  const end=Math.max(G.tArr+350,G.sw!==null?G.sw+SWT*G.sc*1000:0,G.hitAt!==null?G.hitAt+1450:0);
+  if(t<end){numRaf=requestAnimationFrame(numFrame);return}
+  G.done=true;numShowResult();
+}
+function numShowResult(){
+  const ms=e=>Math.round(Math.abs(e)*1000)/1000;
+  let s;
+  if(G.sw===null)s=G.ok?'<span class="bad">沒有揮棒，這球是好球 —— 被三振要小心！</span>':'<span class="ok">✓ 沒有揮，這球是壞球 —— 選得好！</span>';
+  else if(G.res==='miss')s=`<span class="bad">揮空！${G.e<0?'太早':'太晚'}了 ${ms(G.e)} 秒</span>`;
+  else s=`<span style="color:${OUT[G.res].c}">${OUT[G.res].t}</span>`;
+  if(G.sw!==null&&!G.ok)s+='<br><span style="font-size:24px;color:var(--muted)">這球其實是壞球，忍住不揮會更好（按「看答案」）</span>';
+  $('#numV').innerHTML=s+(G.sw===null?'':'　<span style="font-size:24px;color:var(--muted)">球上是幾號？喊出來再按「看答案」</span>');
+}
+function numAns(){if(!G||!G.done)return;
+  $('#numSv').insertAdjacentHTML('beforeend',`<g opacity=".9">${numBall(G.X1,G.Y1,ZEND,numN)}</g>`+numZone()+
+   `<text class="halo" x="${NCX}" y="80" font-size="56" font-weight="900" text-anchor="middle" fill="${G.ok?'#178A3E':'#D0263A'}">${numN} 號・${G.ok?'好球':'壞球'}</text>`)}
+$('#numGo').onclick=numGo;
+$('#numLR').onclick=()=>{numSide(!LH);$('#numLR').textContent=(LH?'左打者':'右打者')+' ⇄';numReset()};$('#numAns').onclick=numAns;$('#numSw').onclick=numSwing;
+$('#numPanel').addEventListener('pointerdown',e=>{e.preventDefault();numSwing()});
+document.querySelectorAll('#numBtns [data-t]').forEach(b=>b.onclick=()=>{numT=+b.dataset.t;document.querySelectorAll('#numBtns [data-t]').forEach(x=>x.classList.toggle('sel',x===b))});
+numReset();
+const NUMI=[...document.querySelectorAll('.slide')].indexOf($('#m5num'));
+Deck.onEnter[NUMI]=()=>{SC={hit:0,sw:0,p:0};numReset()};
+{const kh=Deck.keyHook;Deck.keyHook=e=>{if(Deck.cur===NUMI&&(e.key===' '||e.key==='Enter')){e.preventDefault();numSwing();return true}return kh?kh(e):false}}
+
+
+/* ---------- 進階：球為什麼會轉彎 ---------- */
+// d：球被推的方向（-1＝往上／往外角，1＝往下）；m：旋轉造成的推力大小；end：到本壘時和「不轉的球」差多少
+const SPIN={
+  fast:{view:'從側面看：球往右飛向本壘',spin:'往後轉（後旋）',d:-1,m:1,air:'空氣被甩到下面',push:'球被往上推',
+        res:'比不轉的球<b>高</b> → 掉得比較少，看起來像往上竄（其實還是有往下掉）',end:[0,-62]},
+  change:{view:'從側面看：球往右飛向本壘',spin:'往後轉，但轉得少',d:-1,m:.45,air:'空氣被甩到下面',push:'往上推的力比較小',
+        res:'手臂動作像直球，球卻比較慢 → <b>晚到</b>、掉得比直球多，打者容易太早揮',end:[8,22],cmp:1},
+  curve:{view:'從側面看：球往右飛向本壘',spin:'往前滾（上旋）',d:1,m:1,air:'空氣被甩到上面',push:'球被往下推',
+        res:'比不轉的球<b>低</b> → 掉得特別多，像突然往下沉',end:[0,72]},
+  slider:{view:'從上往下看：球往右飛向本壘',spin:'側著轉（側旋）',d:-1,m:.8,air:'空氣甩向內角',push:'球被推向外角',
+        res:'往<b>旁邊</b>滑 → 右投手對右打者，球往外角跑',end:[96,22]},
+  split:{view:'從側面看：球往右飛向本壘',spin:'幾乎不轉',d:-1,m:.12,air:'空氣幾乎沒被甩',push:'幾乎沒有推力',
+        res:'和不轉的球<b>差不多</b> → 只剩重力，比直球低很多，像突然掉下去',end:[0,6]}
+};
+let spinK='fast';
+function spinDraw(k){
+  spinK=k;const o=SPIN[k],C=[380,200],R=66,d=o.d,air=-d,m=o.m;
+  $('#spinBtns').querySelectorAll('.btn').forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
+  $('#spinView').textContent=o.view;
+  // 空氣流線：迎面吹來（從右往左），繞過球，經過球之後被甩向一邊
+  const ss=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+  const lines=[-165,-118,-72,-26,26,72,118,165].map(y0=>{
+    let dd='';for(let x=760;x>=0;x-=10){
+      const around=Math.sign(y0)*Math.max(0,R+16-Math.abs(y0))*Math.exp(-(((x-C[0])/(R*1.15))**2));
+      const wake=air*m*78*ss((C[0]-x)/280)*Math.exp(-((Math.abs(y0)/230)**2));
+      dd+=(x===760?'M':'L')+x+' '+(C[1]+y0+around+wake).toFixed(1)+' ';
+    }return `<path d="${dd}"/>`}).join('');
+  // 旋轉箭頭畫在推力的另一側，才不會和推力箭頭疊在一起
+  const ccw=d<0,a1=ccw?145:-145,a2=ccw?35:-35,sy=ccw?C[1]+R+42:C[1]-R-10;
+  const f0=C[1]+d*(R+6),f1=f0+d*Math.max(16,92*m),a0=C[1]+air*22,aE=a0+air*Math.max(14,120*m);
+  const top=d<0?38:30,bot=d<0?388:390;
+  $('#spinA').innerHTML=`<defs>${marker('spA','#5B8DD9')}${marker('spF','#D0263A')}${marker('spS','#3B4252')}</defs>
+    <g class="flow">${lines}</g>
+    <circle cx="${C[0]}" cy="${C[1]}" r="${R}" fill="#fff" stroke="#E4572E" stroke-width="5"/>
+    <g class="seam" style="transform-origin:${C[0]}px ${C[1]}px;animation-duration:${m<.3?'3s':'.5s'};animation-direction:${ccw?'reverse':'normal'}">
+      <path d="M${C[0]-R*.55} ${C[1]-R*.8} q${R*.4} ${R*.8} 0 ${R*1.6} M${C[0]+R*.55} ${C[1]-R*.8} q${-R*.4} ${R*.8} 0 ${R*1.6}" stroke="#D0263A" stroke-width="4" fill="none" stroke-dasharray="7 5"/></g>
+    <path d="${arcD(C,R+20,a1,a2)}" fill="none" stroke="#3B4252" stroke-width="5" marker-end="url(#spS)"/>
+    <text x="${C[0]+96}" y="${sy}" font-size="25" font-weight="800" fill="#3B4252">球${o.spin}</text>
+    <g class="fade s1">${m<.3?'':`<line x1="110" y1="${a0}" x2="110" y2="${aE}" stroke="#5B8DD9" stroke-width="9" marker-end="url(#spA)"/>`}
+      <text x="110" y="${air>0?bot:top}" text-anchor="middle" font-size="26" font-weight="800" fill="#2F6BC4">${o.air}</text></g>
+    <g class="fade s2">${m<.3?'':`<line x1="${C[0]}" y1="${f0}" x2="${C[0]}" y2="${f1}" stroke="#D0263A" stroke-width="11" marker-end="url(#spF)"/>`}
+      <text x="${C[0]+22}" y="${d<0?top:bot}" font-size="27" font-weight="900" fill="#D0263A">${o.push}</text></g>
+    <text x="748" y="${d<0?bot:top}" text-anchor="end" font-size="23" fill="#7A8194">球飛向本壘 →</text>`;
+  // 從捕手後面看：好球帶、右打者、不轉的球 vs 這顆球
+  const Z=[280,140],E=[Z[0]+o.end[0],Z[1]+o.end[1]];
+  $('#spinB').innerHTML=`<defs>${marker('spE','#D0263A')}</defs>
+    <rect x="40" y="40" width="74" height="210" rx="34" fill="#C9CED8"/><text x="77" y="284" text-anchor="middle" font-size="22" fill="#5B6275">右打者</text>
+    <rect x="200" y="40" width="160" height="196" fill="none" stroke="#9AA1B2" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="370" y="58" font-size="20" fill="#7A8194">好球帶</text>
+    <path d="M226 262 h108 v12 l-54 18 l-54 -18z" fill="#fff" stroke="#9AA1B2" stroke-width="3"/>
+    <circle cx="${Z[0]}" cy="${Z[1]}" r="20" fill="none" stroke="#9AA1B2" stroke-width="3" stroke-dasharray="5 4"/>
+    <text x="${Z[0]-28}" y="${Z[1]+7}" text-anchor="end" font-size="21" fill="#7A8194">不轉的球</text>
+    ${o.cmp?`<circle cx="${Z[0]+SPIN.fast.end[0]}" cy="${Z[1]+SPIN.fast.end[1]}" r="20" fill="none" stroke="#1F63D6" stroke-width="3" stroke-dasharray="5 4"/><text x="${Z[0]+28}" y="${Z[1]+SPIN.fast.end[1]+7}" font-size="21" fill="#1F63D6">直球</text>`:''}
+    ${Math.hypot(...o.end)>30?`<line x1="${Z[0]}" y1="${Z[1]}" x2="${lerp(Z[0],E[0],1-30/Math.hypot(...o.end))}" y2="${lerp(Z[1],E[1],1-30/Math.hypot(...o.end))}" stroke="#D0263A" stroke-width="6" marker-end="url(#spE)"/>`:''}
+    <circle cx="${E[0]}" cy="${E[1]}" r="20" fill="#fff" stroke="#E4572E" stroke-width="5"/>`;
+  $('#spinRes').innerHTML=o.res;
+  spinVis(Deck.step);
+}
+function spinVis(s){const a=$('#spinA');vis(a,'s1',s>=1);vis(a,'s2',s>=2)}
+const SPINI=[...document.querySelectorAll('.slide')].indexOf($('#m5spin'));
+$('#spinBtns').querySelectorAll('.btn').forEach(b=>b.onclick=()=>spinDraw(b.dataset.k));
+Deck.onEnter[SPINI]=()=>spinDraw('fast');
+Deck.onStep[SPINI]=spinVis;
+
+/* ---------- 進階：投手投球，看球怎麼轉彎 ---------- */
+// 側面看：y 是高低；上面看：h 是左右（負＝往一壘側／外角，遠離右打者）
+const TH={fast:{y:148,h:0,c:'#1F63D6',t:'比不轉的球高',spin:-1},
+  change:{y:198,h:10,c:'#E67E22',t:'比直球晚到、掉得多',spin:-1,slow:1},
+  curve:{y:222,h:6,c:'#D0263A',t:'掉到膝蓋下',spin:1},
+  slider:{y:184,h:-36,c:'#8E44AD',t:'',tt:'往外角滑走',spin:-1},
+  split:{y:181,h:0,c:'#178A3E',t:'和不轉的球差不多',spin:-1}};
+const TH0={x:170,y:100},THX=1286,THG=178,THC=62;   // 出手點、本壘、不轉的球落點、上面看的中線
+let thK='fast',thRaf=0;
+function thPath(o,u1,side){let d='';for(let i=0;i<=40;i++){const u=u1*i/40,x=lerp(TH0.x,THX,u);d+=(i?'L':'M')+x.toFixed(1)+' '+(side?TH0.y+(o-TH0.y)*u*u:THC+o*u*u).toFixed(1)}return d}
+function thArm(a){const S=[112,128],h=pt(S,a,46);return `<line x1="${S[0]}" y1="${S[1]}" x2="${h[0]}" y2="${h[1]}" stroke="#3B4252" stroke-width="9" stroke-linecap="round"/>`}
+function thFrame(k,armA,u,spinA,done){
+  const o=TH[k],X=lerp(TH0.x,THX,u),Y=TH0.y+(o.y-TH0.y)*u*u,H=THC+o.h*u*u;
+  const ball=(x,y)=>`<g transform="translate(${x} ${y}) rotate(${spinA})"><circle r="11" fill="#fff" stroke="#E4572E" stroke-width="3"/><path d="M-4 -9 q5 9 0 18" stroke="#D0263A" stroke-width="2.5" fill="none"/></g>`;
+  $('#thSide').innerHTML=`
+    <text x="8" y="26" font-size="22" font-weight="700" fill="#7A8194">從側面看（高低）</text>
+    <text x="1382" y="26" text-anchor="end" font-size="19" fill="#9AA1B2">＊距離縮短的示意圖</text>
+    <g transform="translate(0 54)"><path d="M20 184 Q110 160 200 184Z" fill="#D9B98A"/><line x1="0" y1="184" x2="1390" y2="184" stroke="#C9B48F" stroke-width="3"/>
+    <g stroke="#3B4252" stroke-width="9" stroke-linecap="round" fill="none"><path d="M112 74 L104 128 L84 178 M104 128 L136 172"/></g>
+    <circle cx="114" cy="56" r="15" fill="#3B4252"/><text x="40" y="64" font-size="22" fill="#3B4252">投手</text>
+    <rect x="1276" y="96" width="22" height="56" fill="none" stroke="#9AA1B2" stroke-width="3" stroke-dasharray="6 4"/>
+    <rect x="1268" y="181" width="40" height="6" fill="#fff" stroke="#9AA1B2" stroke-width="2"/>
+    <g stroke="#9AA1B2" stroke-width="9" stroke-linecap="round" fill="none"><path d="M1338 86 L1342 130 L1326 180 M1342 130 L1360 180 M1338 92 L1318 104 L1300 70"/></g>
+    <circle cx="1338" cy="70" r="14" fill="#9AA1B2"/><text x="1338" y="48" text-anchor="middle" font-size="20" fill="#7A8194">打者</text></g><g stroke="#3B4252" stroke-width="9" stroke-linecap="round">${thArm(armA)}</g>
+    <path d="${thPath(THG,1,1)}" fill="none" stroke="#9AA1B2" stroke-width="3" stroke-dasharray="8 7"/>
+    ${o.slow?`<path d="${thPath(TH.fast.y,1,1)}" fill="none" stroke="#1F63D6" stroke-width="3" stroke-dasharray="4 6"/><text x="1150" y="${TH.fast.y-24}" text-anchor="end" font-size="20" fill="#1F63D6" style="paint-order:stroke;stroke:#fff;stroke-width:6px">直球</text>`:''}
+    ${Math.abs(o.y-THG)>10&&!o.slow?`<text x="1150" y="${o.y<THG?THG+28:THG-12}" text-anchor="end" font-size="20" fill="#7A8194" style="paint-order:stroke;stroke:#fff;stroke-width:6px">不轉的球</text>`:''}
+    ${u>0?`<path d="${thPath(o.y,u,1)}" fill="none" stroke="${o.c}" stroke-width="5"/>`:''}
+    ${u>0&&u<1?ball(X,Y):''}
+    ${done?`<circle cx="${THX}" cy="${o.y}" r="11" fill="#fff" stroke="${o.c}" stroke-width="4"/><text x="${THX-24}" y="${o.y>THG?o.y+8:o.y-4}" text-anchor="end" font-size="25" font-weight="900" fill="${o.c}" style="paint-order:stroke;stroke:#fff;stroke-width:7px">${o.t}</text>`:''}`;
+  $('#thTop').innerHTML=`
+    <text x="8" y="26" font-size="22" font-weight="700" fill="#7A8194">從上面看（左右）</text>
+    <ellipse cx="112" cy="${THC}" rx="58" ry="30" fill="#D9B98A"/><circle cx="112" cy="${THC}" r="13" fill="#3B4252"/>
+    <path d="M${THX-16} ${THC-14} h20 l12 14 l-12 14 h-20z" fill="#fff" stroke="#9AA1B2" stroke-width="2"/>
+    <rect x="${THX-26}" y="${THC+24}" width="60" height="30" fill="none" stroke="#9AA1B2" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="${THX+2}" cy="${THC+40}" r="12" fill="#9AA1B2"/><text x="${THX+46}" y="${THC+47}" font-size="20" fill="#7A8194">右打者</text>
+    <text x="${THX+46}" y="${THC-22}" font-size="20" fill="#7A8194">外角</text>
+    <line x1="${TH0.x}" y1="${THC}" x2="${THX}" y2="${THC}" stroke="#9AA1B2" stroke-width="3" stroke-dasharray="8 7"/>
+    ${u>0?`<path d="${thPath(o.h,u,0)}" fill="none" stroke="${o.c}" stroke-width="5"/>`:''}
+    ${u>0&&u<1?ball(X,H):''}
+    ${done?`<circle cx="${THX}" cy="${THC+o.h}" r="11" fill="#fff" stroke="${o.c}" stroke-width="4"/>${o.tt?`<text x="${THX-24}" y="${THC+o.h+8}" text-anchor="end" font-size="25" font-weight="900" fill="${o.c}" style="paint-order:stroke;stroke:#fff;stroke-width:7px">${o.tt}</text>`:''}`:''}`;
+}
+function thThrow(k){
+  thK=k;cancelAnimationFrame(thRaf);
+  $('#thBtns').querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
+  const W=450,F=TH[k].slow?2000:1500,t0=performance.now(),sp=TH[k].spin*(k==='split'?2:14);
+  const step=now=>{
+    const t=now-t0;
+    if(t<W){thFrame(k,lerp(150,315,(t/W)**2),0,0,false)}           // 手臂從後面往上、往前甩
+    else{const u=Math.min(1,(t-W)/F);thFrame(k,Math.min(390,315+(t-W)/3),u,sp*(t-W)/16,u>=1);if(u>=1)return}
+    thRaf=requestAnimationFrame(step)};
+  thRaf=requestAnimationFrame(step);
+}
+const THI=[...document.querySelectorAll('.slide')].indexOf($('#m5throw'));
+$('#thBtns').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>thThrow(b.dataset.k));
+$('#thGo').onclick=()=>thThrow(thK);
+Deck.onEnter[THI]=()=>thThrow('fast');
+Deck.onStep[THI]=s=>{if(s===2)thThrow('curve');if(s===3)thThrow('fast');if(s===4)thThrow('change')};
+
+Deck.start();
+</script>
+</body>
+</html>

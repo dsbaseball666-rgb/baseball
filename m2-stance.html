@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1F63D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>模組二｜站姿</title>
+<link rel="stylesheet" href="lib/deck.css">
+<style>
+.life3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:28px;line-height:1.5;text-align:center;margin-top:14px}
+.emo{display:block;font-size:100px;line-height:1.35}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">棒球打擊教學</div>
+  <div class="row" style="flex:1;gap:40px">
+    <div style="flex:0 0 640px">
+      <div style="font-size:36px;color:var(--muted);font-weight:700">模組二</div>
+      <div style="font-size:120px;font-weight:900;line-height:1.15;margin:10px 0 30px">站姿</div>
+      <p class="lead">腳怎麼踩，才站得穩、動得快？<br>用<b>壓力</b>來看</p>
+    </div>
+    <svg id="tFeet" viewBox="0 0 700 460" style="flex:1;height:560px"></svg>
+  </div>
+</section>
+
+<!-- 2 生活中的壓力 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組二｜站姿</div>
+  <h2>生活中的「壓力」：碰到的地方大，還是小？</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr;gap:30px">
+    <div class="card step" data-s="1" style="border-color:#E4572E"><div class="tn bad">碰到的地方「小」→ 壓力大</div>
+      <div class="life3">
+        <div><span class="emo">📌</span>圖釘尖尖的，<br>一壓就刺進牆</div>
+        <div><span class="emo">🔪</span>刀口很薄，<br>切菜很輕鬆</div>
+        <div><span class="emo">👠</span>高跟鞋走草地，<br>鞋跟會陷進去</div>
+      </div></div>
+    <div class="card step" data-s="2" style="border-color:#178A3E"><div class="tn ok">碰到的地方「大」→ 壓力小</div>
+      <div class="life3">
+        <div><span class="emo">🎒</span>書包背帶寬，<br>肩膀比較不痛</div>
+        <div><span class="emo">🏖️</span>躺在沙灘上，<br>身體不會陷下去</div>
+        <div><span class="emo">🎿</span>滑雪板很長，<br>在雪上不會陷</div>
+      </div></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:24px">一樣的重量：<b>碰到的面積越小，壓力越大</b><br><span style="font-size:26px;font-weight:400">（課本寫法：壓力 ＝ 力 ÷ 面積）</span></div>
+</section>
+
+<!-- 3 沙灘腳印 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組二｜站姿</div>
+  <h2>在沙灘上踩腳印：哪一種陷最深？</h2>
+  <p style="font-size:28px">同一個人、一樣重，只是站的方法不一樣：</p>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card step" data-s="1"><div class="tn">① 兩隻腳站</div><svg id="pr1" viewBox="0 0 400 300" style="height:280px"></svg><p>兩隻腳一起分擔 → <b class="ok">腳印淺淺的</b></p></div>
+    <div class="card step" data-s="2"><div class="tn">② 一隻腳站</div><svg id="pr2" viewBox="0 0 400 300" style="height:280px"></svg><p>只剩一隻腳 → <b style="color:#C08A00">陷比較深</b></p></div>
+    <div class="card step" data-s="3"><div class="tn">③ 踮腳尖</div><svg id="pr3" viewBox="0 0 400 300" style="height:280px"></svg><p>只剩腳尖一小塊 → <b class="bad">陷最深！</b></p></div>
+  </div>
+  <p class="note step" data-s="3" style="margin-top:14px">🧪 下次到沙坑或沙灘，自己踩踩看！</p>
+</section>
+
+<!-- 4 打擊站姿 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組二｜站姿</div>
+  <h2>打擊站姿的三個重點</h2>
+  <div class="row" style="align-items:flex-start;gap:24px">
+    <div class="panel" style="padding:8px"><svg id="st4" viewBox="0 0 700 460" style="width:700px;height:460px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1"><b>① 兩腳比肩膀寬一點</b><br><span style="font-size:26px">像被人推的時候會自然把腳張開，比較站得穩</span></div>
+      <div class="step" data-s="2"><b>② 膝蓋微彎</b><br><span style="font-size:26px">像要跳起來之前的樣子，隨時可以動</span></div>
+      <div class="step" data-s="3"><b>③ 重量放在「腳掌前半」</b><br><span style="font-size:26px">像守門員準備撲球、賽跑準備起跑的感覺</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 互動：腳底壓力 -->
+<section class="slide" data-steps="0">
+  <div class="tag">模組二｜站姿</div>
+  <h2>身體的重量，要壓在腳底的哪裡？</h2>
+  <div class="row" id="fpBtns">
+    <button class="btn" data-k="heel">重量在腳跟</button>
+    <button class="btn" data-k="ball">✓ 重量在腳掌前半</button>
+    <button class="btn" data-k="toe">重量在腳尖</button>
+  </div>
+  <div class="row" style="align-items:flex-start;gap:24px;margin-top:14px">
+    <div class="panel" style="padding:8px"><svg id="fp" viewBox="0 0 700 440" style="width:700px;height:440px"></svg></div>
+    <div class="side" style="flex:1">
+      <div id="fpV" style="font-size:36px;font-weight:900"></div>
+      <div id="fpT" style="font-size:28px"></div>
+      <div class="note">顏色越紅＝那裡被壓得越用力（從腳底往上看）</div>
+      <div class="note">🧪 試試看：站著把重量放在腳跟，請同學從旁邊說「動！」，比比看誰先動起來。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 釘鞋 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組二｜站姿</div>
+  <h2>為什麼棒球鞋要有「釘子」？</h2>
+  <div class="row" style="align-items:flex-start;gap:24px">
+    <div class="panel" style="padding:8px"><svg id="spk" viewBox="0 0 700 420" style="width:700px;height:420px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1">釘子的尖端<b>面積很小</b></div>
+      <div class="step" data-s="2">→ <b>壓力很大</b> → 刺進土裡</div>
+      <div class="step" data-s="3">→ 腳用力推地、轉身時<b>不會滑</b><br><span style="font-size:26px">足球鞋、登山鞋底的「顆粒」也是一樣的道理</span></div>
+      <div class="note step" data-s="3">🧪 試試看：拿鉛筆，<b>輕輕</b>用尖的那頭和平的那頭壓手掌，比比看感覺。（要輕！）</div>
+    </div>
+  </div>
+</section>
+
+<!-- 新增：三種站法 -->
+<section class="slide" id="m2three" data-steps="3">
+  <div class="tag">模組二｜站姿</div>
+  <h2>三種站法：從上面看你的腳</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card step" data-s="1" style="border-color:var(--ok)"><div class="tn ok">平行式（先學這個）</div><svg class="topst" data-m="sq" viewBox="0 0 400 240"></svg>
+      <p>兩腳連線<b>正對投手</b>，內角、外角都顧得到。</p></div>
+    <div class="card step" data-s="2"><div class="tn">開放式</div><svg class="topst" data-m="open" viewBox="0 0 400 240"></svg>
+      <p>前腳<b>離本壘板遠</b>一點，身體稍微面向投手 → 兩眼好看球，但外角較難打到。</p></div>
+    <div class="card step" data-s="3"><div class="tn">封閉式</div><svg class="topst" data-m="close" viewBox="0 0 400 240"></svg>
+      <p>前腳<b>靠近本壘板</b> → 外角好打，但內角球容易被「塞住」。</p></div>
+  </div>
+  <div class="note" style="margin-top:14px">＊以右打者為例，從天空往下看；投手在上方。</div>
+</section>
+
+<!-- 新增：站多寬 -->
+<section class="slide" id="m2width" data-steps="4">
+  <div class="tag">模組二｜站姿</div>
+  <h2>兩腳要站多寬才剛好？</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card step" data-s="1"><div class="tn bad">✗ 太窄（兩腳併攏）</div><span class="emo" style="text-align:center">🧍</span>
+      <p style="font-size:27px">像在公車上兩腳併攏站：車一晃就倒 → 跨步時<b>重心不穩</b>。</p></div>
+    <div class="card step" data-s="2"><div class="tn bad">✗ 太寬（像蹲馬步）</div><span class="emo" style="text-align:center">🏇</span>
+      <p style="font-size:27px">腳張太開，腰和髖<b>轉不動</b> → 揮不快，也跨不出去。</p></div>
+    <div class="card step" data-s="3" style="border-color:var(--ok)"><div class="tn ok">✓ 比肩膀寬一點</div><span class="emo" style="text-align:center">🙆</span>
+      <p style="font-size:27px">像在公車上<b>站得最穩</b>的樣子，膝蓋微彎，隨時可以動。</p></div>
+  </div>
+  <div class="key step" data-s="4" style="margin-top:22px">🧪 試試看：三種寬度各站一下，請同學從旁邊輕推 —— 哪一種最穩、又最好轉身？</div>
+</section>
+
+<!-- 新增：站在打擊區哪裡 -->
+<section class="slide" id="m2where" data-steps="5">
+  <div class="tag">模組二｜站姿</div>
+  <h2>要站在打擊區的哪裡？</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card step" data-s="1"><div class="tn">⬆️ 站前面（靠投手）</div><p style="font-size:27px">變化球還沒「轉彎」就打到；但看球的時間變短。</p></div>
+    <div class="card step" data-s="2"><div class="tn">⬇️ 站後面（靠捕手）</div><p style="font-size:27px">可以<b>多看一點點時間</b> → 適合對付速球很快的投手。</p></div>
+    <div class="card step" data-s="3"><div class="tn">⬅️ 離本壘板近</div><p style="font-size:27px">外角球打得到；但內角球要小心被塞住。</p></div>
+    <div class="card step" data-s="4"><div class="tn">➡️ 離本壘板遠</div><p style="font-size:27px">內角球好打；但外角球可能<b>碰不到</b>。</p></div>
+  </div>
+  <div class="key step" data-s="5" style="margin-top:20px">✅ 檢查距離：站好後把球棒伸出去，<b>棒頭要碰得到本壘板外側的邊</b>。</div>
+</section>
+
+
+<!-- 7 測驗一 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組二｜小測驗</div>
+  <h2>小測驗 1</h2>
+  <div class="q"><div class="qt">① 一樣的重量，碰到的面積越小，壓力會？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>越大</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>越小</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>不變</div>
+    </div></div>
+  <div class="q"><div class="qt">② 穿高跟鞋走草地，鞋跟為什麼會陷進去？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>高跟鞋比較重</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>草地會吸鞋子</div>
+      <div class="opt" data-ok="1"><span class="L">C</span>鞋跟很小，壓力很大</div>
+    </div></div>
+</section>
+
+<!-- 8 測驗二 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組二｜小測驗</div>
+  <h2>小測驗 2</h2>
+  <div class="q"><div class="qt">① 打擊預備時，重量要放在腳的哪裡？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>腳跟</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>腳掌前半</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>腳尖</div>
+    </div></div>
+  <div class="q"><div class="qt">② 釘鞋的釘子為什麼抓得住地？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>釘子很重</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>面積小、壓力大，刺進土裡</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>釘子有磁力</div>
+    </div></div>
+</section>
+
+<!-- 新增：測驗三 -->
+<section class="slide" data-steps="2">
+  <div class="tag">模組二｜小測驗</div>
+  <h2>小測驗 3</h2>
+  <div class="q"><div class="qt">① 兩腳站得太寬（像蹲馬步），會怎樣？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>腰和髖轉不動</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>很容易被推倒</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>球會變慢</div>
+    </div></div>
+  <div class="q"><div class="qt">② 投手的速球非常快，可以站在打擊區的哪裡？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>最前面</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>後面一點，多看一點時間</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>踩在本壘板上</div>
+    </div></div>
+</section>
+
+
+<!-- 9 國三預告 -->
+<section class="slide" data-steps="3">
+  <div class="tag">模組二｜國三小預告（可跳過）</div>
+  <h2>為什麼兩腳張開，比較難被推倒？</h2>
+  <p class="lead">國三理化會學「<b>力矩</b>」：讓東西「轉動」的效果。</p>
+  <div class="row" style="gap:30px;align-items:flex-start;margin-top:10px">
+    <svg id="torq" viewBox="0 0 760 330" style="width:760px;height:330px"></svg>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1">被推倒＝身體繞著<b>腳</b>轉下去</div>
+      <div class="step" data-s="2">兩腳張開 → 重心離「轉動的點」比較遠 → 要<b>更大的力</b>才推得倒</div>
+    </div>
+  </div>
+  <div class="key step" data-s="3">力矩 ＝ 力 × 力臂（國三上「力矩與槓桿」）</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script>
+/* ---------- 腳掌（從腳底看）---------- */
+const FOOT='M0 -150 C38 -150 58 -120 60 -80 C62 -40 48 0 44 40 C40 90 46 120 30 140 C16 158 -20 160 -34 140 C-48 118 -40 80 -44 40 C-48 0 -62 -40 -58 -80 C-56 -120 -38 -150 0 -150Z';
+function footSVG(x,y,s,heat,id){                       // heat：{heel, ball, toe} 0～1
+  const spot=(cx,cy,r,v)=>v>0?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#hg${id})" opacity="${v}"/>`:'';
+  return `<defs><radialGradient id="hg${id}"><stop offset="0" stop-color="#D0263A"/><stop offset=".5" stop-color="#F28B30" stop-opacity=".8"/><stop offset="1" stop-color="#F2B705" stop-opacity="0"/></radialGradient>
+    <clipPath id="fc${id}"><path d="${FOOT}"/></clipPath></defs>
+    <g transform="translate(${x} ${y}) scale(${s})"><path d="${FOOT}" fill="#F6E1CB" stroke="#C99B6E" stroke-width="4"/>
+    <g clip-path="url(#fc${id})">${spot(0,115,70,heat.heel)}${spot(-6,-70,78,heat.ball)}${spot(-10,-140,50,heat.toe)}</g>
+    ${[[-40,-172,13],[-14,-182,14],[10,-178,12],[30,-168,11],[46,-152,10]].map(([a,b,r])=>`<ellipse cx="${a}" cy="${b}" rx="${r}" ry="${r*1.25}" fill="#F6E1CB" stroke="#C99B6E" stroke-width="3"/>`).join('')}</g>`;
+}
+
+/* ---------- 1 標題 ---------- */
+$('#tFeet').innerHTML=footSVG(250,250,1.1,{heel:.25,ball:1,toe:.2},'t1')+footSVG(470,230,1.1,{heel:.25,ball:1,toe:.2},'t2');
+
+/* ---------- 3 沙灘腳印 ---------- */
+function prints(kind){                                  // kind：two / one / toe
+  const depth={two:1,one:2,toe:7}[kind],heat={heel:.5,ball:.8,toe:.4};
+  const toeOnly=kind==='toe';
+  const foot=(x,id)=>toeOnly
+    ?`<g><clipPath id="tc${id}"><rect x="${x-80}" y="0" width="160" height="140"/></clipPath><g clip-path="url(#tc${id})">${footSVG(x,180,.75,{heel:0,ball:1,toe:1},id)}</g></g>`
+    :footSVG(x,130,.75,heat,id);
+  const fs=kind==='two'?foot(140,kind+'a')+foot(260,kind+'b'):foot(200,kind+'a');
+  return `<rect x="0" y="0" width="400" height="230" rx="12" fill="#F1E2B8"/>${fs}
+    <text x="20" y="262" font-size="22" font-weight="800" fill="#7A5A1C">陷下去</text>
+    <rect x="110" y="244" width="270" height="24" rx="6" fill="#fff" stroke="#C9A96E" stroke-width="2"/>
+    <rect x="110" y="244" width="${270*depth/7}" height="24" rx="6" fill="${depth>5?'#D0263A':depth>1?'#C08A00':'#178A3E'}"/>`;
+}
+$('#pr1').innerHTML=prints('two');$('#pr2').innerHTML=prints('one');$('#pr3').innerHTML=prints('toe');
+
+/* ---------- 4 打擊站姿 ---------- */
+function drawStance(s){
+  const G=420,ba=[200,G],fa=[480,G],hip=[340,250],neck=[335,140];
+  const bk=s>=2?[230,335]:[255,335],fk=s>=2?[455,335]:[430,335];
+  $('#st4').innerHTML=`<defs>${marker('w1','#178A3E')}</defs><rect x="0" y="${G}" width="700" height="40" fill="#E2CFA9"/>
+    <g stroke="#3B4252" stroke-linecap="round" fill="none"><path d="M${hip} L${bk} L${ba}" stroke-width="16"/><path d="M${hip} L${fk} L${fa}" stroke-width="16"/>
+    <path d="M${neck} L${hip}" stroke-width="24"/><path d="M${neck} L280 150" stroke-width="11"/></g>
+    <line x1="280" y1="150" x2="220" y2="40" stroke="#1F63D6" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="335" cy="100" r="30" fill="#3B4252"/>
+    <path d="M${ba[0]-20} ${G-2} h46 M${fa[0]-20} ${G-2} h46" stroke="#222" stroke-width="12" stroke-linecap="round"/>
+    ${s>=1?`<line x1="${ba[0]}" y1="${G+24}" x2="${fa[0]}" y2="${G+24}" stroke="#178A3E" stroke-width="5"/><text x="${(ba[0]+fa[0])/2}" y="${G+40}" font-size="0"></text>
+      <line x1="290" y1="130" x2="380" y2="130" stroke="#7A3FC2" stroke-width="4" stroke-dasharray="6 5"/><text class="halo" x="400" y="136" font-size="22" font-weight="800" fill="#7A3FC2">肩寬</text>
+      <text class="halo" x="${(ba[0]+fa[0])/2}" y="${G-14}" font-size="22" font-weight="800" fill="#178A3E" text-anchor="middle">比肩膀寬一點</text>`:''}
+    ${s>=2?`<path d="${arcD(bk,36,-70,70)}" stroke="#E4572E" stroke-width="5" fill="none"/><path d="${arcD(fk,36,110,250)}" stroke="#E4572E" stroke-width="5" fill="none"/>
+      <text class="halo" x="${fk[0]+40}" y="${fk[1]}" font-size="22" font-weight="800" fill="#E4572E">膝蓋微彎</text>`:''}
+    ${s>=3?`<circle cx="${ba[0]+14}" cy="${G-4}" r="12" fill="#D0263A"/><circle cx="${fa[0]+14}" cy="${G-4}" r="10" fill="#D0263A"/>
+      <text class="halo" x="${ba[0]+14}" y="${G-26}" font-size="20" font-weight="800" fill="#D0263A" text-anchor="middle">腳掌前半</text>`:''}`;
+}
+
+/* ---------- 5 腳底壓力 ---------- */
+const FP={
+  heel:{h:{heel:1,ball:.15,toe:0},v:'✗ 重量在腳跟',c:'var(--bad)',t:'腳跟壓力最大 → 身體容易往後倒，要動之前得先把重量移到前面，<b>反應變慢</b>。'},
+  ball:{h:{heel:.3,ball:1,toe:.25},v:'✓ 重量在腳掌前半',c:'var(--ok)',t:'腳掌前半壓力最大 → 穩穩的，又<b>隨時可以動</b>（跨步、轉身都快）。'},
+  toe: {h:{heel:0,ball:.35,toe:1},v:'✗ 重量在腳尖',c:'var(--bad)',t:'只有腳尖一小塊在出力 → 面積小、壓力集中，<b>站不穩</b>，容易往前衝。'},
+};
+function drawFP(k){
+  const f=FP[k];
+  $('#fp').innerHTML=footSVG(230,240,1.15,f.h,'a')+footSVG(470,240,1.15,f.h,'b')+
+    `<text x="230" y="430" font-size="22" text-anchor="middle" fill="#5A6272">後腳</text><text x="470" y="430" font-size="22" text-anchor="middle" fill="#5A6272">前腳</text>
+     <text x="40" y="40" font-size="22" fill="#5A6272">↑ 腳尖</text><text x="40" y="410" font-size="22" fill="#5A6272">↓ 腳跟</text>`;
+  $('#fpV').textContent=f.v;$('#fpV').style.color=f.c;$('#fpT').innerHTML=f.t;
+  document.querySelectorAll('#fpBtns .btn').forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
+}
+document.querySelectorAll('#fpBtns .btn').forEach(b=>b.onclick=()=>drawFP(b.dataset.k));
+
+/* ---------- 6 釘鞋 ---------- */
+function drawSpike(s){
+  const G=260;
+  $('#spk').innerHTML=`<defs>${marker('sk','#7A3FC2')}</defs><rect x="0" y="${G}" width="700" height="160" fill="#C9A46B"/><text x="660" y="400" font-size="22" fill="#6B4E22" text-anchor="end">泥土</text>
+    <path d="M120 ${G-90} Q120 ${G-150} 240 ${G-150} L480 ${G-120} Q600 ${G-110} 600 ${G-60} L600 ${G-30} L120 ${G-30}Z" fill="#333"/>
+    <rect x="120" y="${G-40}" width="480" height="18" fill="#555"/>
+    ${[170,260,350,440,530].map(x=>`<path d="M${x-12} ${G-22} L${x+12} ${G-22} L${x} ${G+(s>=2?26:2)}Z" fill="#C8CCD2" stroke="#888" stroke-width="2"/>`).join('')}
+    ${s>=1?`<circle cx="350" cy="${G+(s>=2?26:2)}" r="20" fill="none" stroke="#D0263A" stroke-width="4"/><text class="halo" x="380" y="${G+70}" font-size="22" font-weight="800" fill="#D0263A">尖端面積很小</text>`:''}
+    ${s>=3?`<line x1="560" y1="${G-180}" x2="420" y2="${G-180}" stroke="#7A3FC2" stroke-width="9" marker-end="url(#sk)"/><text class="halo" x="490" y="${G-196}" font-size="24" font-weight="800" fill="#7A3FC2" text-anchor="middle">用力推地也不滑</text>`:''}`;
+}
+
+/* ---------- 9 力矩 ---------- */
+function drawTorq(s){
+  const G=300;
+  const fig=(cx,half,tilt,col)=>{const piv=[cx+half,G];return `<g transform="rotate(${tilt} ${piv[0]} ${piv[1]})">
+    <path d="M${cx} 190 L${cx-half} ${G} M${cx} 190 L${cx+half} ${G} M${cx} 100 L${cx} 190" stroke="${col}" stroke-width="14" stroke-linecap="round"/><circle cx="${cx}" cy="76" r="22" fill="${col}"/>
+    <circle cx="${cx}" cy="170" r="11" fill="#F2B705" stroke="#fff" stroke-width="3"/></g>
+    <circle cx="${piv[0]}" cy="${G}" r="8" fill="#D0263A"/>
+    ${s>=2?`<line x1="${cx}" y1="${G+18}" x2="${piv[0]}" y2="${G+18}" stroke="#178A3E" stroke-width="6"/><text x="${(cx+piv[0])/2}" y="${G+30}" font-size="0"></text>`:''}`};
+  $('#torq').innerHTML=`<line x1="0" y1="${G}" x2="760" y2="${G}" stroke="#A8834D" stroke-width="4"/>
+    ${fig(190,25,s>=1?16:0,'#9AA1AD')}${fig(560,110,0,'#3B4252')}
+    <text x="190" y="${G+24}" font-size="0"></text>
+    <text x="215" y="30" font-size="22" text-anchor="middle" fill="#5A6272">兩腳併攏：一推就轉倒</text>
+    <text x="560" y="30" font-size="22" text-anchor="middle" fill="#5A6272">兩腳張開：很難推倒</text>
+    ${s>=2?`<text class="halo" x="560" y="${G+24}" font-size="20" font-weight="800" fill="#178A3E" text-anchor="middle">力臂長</text>`:''}`;
+}
+
+/* ---------- 換頁設定 ---------- */
+Deck.onEnter={4:()=>drawFP('ball')};
+Deck.onStep={3:drawStance,5:drawSpike,9:Deck.quiz(9),10:Deck.quiz(10),11:Deck.quiz(11),12:drawTorq};
+/* ---------- 新增：三種站法（俯視） ---------- */
+document.querySelectorAll('.topst').forEach(sv=>{
+  const m=sv.dataset.m,fx=m==='open'?92:m==='close'?178:135,bx=135;
+  const foot=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="40" transform="rotate(${r} ${x} ${y})" fill="#1B2230"/>`;
+  sv.innerHTML=`<defs>${marker('ts'+m,'#5A6272')}</defs>
+   <rect x="40" y="30" width="190" height="200" fill="none" stroke="#DAD5C8" stroke-width="4"/>
+   <path d="M250 110 L330 110 L330 160 L290 190 L250 160Z" fill="#fff" stroke="#5A6272" stroke-width="4"/>
+   <text x="290" y="220" font-size="20" fill="#5A6272" text-anchor="middle">本壘板</text>
+   <line x1="290" y1="100" x2="290" y2="20" stroke="#5A6272" stroke-width="4" marker-end="url(#ts${m})"/><text x="304" y="34" font-size="20" fill="#5A6272">投手</text>
+   <line x1="${bx}" y1="175" x2="${fx}" y2="70" stroke="#E4572E" stroke-width="4" stroke-dasharray="8 6"/>
+   ${foot(fx,70,m==='open'?-20:m==='close'?15:0)}${foot(bx,175,0)}
+   <text x="${fx}" y="20" font-size="20" font-weight="800" fill="#1B2230" text-anchor="middle">前腳</text><text x="${bx-60}" y="180" font-size="20" font-weight="800" text-anchor="middle">後腳</text>`;
+});
+
+
+Deck.start();
+</script>
+</body>
+</html>
