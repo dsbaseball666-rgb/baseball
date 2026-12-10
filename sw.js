@@ -1,5 +1,5 @@
 /* 離線使用：有網路時一律拿最新版（順便存起來），沒網路才用存好的 */
-const CACHE='baseball-v6';
+const CACHE='baseball-v7';
 const CORE=['./','index.html','m1-grip.html','m2-stance.html','m3-stride.html','m4-swing.html','m5-eyes.html','m6-sweetspot.html','m7-direction.html','m8-strategy.html',
   'lib/deck.css','lib/deck.js','lib/mobile.js','lib/swing-detect.js','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));self.skipWaiting()});

@@ -357,14 +357,24 @@ class Swing{
     const tm=(1210-550*e)/1210, xm=1360-660*tm, ym=ballY(xm);
     const [a,b]=overlap(this.deg), hit=useBat&&xm>=a&&xm<=b;
     const T=1300,tEnd=1.75;let t0=null,shown=false;
+    // 打到之後球往哪飛：看揮棒角度。砍劈→往地上打（滾地球）、撈球→往天上（高飛球）、貼著來球線→平飛
+    const kind=this.deg<3?'ground':this.deg>15?'fly':'line';
+    const th={ground:-28,line:16,fly:58}[kind]*Math.PI/180,V={ground:760,line:950,fly:580}[kind];
+    let hx=0,hy=0,vx=V*Math.cos(th),vy=-V*Math.sin(th),tl=null;const GY=454,G=700;
     const f=ts=>{
       if(t0===null)t0=ts;const t=(ts-t0)/T;
       let bx,by;
-      if(hit&&t>tm){const k=t-tm;bx=xm+900*k;by=ym-520*k}else{bx=1360-660*t;by=ballY(bx)}
+      if(hit&&t>tm){
+        if(tl===null){tl=tm;hx=xm;hy=ym}
+        const dt=t-tl;tl=t;vy+=G*dt;hx+=vx*dt;hy+=vy*dt;
+        if(hy>GY){hy=GY;vy=-Math.abs(vy)*0.45;vx*=0.8}     // 碰到地面就彈起來、越滾越慢
+        bx=hx;by=hy}else{bx=1360-660*t;by=ballY(bx)}
       ball.setAttribute('cx',bx);ball.setAttribute('cy',by);ball.setAttribute('opacity',1);
       if(useBat){const kx=150+550*(t+e);bat.setAttribute('cx',kx);bat.setAttribute('cy',batY(kx,this.deg));bat.setAttribute('opacity',kx<1420?1:0)}
       if(useBat&&t>=tm){
-        if(!shown){shown=true;res.textContent=hit?'✓ 打到了！':'✗ 沒打到（揮空）';res.setAttribute('fill',hit?'#178A3E':'#D0263A');res.setAttribute('opacity',1)}
+        if(!shown){shown=true;const good=hit&&kind==='line';
+          res.textContent=!hit?'✗ 沒打到（揮空）':kind==='ground'?'打到了，但變滾地球':kind==='fly'?'打到了，但變高飛球':'✓ 打到了！平飛球';
+          res.setAttribute('fill',good?'#178A3E':hit?'#C26A00':'#D0263A');res.setAttribute('opacity',1)}
         if(hit){const k=t-tm;boom.setAttribute('cx',xm);boom.setAttribute('cy',ym);boom.setAttribute('r',10+k*260);boom.setAttribute('opacity',Math.max(0,1-k*3))}
       }
       if(t<tEnd)this.raf=requestAnimationFrame(f);
