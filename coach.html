@@ -31,7 +31,15 @@ h1{font-size:28px;margin:14px 0 4px}
 .card ol{margin:0;padding-left:22px}
 .card b{color:#FFD45A}
 .chk{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;color:#C8D0DC}
-.chk span:nth-child(odd){color:#7FB2FF;font-weight:700}
+.chk a{color:#7FB2FF;font-weight:700;text-decoration:none;white-space:nowrap}
+.chk a small{display:block;font-weight:400;color:#8A95A6;font-size:12px}
+.chk div{padding:2px 0 6px;border-bottom:1px solid #2B3340}
+.tipc{background:#1D3550}
+.it a{color:#fff;opacity:.8;font-size:13px;font-weight:400;margin-left:6px;white-space:nowrap}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}
+#board a{border-radius:10px;padding:7px 4px;text-align:center;font-size:15px;font-weight:800;color:#fff;text-decoration:none;background:#2B3340}
+#board a small{display:block;font-size:12px;font-weight:400;opacity:.85}
+#board .b{background:#8A2232}#board .t{background:#1F4E86}#board .g{background:#1C6B3A}
 
 /* 即時拍攝 */
 #live{background:#000}
@@ -94,12 +102,8 @@ h1{font-size:28px;margin:14px 0 4px}
   </div>
   <div class="card">
     <h3>✅ AI 會檢查</h3>
-    <div class="chk">
-      <span>站姿</span><span>兩腳比肩膀寬一點、膝蓋微彎</span>
-      <span>跨步</span><span>跨太大步、頭和上半身往前衝、前膝軟掉</span>
-      <span>看球</span><span>頭要穩</span>
-      <span>揮棒</span><span>砍劈、撈球，還是貼著來球線</span>
-    </div>
+    <div class="chk" id="chk"></div>
+    <p style="margin:8px 0 0;font-size:13px;color:#8A95A6">點單元名稱可以回去複習那一課</p>
   </div>
   <p class="sub" style="font-size:14px">影片只在這支手機上分析，不會上傳。第一次使用要下載 AI 模型（約 30MB），建議用 Wi-Fi。</p>
 </div></section>
@@ -124,6 +128,7 @@ h1{font-size:28px;margin:14px 0 4px}
   <div id="rv"><canvas id="rc"></canvas><span class="tag">慢動作重播</span></div>
   <div id="verdict"></div>
   <div id="vsub"></div>
+  <div id="board"></div>
   <div id="items"></div>
   <div id="cnt"></div>
   <div class="bar" style="padding:10px 0;background:none">
@@ -267,7 +272,7 @@ function pose(now){
     const i=st.issues[0];banner('⚠ '+i.text,'bad',i.why);L.okSaid=false;
     if(now-L.stable>1.0)say(i.text);
   }else{
-    banner('✓ 站姿 OK，準備好就揮！','ok','兩腳比肩膀寬、膝蓋微彎');
+    banner('✓ 站姿 OK，準備好就揮！','ok','兩腳比肩膀寬、膝蓋微彎、兩手握在一起');
     if(!L.okSaid&&now-L.stable>1.0&&L.crop){L.okSaid=true;say('站姿很好，可以揮了')}
   }
 }
@@ -330,18 +335,26 @@ function showResult(R,src){
   const k=K[C.kind];
   $('verdict').textContent=k?k[0]:'球棒沒看清楚';$('verdict').style.color=k?k[1]:'#C8D0DC';
   $('vsub').textContent=C.angle!=null?`揮棒角度：${C.angle>0?'往上':'往下'} ${Math.abs(C.angle)}°（5～15° 最好）`:'球棒動太快或被擋住，只檢查身體動作';
-  const it=(cls,lv,t,w)=>`<div class="it ${cls}">${lv?`<span class="lv">${lv}</span>`:''}<div>${t}${w?`<small>${w}</small>`:''}</div></div>`;
+  const it=(cls,lv,t,w,pg)=>`<div class="it ${cls}">${lv?`<span class="lv">${lv}</span>`:''}<div>${t}${w?`<small>${w}${pg?` <a href="${pg}" target="_blank">複習 ▶</a>`:''}</small>`:''}</div></div>`;
   let h='';
-  issues.forEach(i=>h+=it('bad',i.lesson,'✗ '+i.text,i.why));
+  issues.forEach(i=>h+=it('bad',i.lesson,'✗ '+i.text,i.why,i.page));
+  C.tips.forEach(i=>h+=it('tipc',i.lesson,'💡 '+i.text,i.why,i.page));
   C.good.forEach(g=>h+=it('good','','✓ '+g));
+  // 每一課的燈號：紅＝做錯、藍＝小提醒、綠＝有檢查且沒問題、灰＝這次看不到
+  const M=C.measure||{},chk={grip:M.handsC!=null||M.release!=null||!!st,stance:!!st,stride:M.weight!=null||M.headF!=null,swing:C.angle!=null,eyes:M.turnAway!=null||M.headF!=null,finish:M.finishY!=null||M.heelUp!=null};
+  $('board').innerHTML=Object.entries(SwingCoach.LES).map(([k,l])=>{
+    const cls=issues.some(i=>i.les===k)?'b':C.tips.some(i=>i.les===k)?'t':chk[k]?'g':'';
+    return `<a class="${cls}" href="${l.page}" target="_blank">${l.name}<small>${l.tech}　${{b:'✗',t:'💡',g:'✓'}[cls]||'－'}</small></a>`}).join('');
   if(C.noBody)h+=it('info','','沒看到完整的身體','頭到腳都要入鏡，揮完停 1 秒');
-  else if(!issues.length&&!C.good.length)h+=it('info','','沒有發現明顯的問題','');
+  else if(!issues.length&&!C.tips.length&&!C.good.length)h+=it('info','','沒有發現明顯的問題','');
   $('items').innerHTML=h;
   // 記錄
   L.n++;const tag=C.kind?`${C.kind==='good'?'✓':C.kind==='flat'?'△':'✗'}${C.angle}°`:'？';
   L.hist.push(`第${L.n}下 ${tag}${issues.length?' ⚠'+issues.length:''}`);$('hist').innerHTML=L.hist.slice(-6).map(s=>`<span>${s}</span>`).join('');
   // 說出來：最重要的兩個問題；沒問題就稱讚
-  const words=issues.length?issues.slice(0,2).map(i=>i.text).join('。')+'。':(C.good[0]||'很好')+'！';
+  // 揮棒角度已經在開頭講了，不重複
+  const said=issues.filter(i=>i.les!=='swing'||!k);
+  const words=said.length?said.slice(0,2).map(i=>i.text).join('。')+'。':C.tips.length?'小提醒：'+C.tips[0].text+'。':(C.good[0]||'很好')+'！';
   say((k?k[0].replace(/[✓✗△]\s*/,'')+'。':'')+words,true);
   mode=src.kind;scr('result');startReplay(R,C,src);
   // 即時模式：講完自動回到拍攝
@@ -363,7 +376,7 @@ function startReplay(R,C,src){
   const fr=R.frames,rc=$('rc'),g=rc.getContext('2d');
   const sw=R.swings&&R.swings[R.best],iC=C.iContact>=0?C.iContact:0;
   const zEnd=sw&&sw.zone.length?sw.zone[sw.zone.length-1]:iC;
-  const i0=Math.max(0,(C.iStance??iC-20)-3),i1=Math.min(fr.length-1,Math.max(zEnd,iC)+12);
+  const i0=Math.max(0,(C.iStance??iC-20)-3),i1=Math.min(fr.length-1,Math.max(zEnd,iC,(C.iFinish??0)+4)+12);
   const cr=R.crop;
   rc.width=R.W;rc.height=R.H;
   const col=C.kind==='good'?'#5BE38C':C.kind==='flat'?'#FFD45A':'#FF6B7D';
@@ -393,6 +406,8 @@ function startReplay(R,C,src){
 function stopReplay(){if(!RP)return;clearInterval(RP.t);cancelAnimationFrame(RP.raf);RP.v&&RP.v.pause();RP=null}
 
 /* ---------- 按鈕 ---------- */
+/* 首頁：AI 會檢查的項目（依單元分組，點了回去複習） */
+$('chk').innerHTML=Object.entries(SwingCoach.LES).map(([k,l])=>`<a href="${l.page}">${l.name}<small>${l.tech}</small></a><div>${SwingCoach.CHECKS.filter(c=>c[0]===k).map(c=>c[1]).join('、')}</div>`).join('');
 $('goLive').onclick=startLive;
 $('bStop').onclick=()=>{stopLive();scr('home')};
 $('bFlip').onclick=async()=>{if(params.get('src'))return;L.facing=L.facing==='environment'?'user':'environment';stopLive();await startLive()};
