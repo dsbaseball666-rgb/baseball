@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1F63D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>投球指導｜握球與練習</title>
+<link rel="stylesheet" href="lib/deck.css">
+<style>
+.ph6{display:flex;flex-direction:column;gap:8px;font-size:28px}
+.ph6 div{padding:8px 16px;border-radius:12px;border:3px solid transparent;color:var(--muted)}
+.ph6 div.cur{border-color:var(--bat);background:#EAF1FD;color:var(--ink);font-weight:800}
+.ph6 div.done{color:var(--ink)}
+.chk{display:flex;align-items:center;gap:16px;font-size:28px;padding:12px 18px;border:3px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;user-select:none}
+.chk .bx{flex:0 0 40px;height:40px;border:3px solid var(--muted);border-radius:10px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff}
+.chk.on{border-color:var(--ok);background:#E8F6EC}
+.chk.on .bx{background:var(--ok);border-color:var(--ok)}
+.chk small{display:block;font-size:22px;color:var(--muted)}
+.rest{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;font-size:24px;text-align:center}
+.rest div{padding:10px 4px;border-radius:12px;border:3px solid var(--line);background:#fff}
+.rest div.on{border-color:var(--bat);background:#EAF1FD;font-weight:800}
+.rest b{display:block;font-size:34px}
+.zone{display:grid;grid-template-columns:repeat(3,96px);grid-template-rows:repeat(3,96px);border:5px solid var(--ink);background:#fff}
+.zone div{border:1px dashed #BBB;display:grid;place-items:center;font-size:30px;cursor:pointer}
+.zone div.on{background:#FDE4DC}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">棒球投球教學</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div style="flex:0 0 640px">
+      <div style="font-size:36px;color:var(--muted);font-weight:700">握球・六步驟・保護手臂</div>
+      <div style="font-size:120px;font-weight:900;line-height:1.15;margin:10px 0 30px">投球指導</div>
+      <p class="lead">投得準、投得久，<br>比投得快<b>更重要</b></p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 420" style="flex:1;height:520px"></svg>
+  </div>
+</section>
+
+<!-- 2 握球 -->
+<section class="slide" data-steps="3">
+  <div class="tag">投球指導｜握球・摩擦力</div>
+  <h2>握球：手指要壓在「縫線」上</h2>
+  <div class="row" style="align-items:flex-start;gap:30px">
+    <div class="card step" data-s="1" style="flex:1;text-align:center">
+      <div class="tn">四縫線直球</div>
+      <svg class="grip" data-k="4" viewBox="0 0 300 280" style="width:300px;height:270px"></svg>
+      <p style="font-size:26px;margin:6px 0 0">手指<b>橫跨</b>縫線<br>球轉起來<b>直直飛</b>，最好控制</p>
+    </div>
+    <div class="card step" data-s="2" style="flex:1;text-align:center">
+      <div class="tn">二縫線直球</div>
+      <svg class="grip" data-k="2" viewBox="0 0 300 280" style="width:300px;height:270px"></svg>
+      <p style="font-size:26px;margin:6px 0 0">手指<b>順著</b>縫線<br>球會稍微<b>往旁邊跑</b></p>
+    </div>
+    <div class="side step" data-s="3" style="flex:1.1">
+      <div class="key" style="font-size:30px">為什麼要壓縫線？<br>縫線凸起來 → 手指和球的<b>摩擦力變大</b> → 出手時手指能「勾」住球、讓球<b>轉起來</b></div>
+      <div class="note">還記得「摩擦力」那一課：握棒時手掌和球棒的摩擦力，讓球棒不會飛走。握球也一樣！</div>
+      <div class="note">👉 球要用<b>手指</b>握，不要塞進手掌，掌心留一點空隙。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 投球六步驟 -->
+<section class="slide" data-steps="6">
+  <div class="tag">投球指導｜投球六步驟</div>
+  <h2>投球六步驟</h2>
+  <div class="row" style="align-items:flex-start;gap:30px">
+    <div class="panel" style="padding:6px"><svg id="sFig" viewBox="0 0 700 420" style="width:780px;height:468px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="ph6" id="ph6">
+        <div>① 準備：腳踩投手板，眼睛看捕手</div>
+        <div>② 抬腿：前腳抬起來，站穩不要晃</div>
+        <div>③ 跨步：往本壘跨，手套手指向捕手</div>
+        <div>④ 轉體：前腳落地 → 髖先轉，手臂舉高</div>
+        <div>⑤ 出手：手在身體前面放球</div>
+        <div>⑥ 收尾：手臂自然甩到對側膝蓋外</div>
+      </div>
+      <div class="note" id="tip6" style="min-height:70px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 自我檢查表 -->
+<section class="slide" data-steps="0">
+  <div class="tag">投球指導｜自我檢查</div>
+  <h2>自我檢查：你做到幾個？<span class="note" style="font-size:26px">（點一下打勾）</span></h2>
+  <div class="cards" id="chkList" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="chk"><span class="bx">✓</span><div>抬腿時站得穩<small>單腳站 1 秒不晃</small></div></div>
+    <div class="chk"><span class="bx">✓</span><div>跨步踩向本壘<small>前腳腳尖指向捕手</small></div></div>
+    <div class="chk"><span class="bx">✓</span><div>手套手指向捕手<small>身體不要太早打開</small></div></div>
+    <div class="chk"><span class="bx">✓</span><div>前腳落地後撐住<small>像煞車一樣</small></div></div>
+    <div class="chk"><span class="bx">✓</span><div>手肘不低於肩膀<small>手肘太低，手臂容易受傷</small></div></div>
+    <div class="chk"><span class="bx">✓</span><div>在身體前面出手<small>不是在耳朵旁邊放球</small></div></div>
+    <div class="chk"><span class="bx">✓</span><div>眼睛一直看著手套<small>頭不要甩開</small></div></div>
+    <div class="chk"><span class="bx">✓</span><div>投完有收尾<small>手臂甩過去、後腳跟上</small></div></div>
+  </div>
+  <div class="row" style="margin-top:18px;gap:20px;font-size:32px;font-weight:800">做到 <span id="chkN" style="font-size:56px">0</span> / 8　<span id="chkMsg" style="font-size:28px;font-weight:700"></span></div>
+</section>
+
+<!-- 5 練習方法 -->
+<section class="slide" data-steps="3">
+  <div class="tag">投球指導｜練習方法</div>
+  <h2>三種在家、在學校就能做的練習</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card step" data-s="1"><div class="tn">🧻 毛巾練習</div><p style="font-size:26px">手抓毛巾一角，做完整投球動作，往前甩出「啪」一聲。<br><b>練：</b>全身順序、手臂甩動<br><span class="note">不用球，不怕丟歪</span></p></div>
+    <div class="card step" data-s="2"><div class="tn">🧎 單膝跪姿投</div><p style="font-size:26px">投球手那一側的膝蓋跪地，前腳在前，和同學距離 8～10 公尺互傳。<br><b>練：</b>轉軀幹、手肘舉高、在前面出手</p></div>
+    <div class="card step" data-s="3"><div class="tn">🎯 對牆投準</div><p style="font-size:26px">牆上貼一個 50 公分的方框，站遠一點用全身投。<br><b>練：</b>控球<br><span class="note">10 球投進幾球？記下來，每週比比看</span></p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:24px">先求<b>動作對、投得準</b>，速度自然會出來</div>
+</section>
+
+<!-- 6 保護手臂 -->
+<section class="slide" data-steps="2">
+  <div class="tag">投球指導｜保護手臂</div>
+  <h2>保護手臂：投越多球，越需要休息</h2>
+  <div class="row" style="align-items:flex-start;gap:34px">
+    <div class="side" style="flex:1.2">
+      <div>今天投了 <b id="n6" style="font-size:44px">40</b> 球</div>
+      <input type="range" id="sl6" min="0" max="95" value="40" style="width:100%">
+      <div class="rest" id="rest6">
+        <div>1–20 球<b>0</b>天</div><div>21–35 球<b>1</b>天</div><div>36–50 球<b>2</b>天</div><div>51–65 球<b>3</b>天</div><div>66 球以上<b>4</b>天</div>
+      </div>
+      <div id="txt6" style="font-size:28px;min-height:84px"></div>
+      <div class="note">國中生一天最多約 95 球（參考美國職棒與運動醫學團體的少年投球建議）</div>
+    </div>
+    <div class="side" style="flex:1">
+      <div class="card step" data-s="1"><div class="tn">✅ 一定要做</div><p style="font-size:26px">先慢跑、拉筋、短距離傳球<b>熱身</b><br>一年要有幾個月<b>不投球</b>，讓手臂休息</p></div>
+      <div class="card step" data-s="2" style="border-color:var(--bad)"><div class="tn bad">⛔ 一定要停</div><p style="font-size:26px">手肘、肩膀<b>會痛就馬上停</b>，告訴老師或教練<br>國二<b>先不要練變化球</b>，把直球投好</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 投手的策略 -->
+<section class="slide" data-steps="3">
+  <div class="tag">投球指導｜投手的策略・孫子兵法</div>
+  <h2>投手的策略：避實擊虛</h2>
+  <div class="row" style="align-items:flex-start;gap:40px">
+    <div class="side" style="flex:0 0 auto;align-items:center">
+      <div class="zone" id="zone7"></div>
+      <div class="note" style="text-align:center">從捕手看過去的好球帶<br>點一下格子，標出這位打者的弱點</div>
+    </div>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1">① <b>觀察打者</b>：他常打不到哪裡？<br><span class="note">太高、太低、內角、外角</span></div>
+      <div class="step" data-s="2">② <b>看球數</b>：投手領先（2 好 0 壞、2 好 1 壞）可以投邊邊角角；落後（0 好 3 壞、1 好 3 壞）先投<b>好球</b></div>
+      <div class="step" data-s="3">③ <b>高低、內外換著投</b>，不要讓打者猜到下一球</div>
+      <div class="key step" data-s="3">孫子兵法「<b>避實擊虛</b>」：不要投打者最會打的地方，攻他的弱點</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">投球指導｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 握球時手指壓在縫線上，主要是為了增加什麼？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>球的重量</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>手指和球之間的摩擦力</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>空氣的浮力</div>
+    </div>
+    <div class="why">💡 縫線凸起來，手指壓上去<b>摩擦力變大</b>，出手時才能勾住球、讓球轉起來，球路比較穩。</div></div>
+  <div class="q"><div class="qt">② 投球後手肘有點痛，應該怎麼做？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>忍一下，繼續投完</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>改投變化球比較不痛</div>
+      <div class="opt" data-ok="1"><span class="L">C</span>馬上停止，告訴老師或教練</div>
+    </div>
+    <div class="why">💡 國中生的骨頭還在長，<b>會痛代表受傷的訊號</b>。硬投可能傷到生長板，要休息、讓大人知道。</div></div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pitcher.js"></script>
+<script>
+/* ---------- 1 標題 ---------- */
+const tFig=$('#tFig');
+function loopTitle(ts){
+  const T=(ts/700)%7;const p=T<5?pAt(pease(T/5)*5):PPOSE.finish;
+  tFig.innerHTML=moundSVG()+pitcherSVG(p,{ball:T<4.05});
+  if(Deck.cur===0)requestAnimationFrame(loopTitle);
+}
+
+/* ---------- 2 握球圖 ---------- */
+document.querySelectorAll('svg.grip').forEach(s=>{
+  const four=s.dataset.k==='4',seam='stroke="#D0263A" stroke-width="5" fill="none" stroke-dasharray="3 6"';
+  const fing=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w,h)/2}" fill="#F2C9A0" stroke="#C99A6B" stroke-width="3" opacity=".95"/>`;
+  s.innerHTML=`<circle cx="150" cy="130" r="112" fill="#fff" stroke="#BBB" stroke-width="3"/>
+    <path d="M95 30 Q150 130 95 230" ${seam}/><path d="M205 30 Q150 130 205 230" ${seam}/>`+
+    (four?fing(40,78,220,40)+fing(40,138,220,40)        // 兩指橫跨兩條縫線
+         :fing(96,20,40,210)+fing(164,20,40,210))+      // 兩指順著縫線
+    `<text x="150" y="274" font-size="20" text-anchor="middle" fill="#5A6272">${four?'食指、中指橫過縫線':'食指、中指壓著縫線'}</text>`;
+});
+
+/* ---------- 3 投球六步驟 ---------- */
+const sFig=$('#sFig'),TIP=['身體放鬆，球藏在手套裡','膝蓋抬到腰的高度，重心在後腳','跨步大約自己身高的 8 成，前腳踩向本壘','前腳先落地，屁股先轉、肩膀再轉','手指最後撥球，眼睛看手套','手臂不要突然停住，讓它自然甩完'];
+let raf3,u3=0;
+function to3(s){
+  cancelAnimationFrame(raf3);const goal=Math.max(0,s-1);
+  document.querySelectorAll('#ph6 div').forEach((d,i)=>{d.classList.toggle('cur',i===s-1);d.classList.toggle('done',i<s-1)});
+  $('#tip6').innerHTML=s?'💡 '+TIP[s-1]:'按 → 一步一步看';
+  const from=u3;let t0=null;
+  const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/800);u3=from+(goal-from)*pease(k);
+    sFig.innerHTML=moundSVG()+pitcherSVG(pAt(u3),{ball:u3<4.05})+(goal===5&&k>.3?`<circle cx="${470+(k-.3)*330}" cy="${136+(k-.3)*80}" r="9" fill="#fff" stroke="#D0263A" stroke-width="2.5"/>`:'');
+    if(k<1)raf3=requestAnimationFrame(f)};
+  raf3=requestAnimationFrame(f);
+}
+
+/* ---------- 4 自我檢查 ---------- */
+function count4(){const n=document.querySelectorAll('#chkList .chk.on').length;$('#chkN').textContent=n;
+  $('#chkMsg').innerHTML=n===8?'<span class="ok">🏆 全部做到！</span>':n>=5?'<span class="ok">很不錯，再挑一個沒勾的來練</span>':n>0?'先挑一個沒勾的，這週專心練它':''}
+document.querySelectorAll('#chkList .chk').forEach(c=>c.onclick=()=>{c.classList.toggle('on');count4()});
+
+/* ---------- 6 保護手臂 ---------- */
+function draw6(){
+  const n=+$('#sl6').value,i=n<=20?0:n<=35?1:n<=50?2:n<=65?3:4;
+  $('#n6').textContent=n;document.querySelectorAll('#rest6 div').forEach((d,j)=>d.classList.toggle('on',j===i));
+  $('#txt6').innerHTML=n===0?'今天沒投球':i===0?'<b class="ok">隔天可以再投</b>':`接下來要休息 <b class="${i>=3?'bad':''}">${i} 天</b>才能再投球`+(n>=85?'<br><b class="bad">快到一天的上限了！</b>':'');
+}
+$('#sl6').oninput=draw6;
+
+/* ---------- 7 好球帶 ---------- */
+$('#zone7').innerHTML=Array.from({length:9},()=>'<div></div>').join('');
+document.querySelectorAll('#zone7 div').forEach(d=>d.onclick=()=>{d.classList.toggle('on');d.textContent=d.classList.contains('on')?'🎯':''});
+
+Deck.onEnter={
+  0:()=>requestAnimationFrame(loopTitle),
+  2:()=>{cancelAnimationFrame(raf3);u3=0;to3(0)},
+  3:()=>{document.querySelectorAll('#chkList .chk').forEach(c=>c.classList.remove('on'));count4()},
+  5:()=>{$('#sl6').value=40;draw6()},
+  6:()=>document.querySelectorAll('#zone7 div').forEach(d=>{d.classList.remove('on');d.textContent=''}),
+};
+Deck.onStep={
+  2:s=>to3(s),
+  7:Deck.quiz(7),
+};
+Deck.start();
+</script>
+</body>
+</html>

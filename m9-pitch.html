@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1F63D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>慣性｜投球力學</title>
+<link rel="stylesheet" href="lib/deck.css">
+<style>
+.big{font-size:40px;padding:22px 34px;border-radius:20px}
+.speed{font-size:64px;font-weight:900;line-height:1}
+.speed small{font-size:28px;font-weight:700;color:var(--muted)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:24px;font-weight:700}
+.leg span::before{content:'';display:inline-block;width:26px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle;background:var(--c)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">棒球投球教學</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div style="flex:0 0 620px">
+      <div style="font-size:36px;color:var(--muted);font-weight:700">投球力學</div>
+      <div style="font-size:120px;font-weight:900;line-height:1.15;margin:10px 0 30px">慣性</div>
+      <p class="lead">球投得快，<br>靠的不只是手臂，是<b>全身</b></p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 420" style="flex:1;height:520px"></svg>
+  </div>
+</section>
+
+<!-- 2 複習慣性 -->
+<section class="slide" data-steps="3">
+  <div class="tag">慣性｜複習：慣性</div>
+  <h2>複習：東西會「想保持原來的樣子」</h2>
+  <div class="life3">
+    <div class="card step" data-s="1"><span class="emo">🚌</span><b>公車突然煞車</b><br>車子停了，<br>人卻<b>往前倒</b></div>
+    <div class="card step" data-s="2"><span class="emo">🏃</span><b>跑步突然停下來</b><br>腳停了，<br>上半身還<b>往前衝</b></div>
+    <div class="card step" data-s="3"><span class="emo">🧺</span><b>甩溼毛巾</b><br>手一停，<br>水滴<b>飛出去</b></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:26px">動的東西會想<b>繼續動</b>、靜止的東西會想<b>保持不動</b> → 這叫「<b>慣性</b>」<br><span style="font-size:28px;font-weight:400">（牛頓第一運動定律）</span></div>
+</section>
+
+<!-- 3 前腳煞車（互動） -->
+<section class="slide" data-steps="2">
+  <div class="tag">慣性｜投球力學</div>
+  <h2>前腳是「煞車」：下半身停下來，上半身甩出去</h2>
+  <div class="row" style="align-items:flex-start;gap:26px">
+    <div class="panel" style="padding:6px"><svg id="brake" viewBox="0 0 700 420" style="width:760px;height:456px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="row"><button class="btn" id="bOk">✓ 前腳撐住</button><button class="btn" id="bSoft">✗ 前腳軟掉</button></div>
+      <div class="row" style="gap:20px">球速 <div class="speed" id="spd3">－<small> km/h</small></div></div>
+      <div id="txt3" style="min-height:130px"></div>
+      <div class="key step" data-s="2" style="font-size:30px">前腳撐住 → 下半身<b>停下來</b><br>上半身因為<b>慣性</b>繼續往前 → 甩得更快！</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 甩鞭子 -->
+<section class="slide" data-steps="3">
+  <div class="tag">慣性｜投球力學</div>
+  <h2>力量像「甩毛巾」一樣，一段一段傳出去</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card step" data-s="1"><div class="tn">🧻 甩毛巾</div><p style="font-size:28px">手先往前，再<b>突然停住</b> → 毛巾尖端「啪！」一聲，比手快好多倍。</p></div>
+    <div class="card step" data-s="2"><div class="tn">🔗 投球也一樣</div><p style="font-size:28px"><b>腳 → 髖 → 軀幹 → 手臂 → 手腕</b><br>每一段先加速、再停下來，把速度<b>交給下一段</b>。</p></div>
+    <div class="card step" data-s="3"><div class="tn">⚾ 這叫「動力鏈」</div><p style="font-size:28px">越後面的一段越快，最後在手指尖把速度交給球。<b>順序對了</b>，球才會快。</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:26px">前一段「停下來」，後一段因為<b>慣性</b>繼續往前 → 速度一路往外傳</div>
+</section>
+
+<!-- 5 動力鏈（互動） -->
+<section class="slide" data-steps="0">
+  <div class="tag">慣性｜投球力學</div>
+  <h2>動力鏈：出力的順序，決定球速</h2>
+  <div class="row" id="chainBtns">
+    <button class="btn" data-m="seq">✓ 依序出力</button>
+    <button class="btn" data-m="same">✗ 全部同時出力</button>
+    <button class="btn" data-m="arm">✗ 只用手臂</button>
+  </div>
+  <div class="row" style="align-items:flex-start;gap:20px;margin-top:14px">
+    <div class="panel" style="padding:6px"><svg id="chainFig" viewBox="0 0 700 420" style="width:450px;height:270px"></svg></div>
+    <div class="panel" style="flex:1;padding:8px 14px">
+      <svg id="chainG" viewBox="0 0 820 300" style="width:100%;height:300px"></svg>
+      <div class="leg"><span style="--c:#8A5A2B">腳</span><span style="--c:#7A3FC2">髖</span><span style="--c:#1F63D6">軀幹</span><span style="--c:#178A3E">手臂</span><span style="--c:#E4572E">手腕</span></div>
+    </div>
+  </div>
+  <div class="row" style="gap:30px;margin-top:14px">
+    <div class="row" style="gap:16px;font-size:30px;font-weight:700">球速 <div class="speed" id="spd5">－<small> km/h</small></div></div>
+    <div id="txt5" style="font-size:28px;line-height:1.45;white-space:normal"></div>
+  </div>
+</section>
+
+<!-- 6 跨步方向（互動，從上面看） -->
+<section class="slide" data-steps="0">
+  <div class="tag">慣性｜投球力學</div>
+  <h2>從上面看：前腳要踩向本壘</h2>
+  <div class="row" style="align-items:flex-start;gap:26px">
+    <div class="panel" style="padding:6px"><svg id="top6" viewBox="0 0 760 460" style="width:760px;height:460px"></svg></div>
+    <div class="side" style="flex:1">
+      <div>拉拉看：前腳踩的方向</div>
+      <input type="range" id="ang6" min="-35" max="35" value="0" style="width:100%">
+      <div class="row" style="justify-content:space-between;font-size:22px;color:var(--muted)"><span>往左偏</span><span>正對本壘</span><span>往右偏</span></div>
+      <div class="row" style="gap:16px">往本壘的力量 <div class="meter" style="width:240px"><div id="m6"></div></div><b id="p6"></b></div>
+      <div id="txt6" style="font-size:28px;min-height:150px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 作用力與反作用力 -->
+<section class="slide" data-steps="3">
+  <div class="tag">慣性｜作用力與反作用力</div>
+  <h2>腳推投手板，投手板也推你</h2>
+  <div class="row" style="align-items:flex-start;gap:26px">
+    <div class="panel" style="padding:6px"><svg id="push7" viewBox="0 0 700 420" style="width:700px;height:420px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1">① 後腳用力<b class="bad">往後推</b>投手板</div>
+      <div class="step" data-s="2">② 投手板同時把腳<b style="color:var(--bat)">往前推</b>回來<br><span class="note">兩個力一樣大、方向相反</span></div>
+      <div class="step" data-s="3">🛹 就像站在滑板上推牆，人會往後滑</div>
+      <div class="key step" data-s="3">推得越用力，身體往本壘衝得越快<br>（這是「力與運動」那一課的作用力與反作用力）</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 出手點（互動） -->
+<section class="slide" data-steps="0">
+  <div class="tag">慣性｜投球力學</div>
+  <h2>越往前出手，打者看球的時間越短</h2>
+  <svg id="rel8" viewBox="0 0 1420 330" style="width:100%;height:330px"></svg>
+  <div class="row" style="gap:30px;align-items:center">
+    <div style="font-size:28px">出手點在投手板前面 <b id="ext8"></b></div>
+    <input type="range" id="sl8" min="120" max="220" value="150" style="width:420px">
+  </div>
+  <div class="row" style="gap:40px;margin-top:14px;font-size:30px">
+    <div>球飛 <b id="t8"></b> 秒</div>
+    <div>打者覺得像 <b id="v8" class="bad"></b> km/h 的球</div>
+  </div>
+  <div class="key" style="margin-top:16px;font-size:30px">同樣 100 km/h：跨步大一點、手在身體前面出手 → 打者反應時間更少（還記得「光」那一課：球只飛 0.5～0.7 秒）</div>
+</section>
+
+<!-- 9 常見錯誤 -->
+<section class="slide" data-steps="4">
+  <div class="tag">慣性｜投球力學・常見錯誤</div>
+  <h2>投球常見錯誤：你中了幾個？</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr;gap:22px">
+    <div class="card step" data-s="1"><div class="tn bad">✗ 只用手臂投</div><p style="font-size:27px">腳和髖沒出力，球不快、手臂還容易痛。<br><b class="ok">✓ 用腳推、髖先轉，手臂最後才甩</b></p></div>
+    <div class="card step" data-s="2"><div class="tn bad">✗ 身體太早打開</div><p style="font-size:27px">前腳還沒落地胸口就轉向本壘，力量漏掉。<br><b class="ok">✓ 手套手指向捕手，前腳落地再轉</b></p></div>
+    <div class="card step" data-s="3"><div class="tn bad">✗ 前膝軟掉</div><p style="font-size:27px">像煞車沒踩住，身體一直往前滑，上半身甩不出去。<br><b class="ok">✓ 前腳撐住，像煞車一樣</b></p></div>
+    <div class="card step" data-s="4"><div class="tn bad">✗ 頭往旁邊甩</div><p style="font-size:27px">眼睛離開目標，球就投不準。<br><b class="ok">✓ 頭和眼睛一直對著捕手手套</b></p></div>
+  </div>
+</section>
+
+<!-- 10 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">慣性｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 公車突然煞車，乘客會往前倒，是因為？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>慣性</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>摩擦力</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>重力</div>
+    </div>
+    <div class="why">💡 車子停了，人的身體還想<b>保持原來往前的運動</b>，所以往前倒 —— 這就是慣性。</div></div>
+  <div class="q"><div class="qt">② 投球時前腳落地，怎樣球才會快？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>前腳撐住，讓下半身停下來</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>前膝彎下去，身體繼續往前滑</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>前腳不要落地</div>
+    </div>
+    <div class="why">💡 下半身停住，上半身因為<b>慣性</b>繼續往前甩，就像公車煞車人往前衝，手臂就更快。</div></div>
+</section>
+
+<!-- 11 國三預告 -->
+<section class="slide" data-steps="3">
+  <div class="tag">慣性｜國三小預告（可跳過）</div>
+  <h2>球速快一點，威力大很多？</h2>
+  <p class="lead">國三上「<b>功與能</b>」會學到「<b>動能</b>」：動的東西帶著的能量。</p>
+  <div class="bars">
+    <div class="bar step" data-s="1"><span class="lab">球速 50 km/h</span><div class="b" style="width:120px;background:var(--bat)"></div><span>動能 ×1</span></div>
+    <div class="bar step" data-s="2"><span class="lab">球速 100 km/h</span><div class="b" style="width:480px;background:var(--ball)"></div><span>動能 ×4</span></div>
+  </div>
+  <div class="key step" data-s="3">速度變 <b>2</b> 倍，動能變 <b>4</b> 倍！<br><span style="font-size:28px;font-weight:400">還會學到「槓桿、力矩」：手臂怎麼像槓桿一樣把力量放大</span></div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pitcher.js"></script>
+<script>
+/* ---------- 1 標題：投球動作循環＋球飛出去 ---------- */
+const tFig=$('#tFig');
+function loopTitle(ts){
+  const T=(ts/700)%8;let p,ball='';
+  if(T<5)p=pAt(pease(T/5)*5);
+  else{p=PPOSE.finish;const k=(T-5)/1.2;if(k<1)ball=`<circle cx="${470+k*260}" cy="${136+k*60}" r="9" fill="#fff" stroke="#D0263A" stroke-width="2.5"/>`}
+  tFig.innerHTML=moundSVG()+pitcherSVG(p,{ball:T<4.05})+ball;
+  if(Deck.cur===0)requestAnimationFrame(loopTitle);
+}
+
+/* ---------- 3 前腳煞車 ---------- */
+const brake=$('#brake');let raf3;
+function play3(ok){
+  cancelAnimationFrame(raf3);
+  ['#bOk','#bSoft'].forEach((b,i)=>$(b).classList.toggle('sel',i===(ok?0:1)));
+  $('#spd3').innerHTML='－<small> km/h</small>';$('#txt3').innerHTML='';
+  let t0=null;const D=1500;
+  const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/D),u=2+pease(k)*3;let p=pAt(u);
+    let extra='';
+    if(!ok&&u>3){const s=Math.min(1,(u-3));                          // 前膝軟掉：膝蓋往前彎、整個身體往前滑、手臂沒甩到那麼前面
+      p=Object.fromEntries(Object.entries(p).map(([j,v])=>[j,j==='fa'?v:j==='fk'?[v[0]+34*s,v[1]+30*s]:j==='ba'||j==='bk'?[v[0]+30*s,v[1]]:[v[0]+28*s,v[1]+26*s]]));
+      extra=`<line x1="${p.hip[0]-70}" y1="${p.hip[1]+44}" x2="${p.hip[0]+40}" y2="${p.hip[1]+44}" stroke="#D0263A" stroke-width="7" marker-end="url(#ab)"/><text class="halo" x="${p.hip[0]-15}" y="${p.hip[1]+82}" font-size="24" font-weight="900" fill="#D0263A" text-anchor="middle">身體一直往前滑</text>`}
+    if(ok&&u>3){extra=`<line x1="${p.fa[0]}" y1="${p.fa[1]-6}" x2="${p.hip[0]}" y2="${p.hip[1]}" stroke="#178A3E" stroke-width="28" stroke-linecap="round" opacity=".25"/>
+      <text class="halo" x="${p.fa[0]+30}" y="${PGY-40}" font-size="24" font-weight="900" fill="#178A3E">前腳撐住</text>
+      <path d="M${p.neck[0]-40} ${p.neck[1]-70} q60 -30 110 10" stroke="#E4572E" stroke-width="7" fill="none" marker-end="url(#ar)"/><text class="halo" x="${p.neck[0]-30}" y="${p.neck[1]-92}" font-size="24" font-weight="900" fill="#E4572E">上半身甩出去</text>`}
+    let ball='';if(k>=1){}
+    brake.innerHTML=`<defs>${marker('ab','#D0263A')}${marker('ar','#E4572E')}</defs>`+moundSVG()+pitcherSVG(p,{hl:u>3?['front']:[]})+extra+ball;
+    if(k<1)raf3=requestAnimationFrame(f);else fly3(ok,p)};
+  raf3=requestAnimationFrame(f);
+}
+function fly3(ok,p){
+  const v=ok?100:82,base=brake.innerHTML;let t0=null;
+  const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/(ok?500:700));
+    brake.innerHTML=base+`<circle cx="${p.hand[0]+k*(700-p.hand[0])}" cy="${p.hand[1]+k*(ok?40:90)}" r="9" fill="#fff" stroke="#D0263A" stroke-width="2.5"/>`;
+    if(k<1)raf3=requestAnimationFrame(f);
+    else{$('#spd3').innerHTML=`<span class="${ok?'ok':'bad'}">${v}</span><small> km/h</small>`;
+      $('#txt3').innerHTML=ok?'<b class="ok">✓ 前腳撐住</b><br>下半身停住，上半身和手臂「甩」出去，球最快。':'<b class="bad">✗ 前腳軟掉</b><br>身體一直往前滑，沒有「煞車」，上半身甩不出去，球速變慢、也投不準。'}};
+  raf3=requestAnimationFrame(f);
+}
+$('#bOk').onclick=()=>play3(true);$('#bSoft').onclick=()=>play3(false);
+
+/* ---------- 5 動力鏈 ---------- */
+const SEG=[['腳','#8A5A2B','legs'],['髖','#7A3FC2','hip'],['軀幹','#1F63D6','trunk'],['手臂','#178A3E','arm'],['手腕','#E4572E','hand']];
+const MODE={
+  seq: {peaks:[[.18,22],[.33,38],[.48,55],[.63,78],[.76,112]],ball:110,t:'<b class="ok">✓ 依序出力</b>：每一段把速度交給下一段，越後面越快 → 球最快！'},
+  same:{peaks:[[.5,22],[.5,30],[.5,40],[.5,55],[.5,72]],ball:72,t:'<b class="bad">✗ 同時出力</b>：大家一起用力，速度沒有一段一段疊上去 → 球慢很多。'},
+  arm: {peaks:[[.5,4],[.5,4],[.5,6],[.5,52],[.55,62]],ball:62,t:'<b class="bad">✗ 只用手臂</b>：腳、髖、軀幹都沒出力 → 球最慢，手臂還容易受傷。'},
+};
+const cG=$('#chainG'),cF=$('#chainFig');let raf5;
+const gx=t=>60+t*740,gy=v=>270-v*2.1;
+function axes5(){return `<line x1="60" y1="270" x2="810" y2="270" stroke="#999" stroke-width="2"/><line x1="60" y1="20" x2="60" y2="270" stroke="#999" stroke-width="2"/>
+  <text x="805" y="295" font-size="20" fill="#5A6272" text-anchor="end">時間 →</text><text x="70" y="28" font-size="20" fill="#5A6272">速度</text>`}
+function play5(m){
+  cancelAnimationFrame(raf5);document.querySelectorAll('#chainBtns .btn').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
+  const M=MODE[m];$('#spd5').innerHTML='－<small> km/h</small>';$('#txt5').innerHTML='';
+  const curve=(i,t)=>{const [c,h]=M.peaks[i];return h*Math.exp(-(((t-c)/.09)**2))};
+  let t0=null;const D=2000;
+  const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/D);
+    let g=axes5();
+    SEG.forEach(([n,col],i)=>{const pts=[];for(let t=0;t<=k+1e-9;t+=.01)pts.push([gx(t),gy(curve(i,t))]);
+      g+=`<path d="M${pts.map(P).join(' L')}" stroke="${col}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+      const [c,h]=M.peaks[i];if(k>=c&&h>8)g+=`<text class="halo" x="${gx(c)}" y="${gy(h)-12}" font-size="22" font-weight="800" fill="${col}" text-anchor="middle">${n}</text>`});
+    cG.innerHTML=g;
+    // 火柴人：哪一段正在出力就標紅
+    const act=SEG.filter((s,i)=>curve(i,k)>.5*M.peaks[i][1]&&M.peaks[i][1]>8).map(s=>s[2]);
+    cF.innerHTML=moundSVG({plate:false})+pitcherSVG(pAt(2+pease(Math.min(1,k/.85))*2.2),{hl:act,ball:k<.8});
+    if(k<1)raf5=requestAnimationFrame(f);else{$('#spd5').innerHTML=`<span class="${m==='seq'?'ok':'bad'}">${M.ball}</span><small> km/h</small>`;$('#txt5').innerHTML=M.t}};
+  raf5=requestAnimationFrame(f);
+}
+document.querySelectorAll('#chainBtns .btn').forEach(b=>b.onclick=()=>play5(b.dataset.m));
+
+/* ---------- 6 跨步方向（從上面看） ---------- */
+const top6=$('#top6');
+function draw6(){
+  const a=+$('#ang6').value,R=[130,230],L=430,r=a*Math.PI/180;
+  const foot=[R[0]+250*Math.cos(r),R[1]+250*Math.sin(r)],pct=Math.round(Math.cos(r)*100);
+  const fa=Math.atan2(Math.sin(r),Math.cos(r))*180/Math.PI;
+  top6.innerHTML=`<defs>${marker('a6','#1F63D6')}${marker('a6b','#D0263A')}</defs>
+    <rect width="760" height="460" fill="#6FA86A"/><circle cx="${R[0]}" cy="${R[1]}" r="120" fill="#D9B98A"/>
+    <rect x="${R[0]-10}" y="${R[1]-40}" width="20" height="80" fill="#fff" stroke="#999"/>
+    <path d="M${R[0]+560} ${R[1]-26} h40 l20 26 l-20 26 h-40 z" fill="#fff" stroke="#999" stroke-width="2"/>
+    <text x="${R[0]+585}" y="${R[1]+64}" font-size="24" text-anchor="middle" fill="#fff" font-weight="800">本壘</text>
+    <line x1="${R[0]}" y1="${R[1]}" x2="${R[0]+560}" y2="${R[1]}" stroke="#fff" stroke-width="3" stroke-dasharray="12 10" opacity=".8"/>
+    <g transform="translate(${foot[0]} ${foot[1]}) rotate(${fa})"><ellipse rx="34" ry="15" fill="#222"/></g>
+    <line x1="${R[0]+20}" y1="${R[1]}" x2="${foot[0]+(L-250)*Math.cos(r)}" y2="${foot[1]+(L-250)*Math.sin(r)}" stroke="${Math.abs(a)<8?'#1F63D6':'#D0263A'}" stroke-width="10" marker-end="url(#${Math.abs(a)<8?'a6':'a6b'})"/>
+    <text x="20" y="40" font-size="24" fill="#fff" font-weight="800">從天空往下看</text>`;
+  $('#m6').style.width=pct+'%';$('#m6').style.background=Math.abs(a)<8?'var(--ok)':Math.abs(a)<20?'#F2B705':'var(--bad)';$('#p6').textContent=pct+'%';
+  $('#txt6').innerHTML=Math.abs(a)<8?'<b class="ok">✓ 踩向本壘</b><br>身體的力量幾乎全部往本壘送。':
+    `<b class="bad">✗ 往${a<0?'左':'右'}偏 ${Math.abs(a)}°</b><br>力量有一部分跑到旁邊去了，球容易偏${a<0?'左':'右'}；手臂為了把球拉回來，還容易受傷。`;
+}
+$('#ang6').oninput=draw6;
+
+/* ---------- 7 推投手板 ---------- */
+const push7=$('#push7');
+function draw7(s){
+  const p=PPOSE.stride,y=PGY-24;
+  push7.innerHTML=`<defs>${marker('a7r','#D0263A')}${marker('a7b','#1F63D6')}</defs>`+moundSVG()+pitcherSVG(p)+
+   (s>=1?`<line x1="${p.ba[0]+10}" y1="${y}" x2="${p.ba[0]-110}" y2="${y}" stroke="#D0263A" stroke-width="12" marker-end="url(#a7r)"/><text class="halo" x="${p.ba[0]-60}" y="${y-22}" font-size="24" font-weight="900" fill="#D0263A" text-anchor="middle">腳推投手板</text>`:'')+
+   (s>=2?`<line x1="${p.ba[0]-10}" y1="400" x2="${p.ba[0]+110}" y2="400" stroke="#1F63D6" stroke-width="12" marker-end="url(#a7b)"/><text class="halo" x="${p.ba[0]+128}" y="408" font-size="24" font-weight="900" fill="#1F63D6">投手板推腳</text>`:'');
+}
+
+/* ---------- 8 出手點 ---------- */
+const rel8=$('#rel8');
+function draw8(){
+  const e=+$('#sl8').value/100,D=18.44,v=100/3.6,t=(D-e)/v,feel=(D-1.5)/t*3.6;
+  const X=m=>90+m*64,y=200;
+  rel8.innerHTML=`<rect x="0" y="${y+60}" width="1420" height="70" fill="#E2CFA9"/>
+    <ellipse cx="${X(0)}" cy="${y+60}" rx="60" ry="14" fill="#D9B98A"/><rect x="${X(0)-6}" y="${y+50}" width="12" height="10" fill="#fff"/>
+    <path d="M${X(D)-14} ${y+52} h28 l10 8 h-48 z" fill="#fff" stroke="#999"/>
+    <text x="${X(0)}" y="${y+110}" font-size="22" text-anchor="middle" fill="#5A6272">投手板</text><text x="${X(D)+30}" y="${y+110}" font-size="22" text-anchor="end" fill="#5A6272">本壘（18.44 公尺）</text>
+    <line x1="${X(e)}" y1="${y-10}" x2="${X(D)}" y2="${y-10}" stroke="#E4572E" stroke-width="5" stroke-dasharray="10 8"/>
+    <circle cx="${X(e)}" cy="${y-10}" r="14" fill="#fff" stroke="#D0263A" stroke-width="4"/>
+    <line x1="${X(0)}" y1="${y+30}" x2="${X(e)}" y2="${y+30}" stroke="#1F63D6" stroke-width="6"/>
+    <text class="halo" x="${X(e/2)}" y="${y+22}" font-size="22" font-weight="800" fill="#1F63D6" text-anchor="middle">${e.toFixed(1)} m</text>
+    <text class="halo" x="${(X(e)+X(D))/2}" y="${y-30}" font-size="26" font-weight="800" fill="#E4572E" text-anchor="middle">球要飛 ${(D-e).toFixed(2)} 公尺</text>
+    <text x="${X(D)+20}" y="${y-60}" font-size="60">🧑</text>`;
+  $('#ext8').textContent=e.toFixed(1)+' 公尺';$('#t8').textContent=t.toFixed(3);$('#v8').textContent=Math.round(feel);
+}
+$('#sl8').oninput=draw8;
+
+Deck.onEnter={
+  0:()=>requestAnimationFrame(loopTitle),
+  2:()=>{cancelAnimationFrame(raf3);['#bOk','#bSoft'].forEach(b=>$(b).classList.remove('sel'));brake.innerHTML=moundSVG()+pitcherSVG(PPOSE.stride);$('#spd3').innerHTML='－<small> km/h</small>';$('#txt3').innerHTML='點上面的按鈕看看 ↑'},
+  4:()=>{cancelAnimationFrame(raf5);document.querySelectorAll('#chainBtns .btn').forEach(b=>b.classList.remove('sel'));cG.innerHTML=axes5();cF.innerHTML=moundSVG({plate:false})+pitcherSVG(PPOSE.stride);$('#spd5').innerHTML='－<small> km/h</small>';$('#txt5').innerHTML='選一種出力方式，看看球速 ↑'},
+  5:()=>{$('#ang6').value=18;draw6()},
+  7:()=>{$('#sl8').value=150;draw8()},
+};
+Deck.onStep={
+  2:s=>{if(s===1)play3(true)},
+  6:s=>draw7(s),
+  9:Deck.quiz(9),
+};
+Deck.start();
+</script>
+</body>
+</html>
