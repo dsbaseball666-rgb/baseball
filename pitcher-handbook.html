@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>棒球投手的身體密碼｜投手訓練手冊</title>
+<style>
+:root{--navy:#0F2A4A;--navy2:#1D4472;--orange:#F07F1D;--orange2:#FFF1E4;--ink:#1B2230;--muted:#5A6272;--line:#D8DEE6;--bg:#F5F7FA;--ok:#178A3E;--bad:#D0263A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif;font-size:18px;line-height:1.75}
+a{color:var(--navy2)}
+#bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--navy);color:#fff}
+#bar .tt{font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar a,#bar button{color:#fff;text-decoration:none;font:inherit;font-size:16px;background:transparent;border:2px solid rgba(255,255,255,.4);border-radius:10px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+#bar button.pr{background:var(--orange);border-color:var(--orange)}
+main{max-width:980px;margin:0 auto;padding:0 18px 80px}
+section.chapter{background:#fff;border-radius:18px;margin:28px 0;padding:0 0 26px;box-shadow:0 2px 10px rgba(15,42,74,.08);overflow:hidden}
+.ccover{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:34px 36px 30px;position:relative}
+.ccover .no{font-size:20px;font-weight:800;color:var(--orange);letter-spacing:3px}
+.ccover h2{font-size:38px;margin:4px 0 6px;line-height:1.3}
+.ccover .q{font-size:20px;opacity:.9}
+.ccover::after{content:"";position:absolute;right:28px;top:26px;width:88px;height:88px;border-radius:50%;border:5px solid rgba(255,255,255,.18);border-left-color:transparent;border-right-color:transparent}
+.cbody{padding:6px 36px 0}
+h3{font-size:26px;color:var(--navy);border-left:8px solid var(--orange);padding-left:12px;margin:34px 0 10px;line-height:1.4}
+h4{font-size:21px;color:var(--navy2);margin:22px 0 6px}
+.key{background:var(--orange2);border-left:8px solid var(--orange);border-radius:10px;padding:14px 18px;margin:16px 0;font-weight:700;font-size:20px}
+.key.navy{background:#E9F0F8;border-color:var(--navy2)}
+.note{color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:1px 10px;margin-right:6px;background:#E9F0F8;color:var(--navy2);white-space:nowrap}
+.tag.o{background:var(--orange2);color:#A9530A}
+figure{margin:18px 0}
+figcaption{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+figcaption b{color:var(--ink)}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:start}
+.figrow img{width:100%;height:300px;object-fit:contain;background:#FBF8F2;border:1px solid var(--line);border-radius:10px}
+.ph .box{border:3px dashed #B8C4D2;border-radius:14px;background:repeating-linear-gradient(45deg,#F7F9FC,#F7F9FC 12px,#EEF2F7 12px,#EEF2F7 24px);padding:18px 20px;min-height:180px}
+.ph .box b.t{display:block;font-size:20px;color:var(--navy)}
+.ph .box p{margin:6px 0;font-size:16px}
+.ph details{font-size:14px;margin-top:6px}
+.ph details code{display:block;white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:Consolas,monospace;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:12px 0}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:700}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#FAFBFD}
+td.m{font-weight:800;color:var(--navy);white-space:nowrap}
+td.m small{display:block;font-weight:400;color:var(--muted);white-space:normal}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box2{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.box2.coach{border-color:var(--navy2);background:#F3F7FC}
+.box2.player{border-color:var(--orange);background:var(--orange2)}
+.box2 h5{margin:0 0 4px;font-size:19px}
+.box2 ul{margin:4px 0;padding-left:22px}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.cover{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 70%,#2C5C93 100%);color:#fff;border-radius:0 0 26px 26px;padding:46px 36px 40px;margin:0 -18px}
+.cover .team{color:var(--orange);font-weight:800;letter-spacing:2px}
+.cover h1{font-size:46px;line-height:1.3;margin:10px 0}
+.cover .sub{font-size:22px;opacity:.92}
+.cover .ph .box{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#fff;margin-top:22px}
+.cover .ph .box b.t{color:#fff}
+.cover .ph figcaption{color:rgba(255,255,255,.75)}
+.cover .ph details code{color:var(--ink)}
+.mottos{display:grid;gap:10px;margin-top:22px}
+.mottos div{background:rgba(255,255,255,.1);border-left:6px solid var(--orange);border-radius:8px;padding:10px 14px;font-weight:700;font-size:19px}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.toc li a{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.toc li a:hover{border-color:var(--orange)}
+.toc .n{flex:0 0 64px;font-weight:900;color:var(--orange)}
+.toc .t{flex:1;font-weight:700}
+.toc .s{font-size:14px;color:var(--muted);white-space:nowrap}
+.toc li.todo a{opacity:.55}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;font-size:15px}
+.legend div{border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+/* 動力鏈 */
+.chain{display:grid;grid-template-columns:minmax(260px,1.3fr) minmax(240px,1fr);gap:18px;align-items:center}
+.chain svg{width:100%;background:#FBF8F2;border:1px solid var(--line);border-radius:12px}
+.chain ol{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.chain li{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:5px 10px;cursor:pointer;font-size:16px;line-height:1.45;background:#fff}
+.chain li .d{flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.chain li.on{border-color:var(--orange);background:var(--orange2)}
+.chain li.on .d{background:var(--orange)}
+.chain li b{white-space:nowrap}
+#chainTxt{min-height:56px}
+/* 投球六階段 */
+.phase{border:2px solid var(--line);border-radius:16px;margin:18px 0;overflow:hidden}
+.phase .hd{display:flex;align-items:center;gap:12px;background:#E9F0F8;padding:10px 16px}
+.phase .hd .pn{flex:0 0 44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;font-size:22px;display:grid;place-items:center}
+.phase .hd h4{margin:0;font-size:23px}
+.phase .hd small{color:var(--muted);font-size:15px}
+.phase .bd{display:grid;grid-template-columns:260px 1fr;gap:16px;padding:12px 16px}
+.phase svg{width:100%;background:#FBF8F2;border:1px solid var(--line);border-radius:10px}
+.phase dl{margin:0;display:grid;grid-template-columns:118px 1fr;gap:6px 10px;font-size:16px;line-height:1.6}
+.phase dt{font-weight:800;color:var(--navy)}
+.phase dd{margin:0}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.strip div{text-align:center;font-size:14px;font-weight:700;color:var(--navy)}
+.strip svg{width:100%;background:#FBF8F2;border:1px solid var(--line);border-radius:8px}
+.ref li{margin:6px 0;font-size:16px;line-height:1.6}
+.todoCh .cbody{color:var(--muted)}
+@media (max-width:900px){.phase .bd{grid-template-columns:1fr}.phase .bd figure{max-width:340px}}
+@media (max-width:720px){
+  body{font-size:17px}
+  .ccover,.cbody{padding-left:18px;padding-right:18px}
+  .ccover h2{font-size:30px}.cover h1{font-size:34px}
+  .two,.ends,.chain{grid-template-columns:1fr}
+  .phase .bd{grid-template-columns:1fr}
+  .phase dl{grid-template-columns:1fr}
+  .strip{grid-template-columns:repeat(3,1fr)}
+  table.mus thead{display:none}
+  table.mus tr{display:block;border:2px solid var(--line);border-radius:12px;margin:10px 0;padding:6px 4px}
+  table.mus td{display:block;border:0;padding:3px 8px;background:transparent!important}
+  table.mus td::before{content:attr(data-l)"：";font-weight:800;color:var(--navy2)}
+  table.mus td.m::before{content:""}
+  #bar .tt{font-size:15px}
+}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{background:#fff;font-size:11pt;line-height:1.6}
+  #bar,.noprint{display:none!important}
+  main{max-width:none;padding:0}
+  .cover{border-radius:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section.chapter{box-shadow:none;border-radius:0;margin:0;break-before:page}
+  .ccover,th,.key,.phase .hd,.box2,.ph .box,.chain li,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .phase,.box2,figure,tr,.key{break-inside:avoid}
+  h3,h4{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="bar">
+  <a href="index.html" class="noprint">← 首頁</a>
+  <span class="tt">棒球投手的身體密碼</span>
+  <a href="#toc">目錄</a>
+  <button class="pr" onclick="print()">列印 / PDF</button>
+</div>
+<main>
+
+<!-- ================= 封面 ================= -->
+<header class="cover">
+  <div class="team">東勢國中棒球隊｜投手專項訓練教材</div>
+  <h1>棒球投手的身體密碼<br>從肌肉解剖到 BC 5B 訓練</h1>
+  <div class="sub">投球肌肉解剖 × 投球動力鏈 × BC 5B 核心旋轉力學</div>
+  <figure class="ph">
+    <div class="box">
+      <b class="t">📷 封面照片位置（尚未放入照片）</b>
+      <p>建議放：本隊投手在比賽或牛棚中「前腳落地、手臂舉高準備出手」的側面照片（建議橫式 16:9）。</p>
+      <p>拍攝建議：從三壘側（右投手）或一壘側（左投手）約 10 公尺遠拍，鏡頭高度約腰部，連拍取最清楚的一張。拍攝本隊學生照片前，請先取得學生與家長同意。</p>
+      <details><summary>若要用 AI 生成示意圖，可用此提示詞（生成圖只能當示意，不能當真實照片）</summary><code>Side view of a Taiwanese junior high school baseball pitcher on a dirt mound, stride foot just landed, throwing arm raised in cocked position, navy blue and white uniform, outdoor stadium daylight, sports photography, 16:9, no text</code></details>
+    </div>
+    <figcaption>封面：投手出手前一刻，全身都在為這一球工作。</figcaption>
+  </figure>
+  <div class="mottos">
+    <div>投手不是只有一隻手臂，而是運用全身的力量完成一次投球。</div>
+    <div>BC 訓練不是單純練肌肉，而是讓身體學會穩定、控制、旋轉、傳遞及吸收力量。</div>
+    <div>動作品質 100% 優先於速度。</div>
+  </div>
+</header>
+
+<!-- ================= 目錄 ================= -->
+<section class="chapter" id="toc">
+  <div class="ccover"><div class="no">CONTENTS</div><h2>教材目錄</h2><div class="q">點章節名稱可以直接跳過去</div></div>
+  <div class="cbody toc">
+    <ol style="margin-top:20px">
+      <li><a href="#ch1"><span class="n">第一章</span><span class="t">認識投手的身體：為什麼投手不能只訓練手臂？</span><span class="s">✔ 已完成</span></a></li>
+      <li><a href="#ch2"><span class="n">第二章</span><span class="t">投手會使用哪些肌肉？（六大區域）</span><span class="s">✔ 已完成</span></a></li>
+      <li><a href="#ch3"><span class="n">第三章</span><span class="t">投球六大動作階段</span><span class="s">✔ 已完成</span></a></li>
+      <li class="todo"><a href="#ch4"><span class="n">第四章</span><span class="t">認識 BC 5B 核心與旋轉力學</span><span class="s">第二批製作</span></a></li>
+      <li class="todo"><a href="#ch5"><span class="n">第五章</span><span class="t">BC 訓練動作圖鑑（23 個動作）</span><span class="s">第二批製作</span></a></li>
+      <li class="todo"><a href="#ch6"><span class="n">第六章</span><span class="t">投手肩膀保護訓練</span><span class="s">第三批製作</span></a></li>
+      <li class="todo"><a href="#ch7"><span class="n">第七章</span><span class="t">投手專項 BC 課表（含 45 分鐘示範課）</span><span class="s">第三批製作</span></a></li>
+      <li class="todo"><a href="#ch8"><span class="n">第八章</span><span class="t">BC 訓練與投球能力的關係</span><span class="s">第三批製作</span></a></li>
+      <li class="todo"><a href="#ch9"><span class="n">第九章</span><span class="t">投手能力檢測與紀錄表</span><span class="s">第三批製作</span></a></li>
+      <li class="todo"><a href="#ch10"><span class="n">第十章</span><span class="t">投手訓練安全觀念</span><span class="s">第三批製作</span></a></li>
+      <li><a href="#ref"><span class="n">附錄</span><span class="t">參考資料</span><span class="s">隨章節增加</span></a></li>
+    </ol>
+    <h3>圖片怎麼看</h3>
+    <div class="legend">
+      <div><b>🦴 解剖圖</b>：取自《格雷氏解剖學》1918 年版（公共領域）。圖上原文是英文，肌肉位置用圖說的中文說明。</div>
+      <div><b>✏️ 示意圖</b>：本教材自己畫的簡化圖，幫助理解動作，<b>不是精確的醫學圖</b>。</div>
+      <div><b>📷 照片位置</b>：還沒放照片的地方，附有拍攝建議和 AI 生成提示詞，之後可換成本隊照片。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第一章 ================= -->
+<section class="chapter" id="ch1">
+  <div class="ccover"><div class="no">CHAPTER 1</div><h2>認識投手的身體</h2><div class="q">為什麼投手不能只訓練手臂？</div></div>
+  <div class="cbody">
+    <div class="key">投球不是只有手臂在出力，而是全身合作完成的一個動作。</div>
+
+    <h3>1-1　投球是全身性的運動</h3>
+    <p>很多人以為球投得快是因為「手臂很有力」。其實研究投球動作的學者發現，投球時身體是<b>從下往上、一段接一段</b>地動起來：腳先推地，接著髖部和骨盆轉動，然後軀幹轉動、肩膀和手臂甩出去，最後由手指把球送出。這一連串的動作，叫做<b>「動力鏈」</b>（kinetic chain）。</p>
+    <p>就像一條甩出去的毛巾：握毛巾的手先動，力量一段一段傳到尾端，尾端才會「啪」一聲變得很快。只靠手腕甩，毛巾不會響。</p>
+    <figure class="ph">
+      <div class="box">
+        <b class="t">📷 照片位置：投手全身動作側面照</b>
+        <p>建議放：本隊投手從抬腿到出手的側面照片一張，能看到腳、屁股、軀幹和手臂。</p>
+        <details><summary>AI 生成提示詞</summary><code>Full-body side view of a teenage baseball pitcher mid-delivery, stride leg extended toward home plate, hips rotating, throwing arm behind head, clean background, sports photography, 4:3, no text</code></details>
+      </div>
+      <figcaption>圖 1-1　投球時，從腳到手指都在工作。</figcaption>
+    </figure>
+
+    <h3>1-2　投手的動力鏈</h3>
+    <p class="noprint">點右邊的身體部位，看看它在投球時負責什麼。</p>
+    <figure>
+      <div class="chain">
+        <svg id="chainSvg" viewBox="120 60 440 340"></svg>
+        <div>
+          <ol id="chainList"></ol>
+          <div id="chainTxt" class="key navy" style="font-size:17px;font-weight:400"></div>
+        </div>
+      </div>
+      <figcaption>圖 1-2　✏️ 投球動力鏈示意圖：腳掌 → 腿部 → 臀部 → 骨盆 → 核心 → 肩胛骨 → 肩膀 → 手臂 → 手掌。編號是力量傳遞的大致順序；實際上各段會互相重疊、合作。</figcaption>
+    </figure>
+
+    <h3>1-3　下肢：力量從地面開始</h3>
+    <p>投手站在投手丘上，<b>軸心腳</b>（右投手的右腳）推蹬地面，地面也會把一樣大的力量推回身體（作用力與反作用力）。這股力量讓身體往本壘方向移動。<b>跨步腳</b>落地後要撐住，像煞車一樣，讓下半身停下來，上半身才能繼續往前甩。</p>
+    <p>所以臀部和腿部的力量、單腳站立的穩定，是投手的「地基」。</p>
+
+    <h3>1-4　核心：把力量傳上去的橋</h3>
+    <p>核心不是只有腹肌，而是包住軀幹一圈的肌肉（腹部、側腹、背部、深層肌肉）。核心有兩個工作：</p>
+    <ul>
+      <li><b>穩定</b>：讓軀幹不要亂晃，下半身產生的力量才不會「漏掉」。</li>
+      <li><b>控制旋轉</b>：骨盆先轉、胸部再轉，中間有一點時間差，就像把橡皮筋拉緊再放開。</li>
+    </ul>
+
+    <h3>1-5　肩膀與手臂：最後把球送出去</h3>
+    <p>肩胛骨要先穩住、跟著手臂一起轉，肩關節才能安全地做很大範圍的轉動。手臂在很短的時間內把速度推到最快，最後由手指把球「撥」出去。手臂是動力鏈的<b>最後一段</b>，它接收前面傳來的力量，而不是自己從零開始出力。</p>
+
+    <h3>1-6　投完之後：身體要把力量「吸收」掉</h3>
+    <p>球出手後，手臂還在以很快的速度往前甩。這時候肩膀後側、肩胛骨周圍的肌肉要像<b>剎車</b>一樣慢慢讓手臂停下來；身體往前傾、前腳和臀部吸收衝力，讓全身一起分擔。</p>
+    <div class="key navy">收尾做得好，手臂不用自己硬停；手臂硬停，肩膀和手肘就要承受很大的負擔。</div>
+
+    <div class="ends">
+      <div class="box2 coach"><h5>🧢 教練提醒</h5><ul><li>學生說「手臂沒力」時，先看下肢和軀幹有沒有參與，不要只加手臂訓練。</li><li>觀察動作順序：前腳落地 → 髖轉 → 肩轉 → 手臂，順序比力量更重要。</li></ul></div>
+      <div class="box2 player"><h5>⚾ 選手記住這件事</h5><ul><li>投球的力量從<b>腳</b>開始，手臂是最後一棒。</li><li>投完要讓身體自然往前，手臂才不會受傷。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第二章 ================= -->
+<section class="chapter" id="ch2">
+  <div class="ccover"><div class="no">CHAPTER 2</div><h2>投手會使用哪些肌肉？</h2><div class="q">把身體分成六大區域來認識</div></div>
+  <div class="cbody">
+    <p>投球的每一個動作都是很多肌肉<b>一起</b>完成的，沒有哪一條肌肉單獨決定球速。下面把投手常用的肌肉分成六區，每條肌肉都說明：在哪裡、主要功能、投球時的用途、可以做什麼訓練（訓練動作會在第五章詳細介紹）。</p>
+    <div id="regions"></div>
+    <div class="ends">
+      <div class="box2 coach"><h5>🧢 教練提醒</h5><ul><li>介紹肌肉時，請學生摸摸看自己的位置，比背名稱更有用。</li><li>避免說「某條肌肉決定球速」，要強調肌群合作。</li></ul></div>
+      <div class="box2 player"><h5>⚾ 選手記住這件事</h5><ul><li>核心不是只有腹肌，背部和深層肌肉也是核心。</li><li>肩袖很小，但它是肩膀的穩定器，要好好保護。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第三章 ================= -->
+<section class="chapter" id="ch3">
+  <div class="ccover"><div class="no">CHAPTER 3</div><h2>投球六大動作階段</h2><div class="q">每一個階段，身體都有不同的工作</div></div>
+  <div class="cbody">
+    <p>運動科學研究常把投球分成六個階段。每個階段都有主要負責的肌群，但它們是<b>接力和合作</b>，不是一條肌肉單獨完成。</p>
+    <figure>
+      <div class="strip" id="strip"></div>
+      <figcaption>圖 3-1　✏️ 投球六階段連續示意圖（右投手，面向右邊是本壘）。</figcaption>
+    </figure>
+    <figure class="ph">
+      <div class="box">
+        <b class="t">📷 照片位置：本隊投手六階段連續照片</b>
+        <p>建議：用手機慢動作或連拍，從側面拍一位投手完整投一球，挑出六張對應上圖六個階段的照片並排放。</p>
+        <details><summary>AI 生成提示詞</summary><code>Sequence of six side-view photos of one youth baseball pitcher: windup leg lift, stride, arm cocking with maximum shoulder external rotation, acceleration, ball release and deceleration, follow-through, same background, sports photography, no text</code></details>
+      </div>
+      <figcaption>圖 3-2　六階段真實照片（待補）。</figcaption>
+    </figure>
+    <div id="phases"></div>
+    <div class="key navy">下面「BC 訓練方向」使用的是本教材的五個教學分類：①身體穩定 ②單腳支撐 ③核心控制 ④身體旋轉 ⑤力量吸收與減速。詳細說明在第四、五章。</div>
+    <div class="ends">
+      <div class="box2 coach"><h5>🧢 教練提醒</h5><ul><li>看投球錄影時，一次只看一個階段，比較容易找到問題。</li><li>減速期和完成期常被忽略，但和手臂保護最有關係。</li></ul></div>
+      <div class="box2 player"><h5>⚾ 選手記住這件事</h5><ul><li>前腳落地後，屁股先轉、肩膀再轉。</li><li>球出手不是結束，收尾做完才算投完一球。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第四～十章（製作中） ================= -->
+<section class="chapter todoCh" id="ch4"><div class="ccover"><div class="no">CHAPTER 4</div><h2>認識 BC 5B 核心與旋轉力學</h2><div class="q">動作品質 100% 優先於速度</div></div><div class="cbody"><p>本章將在第二批完成。</p></div></section>
+<section class="chapter todoCh" id="ch5"><div class="ccover"><div class="no">CHAPTER 5</div><h2>BC 訓練動作圖鑑</h2><div class="q">核心穩定・單腳穩定・髖部及下肢・旋轉・側向與力量吸收</div></div><div class="cbody"><p>本章將在第二批完成。</p></div></section>
+<section class="chapter todoCh" id="ch6"><div class="ccover"><div class="no">CHAPTER 6</div><h2>投手肩膀保護訓練</h2></div><div class="cbody"><p>本章將在第三批完成。</p></div></section>
+<section class="chapter todoCh" id="ch7"><div class="ccover"><div class="no">CHAPTER 7</div><h2>投手專項 BC 課表</h2></div><div class="cbody"><p>本章將在第三批完成。</p></div></section>
+<section class="chapter todoCh" id="ch8"><div class="ccover"><div class="no">CHAPTER 8</div><h2>BC 訓練與投球能力的關係</h2></div><div class="cbody"><p>本章將在第三批完成。</p></div></section>
+<section class="chapter todoCh" id="ch9"><div class="ccover"><div class="no">CHAPTER 9</div><h2>投手能力檢測</h2></div><div class="cbody"><p>本章將在第三批完成。</p></div></section>
+<section class="chapter todoCh" id="ch10"><div class="ccover"><div class="no">CHAPTER 10</div><h2>投手訓練安全觀念</h2></div><div class="cbody"><p>本章將在第三批完成。</p></div></section>
+
+<!-- ================= 參考資料 ================= -->
+<section class="chapter" id="ref">
+  <div class="ccover"><div class="no">REFERENCES</div><h2>參考資料</h2><div class="q">本教材內容的出處，都可以點連結查證</div></div>
+  <div class="cbody">
+    <h3>投球生物力學與肌肉研究</h3>
+    <ol class="ref">
+      <li>Seroyer ST, Nho SJ, et al. (2010). The kinetic chain in overhand pitching: its potential role for performance enhancement and injury prevention. <i>Sports Health</i>, 2(2). <a href="https://pubmed.ncbi.nlm.nih.gov/23015931/">PubMed 23015931</a>・<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445080/">全文</a>　—　動力鏈概念（第一章）</li>
+      <li>Fleisig GS, Andrews JR, et al. (1995). Kinetics of baseball pitching with implications about injury mechanisms. <i>Am J Sports Med</i>, 23(2). <a href="https://pubmed.ncbi.nlm.nih.gov/7778711/">PubMed 7778711</a>　—　投球階段與肩肘受力（第一、三章）</li>
+      <li>DiGiovine NM, Jobe FW, et al. (1992). An electromyographic analysis of the upper extremity in pitching. <i>J Shoulder Elbow Surg</i>, 1(1). <a href="https://pubmed.ncbi.nlm.nih.gov/22958966/">PubMed 22958966</a>　—　各階段上肢肌肉活動（第二、三章）</li>
+      <li>Escamilla RF, Andrews JR. (2009). Shoulder muscle recruitment patterns and related biomechanics during upper extremity sports. <i>Sports Med</i>, 39(7). <a href="https://pubmed.ncbi.nlm.nih.gov/19530752/">PubMed 19530752</a>　—　肩袖、肩胛肌群在各階段的工作（第二、三章）</li>
+      <li>Reinold MM, Gill TJ. (2010). Current concepts in the evaluation and treatment of the shoulder in overhead throwing athletes, part 2. <i>Sports Health</i>, 2(2). <a href="https://pubmed.ncbi.nlm.nih.gov/23015928/">PubMed 23015928</a>・<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445082/">全文</a>　—　投手肩膀保護（第六章會再引用）</li>
+      <li>Wilk KE, Obma P, et al. (2009). Shoulder injuries in the overhead athlete. <i>J Orthop Sports Phys Ther</i>, 39(2). <a href="https://pubmed.ncbi.nlm.nih.gov/19194026/">PubMed 19194026</a></li>
+      <li>Fleisig GS, Andrews JR, et al. (2011). Risk of serious injury for young baseball pitchers: a 10-year prospective study. <i>Am J Sports Med</i>, 39(2). <a href="https://pubmed.ncbi.nlm.nih.gov/21098816/">PubMed 21098816</a>　—　青少年投球量與受傷（第十章會再引用）</li>
+    </ol>
+    <h3>青少年投球指引</h3>
+    <ol class="ref">
+      <li>MLB × USA Baseball. Pitch Smart：13–14 歲投球建議. <a href="https://www.mlb.com/pitch-smart/pitching-guidelines/ages-13-14">mlb.com/pitch-smart</a></li>
+      <li>American Sports Medicine Institute（ASMI）. <a href="https://asmi.org/">asmi.org</a></li>
+    </ol>
+    <h3>BC 5B（矢田修）</h3>
+    <ol class="ref">
+      <li>KINETIC LAB（BC 5B 官方說明）. <a href="https://www.kinetic-lab.com/">kinetic-lab.com</a>　—　第四章使用</li>
+      <li>BC トータルバランスシステム 官方網站. <a href="https://bctotalbalance.com/">bctotalbalance.com</a></li>
+    </ol>
+    <h3>圖片</h3>
+    <ol class="ref">
+      <li>Henry Gray, <i>Anatomy of the Human Body</i>（1918）插圖，公共領域，經由 <a href="https://commons.wikimedia.org/wiki/Category:Gray%27s_Anatomy_plates">Wikimedia Commons</a> 取得。</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<script src="lib/pitcher.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const GRAY=n=>`https://commons.wikimedia.org/wiki/Special:FilePath/Gray${n}.png?width=500`;
+const GRAYPAGE=n=>`https://commons.wikimedia.org/wiki/File:Gray${n}.png`;
+
+/* ---------- 第一章：動力鏈圖 ---------- */
+const P=PPOSE.release;
+const CHAIN=[
+  ['腳掌',[P.ba[0]+8,P.ba[1]+2],'軸心腳的腳掌推蹬投手板，跨步腳的腳掌落地抓住地面。力量從這裡開始。'],
+  ['腿部',[(P.bk[0]+P.ba[0])/2,(P.bk[1]+P.ba[1])/2],'大腿和小腿把推地的力量往上送，前腳落地後撐住，像煞車一樣。'],
+  ['臀部',[P.hip[0]-40,P.hip[1]+14],'臀部肌肉是全身最大塊的肌肉群之一，負責推動身體往前、控制髖部。'],
+  ['骨盆',[P.hip[0]+18,P.hip[1]-10],'前腳落地後，骨盆先開始轉向本壘。'],
+  ['核心',[(P.hip[0]+P.neck[0])/2+16,(P.hip[1]+P.neck[1])/2-4],'骨盆轉了之後，軀幹稍晚才轉，核心像一條被扭緊的毛巾，把力量傳上去。'],
+  ['肩胛骨',[P.neck[0]-22,P.neck[1]+16],'肩胛骨要穩定，並跟著手臂一起轉，讓肩關節在安全的位置。'],
+  ['肩膀',[P.neck[0]+4,P.neck[1]-4],'肩關節做很大範圍的轉動，肩袖肌群讓它保持穩定。'],
+  ['手臂',P.el,'手肘伸直、前臂跟著甩出，把速度推到最快。'],
+  ['手掌',P.hand,'手指最後撥球，把整條動力鏈的速度交給球。'],
+];
+function drawChain(sel){
+  let s=moundSVG({plate:false})+pitcherSVG(P,{ball:true}).replace(/<circle cx="[\d.]+" cy="[\d.]+" r="15" fill="#8A5A2B"\/>/,"");
+  const pts=CHAIN.map(c=>c[1]);
+  s+=`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" stroke="#F07F1D" stroke-width="4" stroke-dasharray="3 7" fill="none" stroke-linecap="round"/>`;
+  CHAIN.forEach((c,i)=>{const on=i===sel;s+=`<circle cx="${c[1][0]}" cy="${c[1][1]}" r="${on?17:14}" fill="${on?'#F07F1D':'#0F2A4A'}" stroke="#fff" stroke-width="3"/><text x="${c[1][0]}" y="${c[1][1]+6}" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">${i+1}</text>`});
+  $('#chainSvg').innerHTML=s;
+  document.querySelectorAll('#chainList li').forEach((li,i)=>li.classList.toggle('on',i===sel));
+  $('#chainTxt').innerHTML=sel<0?'動力鏈的每一段都要按照順序、互相配合，球才會又快又安全。':`<b>${sel+1}. ${CHAIN[sel][0]}</b>：${CHAIN[sel][2]}`;
+}
+$('#chainList').innerHTML=CHAIN.map((c,i)=>`<li><span class="d">${i+1}</span><b>${c[0]}</b>${i<8?'<span style="color:#F07F1D">→</span>':''}</li>`).join('');
+document.querySelectorAll('#chainList li').forEach((li,i)=>li.onclick=()=>drawChain(i));
+drawChain(-1);
+
+/* ---------- 第二章：六大區域 ---------- */
+const REG=[
+ {id:'2-1',name:'下肢肌肉',tip:'下肢是投球的「地基」：推地產生力量、單腳站穩、前腳落地時煞車。',
+  fig:[[434,'大腿後側：上方是臀大肌（屁股），下方三條是腿後肌群'],[430,'大腿前側：股四頭肌，上方深處是髂腰肌'],[438,'小腿後側：表層的腓腸肌，深層是比目魚肌']],
+  m:[['臀大肌','屁股最大塊的肌肉','屁股後面','讓大腿往後推（伸髖）、往外轉','軸心腳推蹬投手板；前腳落地時穩住骨盆','臀橋、分腿蹲'],
+     ['臀中肌','屁股側邊的肌肉','骨盆側邊、臀大肌上方','單腳站時讓骨盆保持水平；大腿往外打開','抬腿單腳站時不晃；跨步時骨盆不下掉','側向彈力帶行走、單腳站立'],
+     ['股四頭肌','大腿前側四條肌肉','大腿前面','把膝蓋伸直','前腳落地後撐住膝蓋，像煞車','分腿蹲、單腳蹲'],
+     ['腿後肌群','大腿後側的肌肉','大腿後面','彎膝蓋、協助大腿往後推','跨步時控制身體往前的速度；前腳落地穩定膝蓋','單腳髖鉸鏈、髖鉸鏈'],
+     ['腓腸肌','小腿肚表層','小腿後面最外層','踮腳尖','軸心腳推地','提踵、單腳落地穩定'],
+     ['比目魚肌','小腿肚深層','腓腸肌下面','踮腳尖、站立時穩定腳踝','單腳站穩、投完落地吸收力量','屈膝提踵、單腳站立']]},
+ {id:'2-2',name:'核心肌肉',tip:'核心不是只有腹肌！核心負責穩定身體、控制旋轉、協助力量傳遞。',
+  fig:[[397,'腹部前面：中間有一格一格的是腹直肌'],[392,'側腹外層：腹外斜肌'],[395,'側腹內層：腹內斜肌，方向和外斜肌交叉'],[389,'背部深層：脊椎兩旁是豎脊肌，更深處緊貼脊椎的是多裂肌']],
+  m:[['腹直肌','俗稱「六塊肌」','肚子正前方','讓身體往前彎、控制骨盆','出手時軀幹往前彎下去','Dead Bug、Plank'],
+     ['腹外斜肌','側腹外層','側腹最外層，斜斜往下','軀幹旋轉、側彎','骨盆轉了之後帶著胸部一起轉','Pallof Press、醫療球旋轉'],
+     ['腹內斜肌','側腹內層','腹外斜肌下面，方向交叉','軀幹旋轉，和另一側腹外斜肌合作','和腹外斜肌一起完成軀幹旋轉','Side Plank'],
+     ['腹橫肌','最深層的「天然護腰」','腹部最深層，像一條束腰','增加腹壓、穩定脊椎','每個動作前先把軀幹「綁緊」','Dead Bug、呼吸練習'],
+     ['豎脊肌','背部兩條長肌肉','脊椎兩旁','讓背挺直、控制身體往前彎','保持姿勢；出手後控制身體前傾','Bird Dog、髖鉸鏈'],
+     ['多裂肌','脊椎旁的小肌肉','緊貼脊椎骨的深層','一節一節穩定脊椎','轉身時保護脊椎','Bird Dog']]},
+ {id:'2-3',name:'髖部肌肉',tip:'髖部要「夠活動」又「夠穩定」：骨盆要能順利轉向本壘，但單腳站時又不能亂晃。',
+  fig:[[430,'髖部前方：從腰椎和骨盆內側往下的是髂腰肌，大腿內側是內收肌群'],[434,'髖部後方：臀大肌、臀中肌，深層有髖外旋肌群']],
+  m:[['髂腰肌','腰和大腿之間的深層肌肉','從腰椎、骨盆內側到大腿骨','把大腿抬起來（屈髖）','抬腿；太緊會讓跨步變小','髖部伸展、分腿蹲'],
+     ['臀大肌','屁股最大塊的肌肉','屁股後面','伸髖、外旋','軸心腳推送、帶動骨盆旋轉','臀橋、髖鉸鏈'],
+     ['臀中肌','屁股側邊','骨盆側邊','穩定骨盆','單腳支撐時骨盆不歪','側向彈力帶行走'],
+     ['內收肌群','大腿內側','大腿內側','把腿往內夾','跨步時控制腿的方向；前腳落地時協助髖部轉動','側向跨步'],
+     ['深層髖外旋肌群','屁股深層小肌肉（例如梨狀肌）','臀大肌下面','大腿往外轉、穩定髖關節','軸心腳髖關節控制；前腳髖關節轉動','側向彈力帶行走、單腳站立']]},
+ {id:'2-4',name:'肩胛骨周圍肌肉',tip:'肩胛骨是手臂的「底座」。底座穩、會跟著轉，肩膀才能安全地做大範圍動作。',
+  fig:[[409,'背部表層：最上面菱形的是斜方肌（分上、中、下），深層有菱形肌'],[411,'胸部側面：肋骨旁一條條像鋸齒的是前鋸肌']],
+  m:[['前鋸肌','肋骨側邊像鋸齒的肌肉','肋骨側面到肩胛骨內緣','讓肩胛骨貼住胸廓、往前並往上轉','手臂舉高時讓肩胛骨跟著轉；加速期把手臂往前送','牆面推撐、Plank 推撐'],
+     ['上斜方肌','脖子到肩膀','頸後到肩膀上方','聳肩、協助肩胛骨往上轉','和下斜方、前鋸肌一起讓肩胛骨上轉','通常不必特別加練，注意不要聳肩'],
+     ['中斜方肌','兩塊肩胛骨中間','肩胛骨和脊椎之間','把肩胛骨往脊椎拉','引臂期肩胛骨往後收','彈力帶划船'],
+     ['下斜方肌','背的中下段','肩胛骨下方往脊椎','肩胛骨往下、往上轉','手舉高時穩定；減速期控制','俯臥 Y 字'],
+     ['菱形肌','肩胛骨和脊椎之間的深層','斜方肌下面','夾肩胛骨','引臂期往後收；減速期控制肩胛骨往前','彈力帶划船']]},
+ {id:'2-5',name:'肩袖肌群',tip:'肩袖就像肩膀的穩定器：肩關節像一顆高爾夫球放在小小的球座上，肩袖四條肌肉從四周把球「抱」好，手臂快速轉動時才不會晃。',
+  fig:[[412,'肩胛骨背面：上方是棘上肌，中間是棘下肌，下方細長的是小圓肌'],[411,'肩胛骨前面（貼著肋骨那一面）有肩胛下肌，圖中被胸部肌肉部分遮住']],
+  m:[['棘上肌','肩胛骨上方','肩胛骨上緣的凹槽','協助手臂抬起、把肱骨頭壓在關節裡','跨步到引臂期穩定肩關節','彈力帶肩部訓練（第六章）'],
+     ['棘下肌','肩胛骨背面','肩胛骨背面中間','讓手臂往外轉（外旋）','引臂期外旋；減速期當剎車','彈力帶肩外旋'],
+     ['小圓肌','棘下肌下面','肩胛骨外側下方','外旋','減速期剎車，研究發現這時活動很強','彈力帶肩外旋'],
+     ['肩胛下肌','肩胛骨前面','肩胛骨貼肋骨的那一面','讓手臂往內轉（內旋）','加速期內旋；引臂期防止肱骨頭往前滑','彈力帶肩內旋']]},
+ {id:'2-6',name:'手臂與前臂肌肉',tip:'手臂肌肉負責「出手」和「投完後減速」兩件事，兩者一樣重要。',
+  fig:[[410,'胸前和上臂：大片扇形的是胸大肌，肩膀圓弧是三角肌，上臂前面是肱二頭肌'],[409,'背部兩側往上臂延伸的大片肌肉是背闊肌'],[412,'上臂後面：肱三頭肌'],[414,'前臂掌心那一側：前臂屈肌群']],
+  m:[['胸大肌','胸前','胸前到上臂','手臂往前、往內轉','加速期把手臂往前帶','伏地挺身（控制下做）'],
+     ['背闊肌','背部兩側','背部到上臂','手臂往下、往後、往內轉','加速期協助內旋','彈力帶下拉'],
+     ['三角肌','肩膀外側圓弧','肩膀外層','把手臂抬起','跨步期把手抬起；後側三角肌在減速期幫忙剎車','彈力帶肩部訓練'],
+     ['肱二頭肌','上臂前面','上臂前面','彎手肘','減速期控制手肘伸直的速度','彈力帶彎舉（輕重量）'],
+     ['肱三頭肌','上臂後面','上臂後面','把手肘伸直','加速期伸直手肘','彈力帶伸肘'],
+     ['前臂屈肌群','前臂掌心側','前臂靠掌心那一面','彎手腕、彎手指','出手時手指撥球；協助保護手肘內側','握力球、手腕屈曲'],
+     ['前臂伸肌群','前臂手背側','前臂靠手背那一面','伸手腕、穩定手腕','握球及出手後的手腕控制','手腕伸展訓練']]},
+];
+$('#regions').innerHTML=REG.map(r=>`
+  <h3>${r.id}　${r.name}</h3>
+  <div class="key navy" style="font-size:18px">${r.tip}</div>
+  <figure><div class="figrow">${r.fig.map(([n,c])=>`<div><img src="${GRAY(n)}" alt="${c}"><figcaption>🦴 ${c}<br><a href="${GRAYPAGE(n)}" class="note">Gray's Anatomy 圖 ${n}（公共領域）</a></figcaption></div>`).join('')}</div></figure>
+  <table class="mus"><thead><tr><th>肌肉</th><th>在哪裡</th><th>主要功能</th><th>投球時的用途</th><th>可以做的訓練</th></tr></thead><tbody>
+  ${r.m.map(x=>`<tr><td class="m">${x[0]}<small>${x[1]}</small></td><td data-l="在哪裡">${x[2]}</td><td data-l="主要功能">${x[3]}</td><td data-l="投球時">${x[4]}</td><td data-l="可以練">${x[5]}</td></tr>`).join('')}
+  </tbody></table>`).join('');
+
+/* ---------- 第三章：六階段 ---------- */
+const PH=[
+ {zh:'準備期',en:'Wind-up',u:1,
+  what:'從開始動作，到抬腿最高點、球和手套分開為止。',
+  key:'身體平衡、重心控制、下肢穩定。',
+  mus:'支撐腳的臀中肌、臀大肌、股四頭肌、小腿肌群；核心肌群維持軀幹直立。',
+  job:'讓身體在單腳站立時「不晃」，把重心穩穩留在支撐腳上。',
+  err:'抬腿時身體往後倒或往前衝；腳抬得太急，重心不穩。',
+  bc:['①身體穩定','②單腳支撐']},
+ {zh:'跨步期',en:'Stride',u:2,
+  what:'球和手套分開，到跨步腳落地為止。',
+  key:'支撐腳推送、跨步腳控制方向、重心往本壘移動。',
+  mus:'支撐腳的臀大肌、腿後肌群推送身體；跨步腳的髂腰肌、內收肌群控制方向；三角肌和棘上肌把手臂抬起。',
+  job:'把身體往本壘「送出去」，同時讓髖部保持關著，不要太早轉開。',
+  err:'跨步方向偏左或偏右；跨步太短；身體太早打開（胸口太早朝向本壘）。',
+  bc:['②單腳支撐','③核心控制']},
+ {zh:'引臂期',en:'Arm Cocking',u:3,
+  what:'跨步腳落地，到肩膀轉到最後面（最大外旋）為止。',
+  key:'肩膀準備、肩胛骨控制、骨盆先轉再帶動軀幹、肩袖穩定。',
+  mus:'骨盆和軀幹的旋轉由腹斜肌、臀部肌群帶動；棘下肌、小圓肌讓手臂往外轉；肩胛下肌穩住肩關節前方；前鋸肌、斜方肌讓肩胛骨往後收並往上轉。',
+  job:'骨盆先轉、胸部稍後再轉，像扭緊毛巾；肩胛骨和肩袖讓手臂在安全的位置「拉滿」。',
+  err:'手肘低於肩膀；骨盆和肩膀同時轉，沒有時間差；手臂太晚舉起來。',
+  bc:['④身體旋轉','③核心控制']},
+ {zh:'加速期',en:'Acceleration',u:3.6,
+  what:'肩膀最大外旋，到球出手為止。時間非常短，只有幾百分之一秒。',
+  key:'骨盆與軀幹旋轉、肩關節內旋、手肘伸直、力量傳到球上。',
+  mus:'軀幹往前彎並旋轉（核心肌群）；肩胛下肌、胸大肌、背闊肌讓手臂快速往內轉；肱三頭肌伸直手肘；前鋸肌讓肩胛骨跟上；前腳的股四頭肌撐住。',
+  job:'把前面累積的速度，接力傳到手臂和手指上。',
+  err:'前膝軟掉，沒有煞車；只用手臂甩；頭往旁邊甩開，眼睛離開目標。',
+  bc:['④身體旋轉','②單腳支撐']},
+ {zh:'減速期',en:'Deceleration',u:4.45,
+  what:'球出手後，到手臂往內轉到最後為止。',
+  key:'肩袖控制、肩胛穩定、手臂慢慢減速。',
+  mus:'棘下肌、小圓肌、後側三角肌、下斜方肌、菱形肌一邊被拉長一邊用力，像剎車；肱二頭肌控制手肘伸直的速度。',
+  job:'讓高速的手臂「安全地停下來」，這是肩膀後側最辛苦的時候。',
+  err:'手臂突然停住；身體直挺挺沒有往前傾，讓手臂自己硬停。',
+  bc:['⑤力量吸收與減速']},
+ {zh:'完成期',en:'Follow-through',u:5,
+  what:'手臂減速完成，到身體恢復平衡、準備守備為止。',
+  key:'身體前傾、下肢吸收力量、重新取得平衡。',
+  mus:'前腳的股四頭肌、臀大肌吸收衝力；核心肌群和豎脊肌控制身體前傾；後腳跟上維持平衡。',
+  job:'讓全身一起分擔投球的衝力，並馬上準備接球、守備。',
+  err:'收尾往一邊倒、站不穩；投完來不及守備。',
+  bc:['⑤力量吸收與減速','②單腳支撐']},
+];
+const mini=(u,vb='150 70 380 330')=>`<svg viewBox="${vb}">${moundSVG({plate:false})}${pitcherSVG(pAt(u),{ball:u<4.05})}</svg>`;
+$('#strip').innerHTML=PH.map((p,i)=>`<div>${mini(p.u)}${i+1}. ${p.zh}</div>`).join('');
+$('#phases').innerHTML=PH.map((p,i)=>`
+  <div class="phase">
+    <div class="hd"><span class="pn">${i+1}</span><div><h4>${p.zh}　<small>${p.en}</small></h4></div></div>
+    <div class="bd">
+      <figure style="margin:0">${mini(p.u)}<figcaption>✏️ ${p.zh}示意</figcaption></figure>
+      <dl>
+        <dt>這個階段</dt><dd>${p.what}</dd>
+        <dt>重點</dt><dd>${p.key}</dd>
+        <dt>主要使用肌群</dt><dd>${p.mus}</dd>
+        <dt>肌肉在做什麼</dt><dd>${p.job}</dd>
+        <dt>常見錯誤</dt><dd><span style="color:#D0263A">✗</span> ${p.err}</dd>
+        <dt>BC 訓練方向</dt><dd>${p.bc.map(b=>`<span class="tag o">${b}</span>`).join('')}</dd>
+      </dl>
+    </div>
+  </div>`).join('');
+
+/* 列印時把提示詞展開 */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+</script>
+</body>
+</html>
