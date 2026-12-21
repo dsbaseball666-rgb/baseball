@@ -475,7 +475,6 @@ $('#f13').innerHTML=field({id:'g',runners:[1,3],names:true,fielders:[[470,215],[
 
 /* ---------- 新增戰術圖 ---------- */
 function arrow(a,b,col,cls,mk,dash){return `<line class="${cls||''}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="8" ${dash===false?'':'stroke-dasharray="14 9"'} marker-end="url(#${mk})"/>`}
-const mid=(a,b,k=.5)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
 // 打帶跑：二壘手去補位，右邊出現空洞
 $('#fhr').innerHTML=field({id:'h',runners:[1],runs:[[1,2,'fd s1'],[2,3,'fd s3']],fielders:[[404,186,'fd'],[290,188],[240,250],[350,288]],
   balls:[['M350 410 Q420 330 452 200','fd s2']],
