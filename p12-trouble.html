@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>P12 疑難雜症｜投手課程</title>
+<link rel="stylesheet" href="lib/deck.css">
+<link rel="stylesheet" href="lib/pcourse.css">
+<style>
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.how .card{text-align:center;padding:22px 18px}
+.how .card .e{font-size:72px}
+.how .card .tn{font-size:36px}
+.how .card p{font-size:27px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cmp .card{text-align:center;padding:8px 10px 12px}
+.cmp svg{width:100%;height:420px;display:block}
+.cmp .t{font-size:34px;font-weight:900}
+.cmp p{font-size:25px;margin:4px 0 0}
+.why5{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why5 .card{padding:20px 22px;min-height:255px}
+.why5 .card .tn{font-size:33px;margin-bottom:10px}
+.why5 .card p{font-size:28px;line-height:1.45;margin:0}
+.why5 .card .see{margin-top:12px;font-size:25px;color:#A9530A;font-weight:800}
+.fix{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0}
+.fix .lab{font-size:28px;font-weight:900;color:var(--navy2);margin-bottom:8px}
+.fix .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fix .mini.m4{grid-template-columns:repeat(2,1fr)}
+.fix .mini div{background:#fff;border:3px solid var(--line);border-radius:14px;text-align:center;font-size:22px;font-weight:800;color:var(--navy);padding:2px 4px 6px}
+.fix .mini svg{width:100%;display:block}
+.drill{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 18px;margin-bottom:12px}
+.drill .tn{font-size:31px;margin-bottom:4px}
+.drill p{font-size:27px;line-height:1.45;margin:0}
+.cue{background:var(--navy);color:#fff;border-radius:16px;padding:16px 22px;font-size:29px;line-height:1.5;font-weight:800}
+.cue b{color:#FFC48A}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.three .card{padding:8px 10px 12px;text-align:center}
+.three svg{width:100%;height:320px;display:block}
+.three .tn{font-size:30px}
+.three p{font-size:25px;line-height:1.4;margin:4px 0 0}
+.three .bad2{color:var(--bad);font-weight:900}
+.three .ok2{color:#178A3E;font-weight:900}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P12</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div class="ptitle" style="flex:0 0 720px">
+      <div class="unit">UNIT P12</div>
+      <div class="big" style="font-size:110px">疑難雜症</div>
+      <p class="lead">手舉不高？跨步不穩？<br>找出原因，用對的方法練</p>
+    </div>
+    <svg id="tFig" viewBox="150 60 380 340" style="flex:1;height:520px"></svg>
+  </div>
+</section>
+
+<!-- 2 怎麼用 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P12｜怎麼用這一課</div>
+  <h2>遇到問題，照這三步走</h2>
+  <div class="how">
+    <div class="card step" data-s="1"><div class="e">👀</div><div class="tn">① 先看清楚</div><p>請同學或教練從<b>側面</b>看，或用手機錄下來慢慢看。</p></div>
+    <div class="card step" data-s="2"><div class="e">🔍</div><div class="tn">② 找出原因</div><p>同一個問題，原因可能不一樣；原因不同，練法也不同。</p></div>
+    <div class="card step" data-s="3"><div class="e">🛠</div><div class="tn">③ 用對的方法練</div><p>身體訓練＋投球分解動作，一起練。</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:24px;font-size:28px">一次只改<b>一個</b>地方。如果是<b>會痛</b>才做不到，先停下來，回到 P11 的處理方式。</div>
+</section>
+
+<!-- 3 手舉不高：看 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P12｜問題一：手舉不高</div>
+  <h2>問題一：手舉不高（引臂時手肘掉下來）</h2>
+  <div class="cmp">
+    <div class="card" style="border-color:#178A3E"><div class="t" style="color:#178A3E">✓ 正確</div><svg id="armOk" viewBox="150 60 380 340"></svg><p>前腳落地時，手肘大約在<b>肩膀高度</b>，球在上面</p></div>
+    <div class="card" style="border-color:var(--bad)"><div class="t bad">✗ 手肘掉下來</div><svg id="armBad" viewBox="150 60 380 340"></svg><p>手肘低於肩膀，手臂只好從低的地方「推」出去</p></div>
+  </div>
+</section>
+
+<!-- 4 手舉不高：原因 -->
+<section class="slide" data-steps="5">
+  <div class="tag">P12｜問題一：手舉不高</div>
+  <h2>手舉不高，可能是哪一種原因？</h2>
+  <div class="why5">
+    <div class="card step" data-s="1"><div class="tn">① 上背（胸椎）轉不動</div><p>上背太緊，手臂拉不到後面上方。</p><div class="see">看：坐姿轉身時，轉的角度很小</div></div>
+    <div class="card step" data-s="2"><div class="tn">② 肩胛骨不會往上轉</div><p>手舉高時肩胛骨沒跟上，會聳肩卡住。</p><div class="see">看：雙手舉高時聳肩、舉不直</div></div>
+    <div class="card step" data-s="3"><div class="tn">③ 手太晚拉起來（時機）</div><p>前腳已經落地，手還在下面。</p><div class="see">看：錄影停在前腳落地那一格</div></div>
+    <div class="card step" data-s="4"><div class="tn">④ 身體太早打開</div><p>胸口太早面向本壘，手臂被拖在後面、掉下來。</p><div class="see">看：前腳落地時胸口已經朝本壘</div></div>
+    <div class="card step" data-s="5"><div class="tn">⑤ 累了</div><p>前幾球正常，越投越低。</p><div class="see">看：球數多了才出現 → 該休息（P11）</div></div>
+    <div class="card step" data-s="5" style="border-color:var(--bad);background:#FDECEE"><div class="tn bad">⑥ 會痛才舉不高</div><p>不是動作問題，是身體在警告。</p><div class="see" style="color:var(--bad)">先停止投球 → 告訴教練和家長</div></div>
+  </div>
+</section>
+
+<!-- 5 手舉不高：練 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P12｜問題一：手舉不高</div>
+  <h2>手舉不高：怎麼練？</h2>
+  <div class="fix">
+    <div><div class="lab">身體訓練（原因 ①②）</div>
+      <div class="mini m4" id="miniA"></div>
+      <div class="cue step" data-s="2" style="margin-top:16px">教練口令：<b>「前腳落地時，球已經在上面」</b><br><b>「手肘到肩膀的高度」</b>「胸口先不要打開」</div>
+    </div>
+    <div><div class="lab">投球分解動作（原因 ③④）</div>
+      <div class="drill step" data-s="1"><div class="tn">🛑 落地停格</div><p>慢慢跨步，前腳一落地就停住，自己看（或同學看）手肘有沒有到肩膀高度，再把球投出去。</p></div>
+      <div class="drill step" data-s="1"><div class="tn">🧣 毛巾投球</div><p>拿毛巾代替球，做完整投球動作。毛巾要從<b>高的地方</b>甩下來，打到前方。</p></div>
+      <div class="drill step" data-s="1"><div class="tn">🧍 胸口慢一點開</div><p>跨步時手套手指向本壘、胸口朝側面，等前腳落地後再轉。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 跨步不穩：三種 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P12｜問題二：跨步不穩</div>
+  <h2>問題二：跨步不穩，是哪一種？</h2>
+  <div class="three">
+    <div class="card step" data-s="1"><div class="tn">① 抬腿就晃</div><svg id="wob" viewBox="150 60 380 340"></svg><p><span class="bad2">✗</span> 抬腿時身體搖來搖去</p><p><span class="ok2">✓</span> 抬腿能停住，頭不動</p></div>
+    <div class="card step" data-s="2"><div class="tn">② 跨步方向歪</div><svg id="dir" viewBox="0 0 420 300"></svg><p>（右投，從上往下看）</p></div>
+    <div class="card step" data-s="3"><div class="tn">③ 前腳撐不住</div><svg id="knee" viewBox="180 60 440 350"></svg><p><span class="bad2">✗</span> 膝蓋往內倒、身體往前衝</p><p><span class="ok2">✓</span> 膝蓋對準腳尖、穩穩煞車</p></div>
+  </div>
+</section>
+
+<!-- 7 跨步不穩：原因 -->
+<section class="slide" data-steps="4">
+  <div class="tag">P12｜問題二：跨步不穩</div>
+  <h2>跨步不穩，可能是哪一種原因？</h2>
+  <div class="why5">
+    <div class="card step" data-s="1"><div class="tn">① 單腳站不穩</div><p>軸心腳撐不住，抬腿就開始晃。</p><div class="see">看：單腳站 20 秒會不會晃</div></div>
+    <div class="card step" data-s="2"><div class="tn">② 臀部沒力</div><p>臀中肌不夠力，骨盆掉、膝蓋往內倒。</p><div class="see">看：單腳蹲時膝蓋往內</div></div>
+    <div class="card step" data-s="3"><div class="tn">③ 跨太大步</div><p>跨得太遠，前腳來不及撐住。</p><div class="see">看：落地後身體還往前衝</div></div>
+    <div class="card step" data-s="3"><div class="tn">④ 方向不對</div><p>腳踩太過去或太開，身體轉不順。</p><div class="see">看：地上畫線，看腳印</div></div>
+    <div class="card step" data-s="4"><div class="tn">⑤ 核心沒撐住</div><p>上半身跟著倒，力量漏掉。</p><div class="see">看：落地時頭和肩膀往旁邊倒</div></div>
+    <div class="card step" data-s="4"><div class="tn">⑥ 累了</div><p>練習後段才出現。</p><div class="see">看：一開始穩、後來晃 → 休息</div></div>
+  </div>
+</section>
+
+<!-- 8 跨步不穩：練 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P12｜問題二：跨步不穩</div>
+  <h2>跨步不穩：怎麼練？</h2>
+  <div class="fix">
+    <div><div class="lab">身體訓練（原因 ①②⑤）</div>
+      <div class="mini m4" id="miniB"></div>
+    </div>
+    <div><div class="lab">投球分解動作（原因 ①③④）</div>
+      <div class="drill step" data-s="1"><div class="tn">⏸ 抬腿停 2 秒</div><p>抬腿到最高停 2 秒，站穩了再跨出去。</p></div>
+      <div class="drill step" data-s="1"><div class="tn">📏 地上畫一條線</div><p>從投手板中間畫線到本壘方向，跨完看腳印有沒有踩在線附近。</p></div>
+      <div class="drill step" data-s="1"><div class="tn">🧊 跨步落地停住</div><p>跨步落地後停 2 秒不動；停不住就先把步伐縮小一點。</p></div>
+      <div class="cue step" data-s="2">教練口令：<b>「抬腿停得住」「腳踩在線上」</b><br><b>「前膝對準腳尖，像煞車」</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P12｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 投手前幾球手都舉得很高，投到後面手肘越來越低，最可能的原因是？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>上背太緊</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>累了，該休息</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>球握錯了</div>
+    </div>
+    <div class="why">💡 一開始正常、後來才變，通常是疲勞。這時候要換下來休息，不是加練。</div></div>
+  <div class="q"><div class="qt">② 跨步落地後身體一直往前衝、停不住，第一步可以先怎麼調整？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>步伐先縮小一點，練「落地停住」</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>跨更大步</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>投更用力</div>
+    </div>
+    <div class="why">💡 先能停住，再慢慢加大步伐；同時練 B4、E2 這些落地穩定動作。</div></div>
+</section>
+
+<!-- 結尾 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P12｜本課重點</div>
+  <h2>本課重點</h2>
+  <div class="ends">
+    <div class="bx coach"><h3>🧢 教練提醒</h3><ul><li>先找原因，再給練法；同一個問題可能有不同原因。</li><li>一次只修一個地方，給選手時間適應。</li><li>越投越差多半是疲勞；會痛就停。</li></ul></div>
+    <div class="bx player"><h3>⚾ 選手記住這件事</h3><ul><li>前腳落地時，球已經在上面。</li><li>抬腿停得住，腳踩在線上，前膝像煞車。</li><li>身體訓練和投球動作要一起練。</li></ul></div>
+  </div>
+  <div class="key" style="margin-top:28px">動作品質 100% 優先於速度。</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pcourse.js"></script>
+<script src="lib/pitcher.js"></script>
+<script src="lib/exfig.js"></script>
+<script src="lib/exdata.js"></script>
+<script>
+/* 手肘掉下來的錯誤姿勢 */
+const PB=JSON.parse(JSON.stringify(PPOSE));
+Object.assign(PB.cock,{el:[300,222],hand:[262,186]});
+Object.assign(PB.release,{el:[404,214],hand:[456,196],head:[396,156]});
+function pAtP(P,u){u=Math.max(0,Math.min(5,u));const i=Math.min(4,Math.floor(u)),k=u-i,A=P[PSEQ[i]],B=P[PSEQ[i+1]],o={};for(const j in A)o[j]=[A[j][0]+(B[j][0]-A[j][0])*k,A[j][1]+(B[j][1]-A[j][1])*k];return o}
+const loops={};
+function loop(id,fn,ms){cancelAnimationFrame(loops[id]);let t0=null;const el=$(id);const f=ts=>{if(t0===null)t0=ts;fn(el,((ts-t0)/ms)%1);if(el.closest(".slide.active"))loops[id]=requestAnimationFrame(f)};loops[id]=requestAnimationFrame(f)}
+function armFig(svg,P,t,good){const u=t<.7?1+pease(t/.7)*2.15:3.15;const p=pAtP(P,u);const c=good?"#178A3E":"#D0263A";
+  svg.innerHTML=moundSVG({plate:false})+`<line x1="150" y1="${p.neck[1]}" x2="530" y2="${p.neck[1]}" stroke="#178A3E" stroke-width="3" stroke-dasharray="8 6"/><text x="525" y="${p.neck[1]-8}" font-size="20" font-weight="900" fill="#178A3E" text-anchor="end">肩膀高度</text>`+pitcherSVG(p)+(t>=.7?`<circle cx="${p.el[0]}" cy="${p.el[1]}" r="16" fill="none" stroke="${c}" stroke-width="5"/>`:"")}
+function wobFig(svg,t){const a=Math.sin(t*Math.PI*6)*7;const p=PPOSE.lift;
+  svg.innerHTML=moundSVG({plate:false})+`<g transform="rotate(${a} 240 380)">${pitcherSVG(p)}</g><line x1="244" y1="70" x2="244" y2="380" stroke="#178A3E" stroke-width="3" stroke-dasharray="8 6"/>`}
+function dirFig(svg){const foot=(x,y,c)=>`<ellipse cx="${x}" cy="${y}" rx="26" ry="12" fill="${c}"/>`;
+  svg.innerHTML=`<rect width="420" height="300" fill="#E2CFA9"/><rect x="30" y="135" width="14" height="40" fill="#fff" stroke="#999"/><text x="37" y="200" font-size="16" text-anchor="middle">投手板</text>
+  <polygon points="400,140 412,150 412,160 400,170 388,160 388,150" fill="#fff" stroke="#999"/><text x="398" y="195" font-size="16" text-anchor="middle">本壘</text>
+  <line x1="44" y1="155" x2="388" y2="155" stroke="#178A3E" stroke-width="4" stroke-dasharray="10 8"/>
+  ${foot(250,155,"#178A3E")}<text x="250" y="140" font-size="18" font-weight="900" fill="#178A3E" text-anchor="middle">✓ 踩在線附近</text>
+  ${foot(240,95,"#D0263A")}<text x="240" y="72" font-size="18" font-weight="900" fill="#D0263A" text-anchor="middle">✗ 踩太過去：身體轉不出來</text>
+  ${foot(240,220,"#D0263A")}<text x="240" y="255" font-size="18" font-weight="900" fill="#D0263A" text-anchor="middle">✗ 踩太開：身體太早打開</text>`}
+const KN={view:"正面（從本壘看）",
+  A:{head:[350,128],neck:[350,162],hip:[350,262],aE:[318,200],aH:[300,236],bE:[384,200],bH:[396,236],aK:[314,320],aF:[304,378],bK:[384,300],bF:[398,338]},
+  B:{head:[372,150],neck:[366,184],hip:[356,276],aE:[334,224],aH:[318,258],bE:[400,222],bH:[414,256],aK:[348,330],aF:[304,378],bK:[392,312],bF:[404,346]},
+  over:(p,k)=>`<line x1="304" y1="378" x2="304" y2="300" stroke="#178A3E" stroke-width="3" stroke-dasharray="6 6"/>`+(k>.5?PR.txt(520,300,"✗ 膝蓋往內倒","#D0263A"):PR.txt(520,300,"✓ 膝蓋對準腳尖","#178A3E"))};
+const ALL=[...document.querySelectorAll(".slide")];
+const I=id=>ALL.indexOf($(id).closest(".slide"));
+const QI=ALL.findIndex(x=>x.querySelector(".qgroup"));
+const mini=(id,ks)=>{$(id).innerHTML=ks.map(k=>`<div><svg viewBox="0 0 700 420" data-k="${k}"></svg>${k} ${EXDATA[k].name}</div>`).join("")};
+mini("#miniA",["S5","S6","S3"]);mini("#miniB",["B1","B4","E2","C3"]);
+const playMini=id=>document.querySelectorAll(id+" svg").forEach(v=>exPlay(v,EXDATA[v.dataset.k]));
+Deck.onEnter={
+  0:()=>loop("#tFig",(el,t)=>{const u=t<.8?pease(t/.8)*5:5;el.innerHTML=moundSVG()+pitcherSVG(pAt(u),{ball:u<4.05})},4200),
+  [I("#armOk")]:()=>{loop("#armOk",(el,t)=>armFig(el,PPOSE,t,true),3600);loop("#armBad",(el,t)=>armFig(el,PB,t,false),3600)},
+  [I("#miniA")]:()=>playMini("#miniA"),
+  [I("#wob")]:()=>{loop("#wob",wobFig,4000);dirFig($("#dir"));exPlay($("#knee"),KN,4000)},
+  [I("#miniB")]:()=>playMini("#miniB"),
+};
+Deck.onStep={[QI]:Deck.quiz(QI)};
+Deck.start();
+</script>
+</body>
+</html>
