@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>P6 BC 5B 與五大訓練方向｜投手課程</title>
+<link rel="stylesheet" href="lib/deck.css">
+<link rel="stylesheet" href="lib/pcourse.css">
+<style>
+.b5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.b5 .card{padding:20px 18px;min-height:360px;border-top:10px solid var(--navy2)}
+.b5 .card .en{font-size:38px;font-weight:900;color:var(--navy);letter-spacing:1px}
+.b5 .card .zh{font-size:28px;color:var(--orange);font-weight:900;margin-bottom:6px}
+.b5 .card p{font-size:28px;line-height:1.5;margin:0}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.five .card{text-align:center;padding:16px 12px}
+.five .card .n{font-size:64px;font-weight:900;color:var(--orange);line-height:1}
+.five .card .t{font-size:32px;font-weight:900;color:var(--navy);margin:6px 0}
+.five .card p{font-size:22px;line-height:1.4;margin:0}
+.five .card .ex{margin-top:8px;font-size:20px;color:var(--navy2);font-weight:800}
+.terms{display:grid;grid-template-columns:330px 1fr;gap:26px;flex:1;min-height:0}
+.terms .list{display:flex;flex-direction:column;gap:10px}
+.terms .list button{font:inherit;font-size:26px;font-weight:800;text-align:left;padding:10px 18px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.terms .list button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.terms .det{background:#fff;border:3px solid var(--navy2);border-radius:18px;padding:16px 26px;display:grid;grid-template-columns:1fr 470px;gap:20px}
+.terms .det .nm{font-size:48px;font-weight:900;color:var(--navy)}
+.terms .det .nm small{font-size:24px;color:var(--muted);margin-left:12px}
+.terms .det dl{display:grid;grid-template-columns:150px 1fr;gap:18px 14px;margin:16px 0 0;font-size:31px;line-height:1.45}
+.terms .det dt{font-weight:900;color:var(--navy2)}
+.terms .det dd{margin:0}
+.terms .det svg{width:100%;display:block;border:2px solid var(--line);border-radius:12px;background:#fff}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.vs .card{text-align:center}
+.vs svg{width:100%;height:330px;display:block}
+.vs .t{font-size:36px;font-weight:900}
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.map .c{background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px;text-align:center}
+.map .c svg{width:100%;display:block}
+.map .c b{display:block;font-size:34px;color:var(--navy)}
+.map .c .d{margin-top:8px;font-size:26px;min-height:80px;display:grid;place-items:center;font-weight:900;color:#A9530A;background:var(--orange2);border-radius:10px;padding:4px 2px;line-height:1.35}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pyr div{color:#fff;font-size:34px;font-weight:900;text-align:center;border-radius:14px;padding:14px 0}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P6</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div class="ptitle" style="flex:0 0 760px">
+      <div class="unit">UNIT P6</div>
+      <div class="big" style="font-size:92px">BC 5B<br>與五大訓練方向</div>
+      <p class="lead">矢田流的觀念，變成我們每天的練習</p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 420" style="flex:1;height:480px"></svg>
+  </div>
+</section>
+
+<!-- 2 什麼是 BC -->
+<section class="slide" data-steps="3">
+  <div class="tag">P6｜什麼是 BC 5B</div>
+  <h2>什麼是 BC 5B？</h2>
+  <div class="row" style="gap:26px;align-items:stretch">
+    <div class="card step" data-s="1" style="flex:1"><div class="tn">誰提出的？</div>
+      <p style="font-size:28px">日本的<b>矢田修</b>老師提出的訓練方法。他是 MLB 投手<b>山本由伸</b>長期合作的訓練老師，所以這套方法也被叫做「矢田流」。</p></div>
+    <div class="card step" data-s="2" style="flex:1"><div class="tn">BC 是什麼意思？</div>
+      <p style="font-size:28px"><b>BC＝Bio Cell（生體・細胞）</b>。<br>5B 是 5 個英文字母 B 開頭的訓練主題。</p>
+      <p class="note" style="font-size:21px">有些網路文章寫 BC 是 Biomechanics，或把 5B 寫成 Bowl，這些和官方網站寫的不一樣。</p></div>
+    <div class="card step" data-s="3" style="flex:1;border-color:var(--orange)"><div class="tn" style="color:#A9530A">核心觀念</div>
+      <p style="font-size:30px;font-weight:800">身體是<b>連在一起</b>的整體，<br>不是一塊一塊分開的零件。</p>
+      <p style="font-size:24px">投球也一樣：不是哪一條肌肉單獨很強就好，而是全身能不能連起來。</p></div>
+  </div>
+  <div class="src">資料來源：BC 官方網站 kinetic-lab.com、bctotalbalance.com</div>
+</section>
+
+<!-- 3 官方 5B -->
+<section class="slide" data-steps="5">
+  <div class="tag">P6｜官方 5B</div>
+  <h2>官方的 5 個 B</h2>
+  <div class="b5">
+    <div class="card step" data-s="1"><div class="en">BREATH</div><div class="zh">呼吸</div><p>用專用的呼吸管（B-TUBE），練習把氣吸到肚子深處的呼吸。</p></div>
+    <div class="card step" data-s="2"><div class="en">BAR</div><div class="zh">平衡桿</div><p>用平衡桿認識自己身體哪裡不平衡，找到身體的「中心」。</p></div>
+    <div class="card step" data-s="3"><div class="en">BOARD</div><div class="zh">連動板</div><p>利用有高低差的板子，讓骨盆周圍緊繃的地方放鬆。</p></div>
+    <div class="card step" data-s="4"><div class="en">BASE TRUNK</div><div class="zh">基礎軀幹</div><p>跨坐在器材上，訓練骨盆，把重量集中到身體中心。</p></div>
+    <div class="card step" data-s="5"><div class="en">BRIDGE</div><div class="zh">橋</div><p>不只是柔軟度：在保持重心的同時，把力量發揮到最大。</p></div>
+  </div>
+  <div class="key step" data-s="5" style="margin-top:22px;font-size:27px">⚠️ 官方沒有公開每個動作的詳細做法，需要專用器材和老師指導。<br>本課程<b>不自己編造</b>官方動作，只學它的觀念。</div>
+  <div class="src">資料來源：BC 官方網站 kinetic-lab.com（說明為本課程的中文摘要）</div>
+</section>
+
+<!-- 4 五大方向 -->
+<section class="slide" data-steps="5">
+  <div class="tag">P6｜五大訓練方向</div>
+  <h2>本教材的五大訓練方向</h2>
+  <div class="five">
+    <div class="card step" data-s="1"><div class="n">①</div><div class="t">身體穩定</div><p>手腳在動，軀幹不亂動</p><div class="ex">A 核心穩定</div></div>
+    <div class="card step" data-s="2"><div class="n">②</div><div class="t">單腳支撐</div><p>抬腿、跨步都是單腳</p><div class="ex">B 單腳穩定</div></div>
+    <div class="card step" data-s="3"><div class="n">③</div><div class="t">核心控制</div><p>下肢的力量傳上來不漏掉</p><div class="ex">A 核心・C 髖與下肢</div></div>
+    <div class="card step" data-s="4"><div class="n">④</div><div class="t">身體旋轉</div><p>骨盆先轉、軀幹再轉</p><div class="ex">D 旋轉能力</div></div>
+    <div class="card step" data-s="5"><div class="n">⑤</div><div class="t">力量吸收<br>與減速</div><p>投完要停得住、收得好</p><div class="ex">E 側向與落地</div></div>
+  </div>
+  <div class="note" style="margin-top:22px;font-size:24px">📌 這五大方向是<b>本教材的教學分類</b>，參考 BC「身體是整體、先穩定再發力」的觀念整理而成，<b>不是</b> BC 5B 的官方定義。</div>
+</section>
+
+<!-- 5 名詞 -->
+<section class="slide" data-steps="7">
+  <div class="tag">P6｜七個關鍵名詞</div>
+  <h2>七個關鍵名詞（按 → 一個一個看）</h2>
+  <div class="terms">
+    <div class="list" id="tList"></div>
+    <div class="det" id="tDet"></div>
+  </div>
+</section>
+
+<!-- 6 先不轉才會轉 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P6｜抗旋轉 vs 旋轉</div>
+  <h2>先學會「不轉」，才學會「轉」</h2>
+  <div class="vs">
+    <div class="card step" data-s="1"><div class="t" style="color:var(--navy2)">抗旋轉：被拉也不轉</div><svg id="vsA" viewBox="0 0 700 420"></svg><p style="font-size:26px">A5 抗旋轉推：控制「不該轉」的時候</p></div>
+    <div class="card step" data-s="2"><div class="t" style="color:#A9530A">旋轉：該轉時用力轉</div><svg id="vsB" viewBox="0 0 700 420"></svg><p style="font-size:26px">D5 醫療球旋轉拋：「腳 → 髖 → 軀幹 → 手」</p></div>
+  </div>
+  <div class="key navy step" data-s="2" style="margin-top:18px;font-size:28px">投球需要兩種能力：抬腿、跨步時<b>先穩住不轉</b>；前腳落地後<b>骨盆、軀幹依序轉</b>。</div>
+</section>
+
+<!-- 7 對應六階段 -->
+<section class="slide" data-steps="1">
+  <div class="tag">P6｜對應投球六階段</div>
+  <h2>五大方向用在投球的哪裡？</h2>
+  <div class="map" id="map"></div>
+  <div class="key step" data-s="1" style="margin-top:22px;font-size:28px">每個階段都需要不只一種能力；這裡標的是<b>最主要</b>的方向。全身連起來，才是好的投球。</div>
+</section>
+
+<!-- 8 訓練順序 -->
+<section class="slide" data-steps="4">
+  <div class="tag">P6｜訓練順序</div>
+  <h2>練習的順序：先穩，再快</h2>
+  <div class="row" style="gap:40px;align-items:center;flex:1">
+    <div class="pyr" style="flex:0 0 640px">
+      <div class="step" data-s="4" style="width:280px;background:#D0263A">④ 速度</div>
+      <div class="step" data-s="3" style="width:400px;background:var(--orange)">③ 力量</div>
+      <div class="step" data-s="2" style="width:520px;background:var(--navy2)">② 控制</div>
+      <div class="step" data-s="1" style="width:640px;background:var(--navy)">① 穩定</div>
+    </div>
+    <div style="flex:1;font-size:29px;line-height:1.6">
+      <p class="step" data-s="1"><b>①</b> 姿勢站得穩、撐得住（A、B）</p>
+      <p class="step" data-s="2"><b>②</b> 動作中也能控制（C、慢速的 D）</p>
+      <p class="step" data-s="3"><b>③</b> 加一點阻力和次數</p>
+      <p class="step" data-s="4"><b>④</b> 最後才加快：旋轉拋、跳躍（E）<br><span style="color:var(--bad);font-weight:800">疲勞時不做高速旋轉和跳躍</span></p>
+    </div>
+  </div>
+  <div class="key step" data-s="4" style="font-size:28px">動作品質 100% 優先於速度。下面沒蓋好，上面蓋不高。</div>
+</section>
+
+<!-- 9 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P6｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 本課程的「五大訓練方向」是什麼？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>BC 5B 官方的五個動作</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>參考 BC 觀念整理的教學分類</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>只練手臂的五種方法</div>
+    </div>
+    <div class="why">💡 官方 5B 是 Breath、Bar、Board、Base Trunk、Bridge，需要專用器材和老師指導。五大方向是本教材自己整理的分類。</div></div>
+  <div class="q"><div class="qt">② 為什麼要先練「抗旋轉」，再練「旋轉爆發力」？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>因為抗旋轉比較好玩</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>先能控制身體不亂轉，該轉時力量才不會漏掉</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>因為旋轉對投手沒有用</div>
+    </div>
+    <div class="why">💡 抬腿、跨步時軀幹要穩住；前腳落地後才依序轉。能「停」的人，才能安全地「轉」。</div></div>
+</section>
+
+<!-- 10 結尾 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P6｜本課重點</div>
+  <h2>本課重點</h2>
+  <div class="ends">
+    <div class="bx coach"><h3>🧢 教練提醒</h3><ul><li>講 BC 5B 時，分清楚「官方內容」和「本教材分類」。</li><li>官方器材動作需要受過訓練的老師指導，不要看影片自己模仿。</li><li>每個選手都從「① 穩定」開始，再往上加。</li></ul></div>
+    <div class="bx player"><h3>⚾ 選手記住這件事</h3><ul><li>身體是連在一起的整體。</li><li>先穩，再控制，再力量，最後才速度。</li><li>疲勞時不做高速旋轉和跳躍。</li></ul></div>
+  </div>
+  <div class="src">資料來源：BC 官方網站 kinetic-lab.com；五大訓練方向為本教材的教學分類。</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pcourse.js"></script>
+<script src="lib/pitcher.js"></script>
+<script src="lib/exfig.js"></script>
+<script src="lib/exdata.js"></script>
+<script>
+const TERMS=[
+  {nm:'核心穩定',en:'Core Stability',what:'手腳在動時，軀幹和骨盆保持穩定。',pitch:'抬腿、跨步時身體不晃，力量才傳得上去。',ex:'A1 死蟲式、A3 棒式',k:'A3'},
+  {nm:'抗旋轉',en:'Anti-rotation',what:'有外力想讓身體轉，你控制住不讓它轉。',pitch:'在「還不該轉」的時候，骨盆和肩膀先不打開。',ex:'A5 抗旋轉推、D4 半跪姿抗旋轉',k:'A5'},
+  {nm:'旋轉爆發力',en:'Rotational Power',what:'依照「腳 → 髖 → 軀幹 → 手」的順序快速轉動。',pitch:'前腳落地後骨盆先轉、軀幹再轉，把力量送到手。',ex:'D1 水袋上下轉、D5 醫療球旋轉拋',k:'D5'},
+  {nm:'離心控制',en:'Eccentric Control',what:'肌肉一邊被拉長、一邊出力，像慢慢踩煞車。',pitch:'前腳落地吸收衝力；出手後肩膀後側幫手臂減速。',ex:'B3 單腳蹲（慢慢蹲下）',k:'B3'},
+  {nm:'單腳穩定',en:'Single-leg Stability',what:'只用一隻腳時，骨盆水平、膝蓋對準腳尖。',pitch:'抬腿時軸心腳、落地後前腳，都是單腳在撐。',ex:'B1 單腳站立、B2 單腳髖鉸鏈',k:'B1'},
+  {nm:'髖與胸椎活動度',en:'Hip & T-spine Mobility',what:'髖關節和上背（胸椎）能轉得夠、動得順。',pitch:'這兩個地方太緊，手臂就要多甩來補，容易受傷。',ex:'C5 側向跨步、D3 站姿軀幹旋轉',k:'D3'},
+  {nm:'減速',en:'Deceleration',what:'把很快的動作安全地停下來。',pitch:'球出手後，手臂和身體要一起把速度「收」掉。',ex:'E2 側向跳躍落地控制、E3 單腳落地平衡',k:'E2'},
+];
+$('#tList').innerHTML=TERMS.map((t,i)=>`<button data-i="${i}">${t.nm}</button>`).join('');
+function selTerm(i){
+  document.querySelectorAll('#tList button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  if(i<0){$('#tDet').innerHTML='<div style="grid-column:1/-1;font-size:30px;color:var(--muted);align-self:center;text-align:center">按 → 或點左邊的名詞</div>';return}
+  const t=TERMS[i];
+  $('#tDet').innerHTML=`<div><div class="nm">${t.nm}<small>${t.en}</small></div>
+    <dl><dt>意思</dt><dd>${t.what}</dd><dt>投球時</dt><dd>${t.pitch}</dd><dt>可以練</dt><dd style="color:#A9530A;font-weight:800">${t.ex}</dd></dl></div>
+    <div><svg viewBox="0 0 700 420"></svg><div class="note" style="font-size:20px;text-align:center">示意：${EXDATA[t.k].code} ${EXDATA[t.k].name}</div></div>`;
+  exPlay($('#tDet svg'),EXDATA[t.k]);
+}
+document.querySelectorAll('#tList button').forEach(b=>b.onclick=()=>{selTerm(+b.dataset.i)});
+
+const MAP=[['抬腿',1,'② 單腳支撐'],['跨步',2,'② 單腳支撐<br>① 身體穩定'],['引臂',3,'③ 核心控制'],['加速',3.95,'④ 身體旋轉'],['減速',4.4,'⑤ 力量吸收<br>與減速'],['完成',5,'⑤ 減速<br>① 穩定']];
+$('#map').innerHTML=MAP.map(([n,u,d])=>`<div class="c"><svg viewBox="150 60 380 340">${moundSVG({plate:false})}${pitcherSVG(pAt(u),{ball:u<4.05})}</svg><b>${n}</b><div class="d">${d}</div></div>`).join('');
+
+const ALL=[...document.querySelectorAll('.slide')];
+const I=id=>ALL.indexOf($(id).closest('.slide'));
+const QI=ALL.findIndex(x=>x.querySelector('.qgroup'));
+Deck.onEnter={0:()=>exPlay($('#tFig'),EXDATA.D1),[I('#vsA')]:()=>{exPlay($('#vsA'),EXDATA.A5);exPlay($('#vsB'),EXDATA.D5)}};
+Deck.onStep={[I('#tList')]:s=>selTerm(s-1),[QI]:Deck.quiz(QI)};
+Deck.start();
+</script>
+</body>
+</html>
