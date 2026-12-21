@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>投手課程｜棒球投手的身體密碼</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#1a1d23;overflow:hidden;font-family:"Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif;color:#1B2230}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;background:#F5F7FA;padding:54px 90px}
+.team{font-size:24px;color:#F07F1D;font-weight:800;letter-spacing:2px}
+h1{font-size:60px;font-weight:900;color:#0F2A4A;margin-top:4px}
+.sub{font-size:26px;color:#5A6272;margin:6px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;border:4px solid #D8DEE6;border-radius:20px;padding:18px 18px;height:236px}
+.card .n{font-size:24px;color:#F07F1D;font-weight:900}
+.card .t{font-size:28px;font-weight:900;margin:6px 0 8px;color:#0F2A4A;line-height:1.2}
+.card .d{font-size:19px;color:#5A6272;line-height:1.4}
+a.card{border-color:#1D4472;box-shadow:0 6px 0 #1D4472}
+a.card:hover{transform:translateY(-3px)}
+.card.off{opacity:.5;border-style:dashed}
+.top{position:absolute;top:54px;right:90px;display:flex;gap:14px}
+.top a{text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:10px 18px;border:3px solid #1D4472;color:#1D4472;background:#fff}
+.top a.pr{background:#0F2A4A;color:#fff;border-color:#0F2A4A}
+.motto{position:absolute;left:90px;right:90px;bottom:34px;display:flex;gap:16px}
+.motto div{flex:1;background:#0F2A4A;color:#fff;border-left:8px solid #F07F1D;border-radius:10px;padding:10px 16px;font-size:20px;font-weight:700;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top"><a href="pitcher-handbook.html" class="pr">🖨 列印版手冊</a><a href="index.html">← 打擊與投球首頁</a></div>
+  <div class="team">東勢國中棒球隊｜投手專項訓練</div>
+  <h1>棒球投手的身體密碼</h1>
+  <div class="sub">從肌肉解剖到 BC 5B 訓練　｜　點選要上的單元</div>
+  <div class="grid">
+    <a class="card" href="p1-chain.html"><div class="n">P1</div><div class="t">動力鏈</div><div class="d">投手的身體：為什麼不能只練手臂<br>▶ 開始上課</div></a>
+    <a class="card" href="p2-legs.html"><div class="n">P2</div><div class="t">下肢與髖部</div><div class="d">投手的地基：推地、站穩、煞車<br>▶ 開始上課</div></a>
+    <a class="card" href="p3-core.html"><div class="n">P3</div><div class="t">核心</div><div class="d">核心不是只有腹肌<br>▶ 開始上課</div></a>
+    <a class="card" href="p4-shoulder.html"><div class="n">P4</div><div class="t">肩胛・肩袖・手臂</div><div class="d">肩膀的底座與穩定器<br>▶ 開始上課</div></a>
+    <a class="card" href="p5-phases.html"><div class="n">P5</div><div class="t">投球六階段</div><div class="d">每個階段身體在做什麼<br>▶ 開始上課</div></a>
+    <div class="card off"><div class="n">P6</div><div class="t">BC 5B 與五大訓練方向</div><div class="d">製作中</div></div>
+    <div class="card off"><div class="n">P7</div><div class="t">BC 動作圖鑑（一）</div><div class="d">核心穩定・單腳穩定<br>製作中</div></div>
+    <div class="card off"><div class="n">P8</div><div class="t">BC 動作圖鑑（二）</div><div class="d">髖部・旋轉・側向落地<br>製作中</div></div>
+    <div class="card off"><div class="n">P9</div><div class="t">肩膀保護訓練</div><div class="d">製作中</div></div>
+    <div class="card off"><div class="n">P10</div><div class="t">課表與能力檢測</div><div class="d">製作中</div></div>
+    <div class="card off"><div class="n">P11</div><div class="t">訓練安全</div><div class="d">製作中</div></div>
+  </div>
+  <div class="motto">
+    <div>投手不是只有一隻手臂，而是運用全身的力量完成一次投球。</div>
+    <div>BC 訓練是讓身體學會穩定、控制、旋轉、傳遞及吸收力量。</div>
+    <div>動作品質 100% 優先於速度。</div>
+  </div>
+</div>
+<script>
+const st=document.getElementById('stage');const fit=()=>st.style.transform=`scale(${Math.min(document.documentElement.clientWidth/1600,document.documentElement.clientHeight/900)})`;addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

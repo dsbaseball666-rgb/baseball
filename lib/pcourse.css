@@ -1,0 +1,42 @@
+/* 投手課程（P1～P11）共用樣式：搭配 deck.css 使用 */
+:root{--navy:#0F2A4A;--navy2:#1D4472;--orange:#F07F1D;--orange2:#FFF1E4}
+.tag{color:var(--navy2)}
+.tag::before{content:"投手課程｜";color:var(--orange);font-weight:800}
+.ptitle .unit{font-size:36px;color:var(--orange);font-weight:900;letter-spacing:4px}
+.ptitle .big{font-size:110px;font-weight:900;line-height:1.15;margin:8px 0 26px;color:var(--navy)}
+.key.navy{background:#E9F0F8;border-left-color:var(--navy2)}
+/* 肌肉探索器 */
+.mx{display:grid;grid-template-columns:520px 1fr;gap:28px;flex:1;min-height:0}
+.mx .pic{background:#FBF8F2;border:3px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
+.mx .pic img{flex:1;min-height:0;width:100%;object-fit:contain}
+.mx .pic .cap{font-size:20px;color:var(--muted);line-height:1.4;margin-top:6px}
+.mx .pic .cap b{color:var(--orange)}
+.mx .right{display:flex;flex-direction:column;gap:14px;min-width:0}
+.mx .list{display:flex;flex-wrap:wrap;gap:10px}
+.mx .list button{font:inherit;font-size:24px;font-weight:800;padding:6px 16px;border-radius:12px;border:3px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.mx .list button.on{border-color:var(--orange);background:var(--orange);color:#fff}
+.mx .det{background:#fff;border:3px solid var(--navy2);border-radius:18px;padding:16px 24px;flex:1}
+.mx .det .nm{font-size:54px;font-weight:900;color:var(--navy)}
+.mx .det .al{font-size:26px;color:var(--muted);margin-left:12px;font-weight:700}
+.mx .det dl{display:grid;grid-template-columns:170px 1fr;gap:18px 16px;margin-top:18px;font-size:33px;line-height:1.45}
+.mx .det dt{font-weight:900;color:var(--navy2)}
+.mx .det dd{margin:0}
+.mx .det dd.tr{color:#A9530A;font-weight:800}
+.mx .hint{font-size:22px;color:var(--muted)}
+/* 結尾頁 */
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:10px}
+.ends .bx{border-radius:20px;padding:20px 28px;font-size:30px;line-height:1.55}
+.ends .bx h3{font-size:36px;margin-bottom:8px}
+.ends .coach{background:#E9F0F8;border:4px solid var(--navy2)}
+.ends .player{background:var(--orange2);border:4px solid var(--orange)}
+.ends ul{padding-left:34px}
+.ends li{margin:6px 0}
+.src{position:absolute;left:90px;bottom:56px;font-size:18px;color:#A39C8C}
+/* 動手做 */
+.act{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.act .card{text-align:center}
+.act .card .emo{font-size:84px}
+.act .card p{font-size:26px}
+.timer{font-size:120px;font-weight:900;color:var(--navy);line-height:1}
+.pill{display:inline-block;font-size:22px;font-weight:800;border-radius:999px;padding:2px 14px;margin:2px 6px 2px 0;background:var(--orange2);color:#A9530A}
+.row .card,.row .side{white-space:normal;min-width:0}

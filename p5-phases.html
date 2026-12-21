@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>P5 投球六階段｜投手課程</title>
+<link rel="stylesheet" href="lib/deck.css">
+<link rel="stylesheet" href="lib/pcourse.css">
+<style>
+.strip6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:6px}
+.strip6 .c{background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px;text-align:center;font-size:26px;font-weight:900;color:var(--navy);transition:all .3s}
+.strip6 .c small{display:block;font-size:18px;color:var(--muted);font-weight:700}
+.strip6 .c.on{border-color:var(--orange);background:var(--orange2);transform:translateY(-6px)}
+.strip6 svg{width:100%;display:block}
+.ph{display:grid;grid-template-columns:600px 1fr;gap:30px;flex:1;min-height:0}
+.ph .fig{background:#fff;border:3px solid var(--line);border-radius:18px;padding:6px;display:flex;flex-direction:column;justify-content:center}
+.ph .fig svg{width:100%;display:block}
+.ph .info{display:flex;flex-direction:column;gap:14px;font-size:30px;line-height:1.45;min-width:0}
+.ph .info .lb{font-weight:900;color:var(--navy2);font-size:24px;letter-spacing:1px}
+.ph .info .err{background:#FDECEE;border-left:10px solid var(--bad);border-radius:10px;padding:8px 16px}
+.phase h2 small{font-size:30px;color:var(--muted);margin-left:14px}
+.pn{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--orange);color:#fff;font-size:38px;font-weight:900;margin-right:14px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P5</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div class="ptitle" style="flex:0 0 680px">
+      <div class="unit">UNIT P5</div>
+      <div style="font-size:36px;color:var(--muted);font-weight:700">每個階段身體在做什麼</div>
+      <div class="big">投球六階段</div>
+      <p class="lead">肌肉是接力合作，<br>不是單打獨鬥</p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 420" style="flex:1;height:520px"></svg>
+  </div>
+</section>
+
+<!-- 2 總覽 -->
+<section class="slide" data-steps="6">
+  <div class="tag">P5｜六階段總覽</div>
+  <h2>一次投球，分成六個階段</h2>
+  <div class="strip6" id="strip"></div>
+  <div class="key navy" id="sumTxt" style="margin-top:24px;font-size:30px;min-height:110px"></div>
+</section>
+
+<!-- 3～8 每個階段一頁（內容由程式產生） -->
+<section class="slide phase" data-steps="2"></section>
+<section class="slide phase" data-steps="2"></section>
+<section class="slide phase" data-steps="2"></section>
+<section class="slide phase" data-steps="2"></section>
+<section class="slide phase" data-steps="2"></section>
+<section class="slide phase" data-steps="2"></section>
+
+<!-- 9 接力 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P5｜重點整理</div>
+  <h2>接力，不是單打獨鬥</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card step" data-s="1"><div class="tn">🔗 每個階段都有主角</div><p>準備期靠下肢站穩，引臂期靠肩胛和肩袖，減速期靠肩膀後側。</p></div>
+    <div class="card step" data-s="2"><div class="tn">🤝 但主角從不單獨工作</div><p>同一時間，很多肌肉一起出力或一起控制，沒有一條肌肉「決定球速」。</p></div>
+    <div class="card step" data-s="3"><div class="tn">🛑 投完才算結束</div><p>減速期和完成期最常被忽略，卻和手臂保護最有關係。</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:26px">看投球錄影時，<b>一次只看一個階段</b>，比較容易找到問題</div>
+</section>
+
+<!-- 10 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P5｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 哪一個階段，肩膀後側的肌肉要當「剎車」？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>準備期</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>跨步期</div>
+      <div class="opt" data-ok="1"><span class="L">C</span>減速期</div>
+    </div>
+    <div class="why">💡 球出手後手臂還在高速往前，棘下肌、小圓肌、後三角肌等要一邊被拉長一邊用力，讓手臂安全停下來。</div></div>
+  <div class="q"><div class="qt">② 引臂期常見的錯誤是什麼？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>骨盆和肩膀同時轉，沒有時間差</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>眼睛看著捕手</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>前腳落地撐住</div>
+    </div>
+    <div class="why">💡 骨盆要先轉、肩膀稍後再轉，中間的「扭緊」才能把力量傳上去。同時轉，力量就少了一段。</div></div>
+</section>
+
+<!-- 11 結尾 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P5｜本課重點</div>
+  <h2>本課重點</h2>
+  <div class="ends">
+    <div class="bx coach"><h3>🧢 教練提醒</h3><ul><li>用手機慢動作從側面拍，一次只看一個階段。</li><li>常見錯誤對應到的 BC 訓練方向，在 P6～P8 會詳細教。</li></ul></div>
+    <div class="bx player"><h3>⚾ 選手記住這件事</h3><ul><li>前腳落地後，屁股先轉、肩膀再轉。</li><li>球出手不是結束，收尾做完才算投完一球。</li></ul></div>
+  </div>
+  <div class="key navy" style="margin-top:26px;font-size:28px">BC 訓練方向（本教材的教學分類）：①身體穩定 ②單腳支撐 ③核心控制 ④身體旋轉 ⑤力量吸收與減速</div>
+  <div class="src">參考：Fleisig 1995（PubMed 7778711）；DiGiovine 1992（PubMed 22958966）</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pitcher.js"></script>
+<script src="lib/pcourse.js"></script>
+<script>
+const PH=[
+ {zh:'準備期',en:'Wind-up',u0:0,u:1,hl:['legs'],
+  what:'從開始動作，到抬腿最高點、球和手套分開。',
+  mus:'支撐腳的臀中肌、臀大肌、股四頭肌、小腿；核心讓軀幹直立。',
+  job:'單腳站立時<b>不晃</b>，重心穩穩留在支撐腳上。',
+  err:'抬腿時身體往後倒或往前衝；腳抬太急，重心不穩。',bc:['①身體穩定','②單腳支撐']},
+ {zh:'跨步期',en:'Stride',u0:1,u:2,hl:['legs','front'],
+  what:'球和手套分開，到跨步腳落地。',
+  mus:'支撐腳的臀大肌、腿後肌群推送；跨步腳的髂腰肌、內收肌群控制方向；三角肌、棘上肌抬起手臂。',
+  job:'把身體往本壘<b>送出去</b>，同時髖部保持關著，不要太早轉開。',
+  err:'跨步方向偏；跨步太短；胸口太早朝向本壘（身體太早打開）。',bc:['②單腳支撐','③核心控制']},
+ {zh:'引臂期',en:'Arm Cocking',u0:2,u:3,hl:['hip','trunk','arm'],
+  what:'跨步腳落地，到肩膀轉到最後面（最大外旋）。',
+  mus:'腹斜肌、臀部帶動骨盆和軀幹旋轉；棘下肌、小圓肌外旋；肩胛下肌穩住肩關節前方；前鋸肌、斜方肌控制肩胛骨。',
+  job:'骨盆<b>先</b>轉、胸部稍後再轉，像扭緊毛巾；肩胛和肩袖讓手臂在安全位置「拉滿」。',
+  err:'手肘低於肩膀；骨盆和肩膀同時轉；手臂太晚舉起來。',bc:['④身體旋轉','③核心控制']},
+ {zh:'加速期',en:'Acceleration',u0:3,u:3.6,hl:['trunk','arm','front'],
+  what:'肩膀最大外旋，到球出手。時間非常短，只有幾百分之一秒。',
+  mus:'核心讓軀幹前彎並旋轉；肩胛下肌、胸大肌、背闊肌快速內旋；肱三頭肌伸肘；前腳股四頭肌撐住。',
+  job:'把前面累積的速度，<b>接力</b>傳到手臂和手指上。',
+  err:'前膝軟掉沒有煞車；只用手臂甩；頭往旁邊甩開。',bc:['④身體旋轉','②單腳支撐']},
+ {zh:'減速期',en:'Deceleration',u0:3.6,u:4.45,hl:['arm'],
+  what:'球出手後，到手臂往內轉到最後。',
+  mus:'棘下肌、小圓肌、後三角肌、下斜方肌、菱形肌一邊被拉長一邊用力；肱二頭肌控制手肘。',
+  job:'讓高速的手臂<b>安全地停下來</b>，是肩膀後側最辛苦的時候。',
+  err:'手臂突然停住；身體直挺挺沒有前傾，讓手臂自己硬停。',bc:['⑤力量吸收與減速']},
+ {zh:'完成期',en:'Follow-through',u0:4.45,u:5,hl:['legs','front','trunk'],
+  what:'手臂減速完成，到身體恢復平衡、準備守備。',
+  mus:'前腳股四頭肌、臀大肌吸收衝力；核心和豎脊肌控制身體前傾；後腳跟上。',
+  job:'讓<b>全身一起分擔</b>投球的衝力，並馬上準備守備。',
+  err:'收尾往一邊倒、站不穩；投完來不及守備。',bc:['⑤力量吸收與減速','②單腳支撐']},
+];
+const mini=(u,hl)=>`<svg viewBox="150 60 380 340">${moundSVG({plate:false})}${pitcherSVG(pAt(u),{ball:u<4.05,hl:hl||[]})}</svg>`;
+
+/* 1 標題 */
+const tFig=$('#tFig');
+function loopTitle(ts){const T=(ts/700)%7;tFig.innerHTML=moundSVG()+pitcherSVG(T<5?pAt(pease(T/5)*5):PPOSE.finish,{ball:T<4.05});if(Deck.cur===0)requestAnimationFrame(loopTitle)}
+
+/* 2 總覽 */
+$('#strip').innerHTML=PH.map((p,i)=>`<div class="c">${mini(p.u)}${i+1}. ${p.zh}<small>${p.en}</small></div>`).join('');
+function sum(s){document.querySelectorAll('#strip .c').forEach((c,i)=>c.classList.toggle('on',i===s-1));
+  $('#sumTxt').innerHTML=s?`<b>${s}. ${PH[s-1].zh}</b>：${PH[s-1].what}`:'按 → 一個一個看，下一頁開始每個階段詳細介紹'}
+
+/* 3～8 每個階段 */
+const phSlides=[...document.querySelectorAll('section.phase')];
+phSlides.forEach((sl,i)=>{const p=PH[i];
+  sl.innerHTML=`<div class="tag">P5｜第 ${i+1} 階段</div>
+  <h2><span class="pn">${i+1}</span>${p.zh}<small>${p.en}</small></h2>
+  <div class="ph">
+    <div class="fig"><svg id="phf${i}" viewBox="0 0 700 420"></svg><div class="note" style="text-align:center">✏️ 紅色＝這個階段主要工作的部位（示意）</div></div>
+    <div class="info">
+      <div><div class="lb">這個階段</div>${p.what}</div>
+      <div><div class="lb">主要使用肌群</div>${p.mus}</div>
+      <div class="step" data-s="1"><div class="lb">肌肉在做什麼</div>${p.job}</div>
+      <div class="step err" data-s="2"><div class="lb" style="color:var(--bad)">✗ 常見錯誤</div>${p.err}</div>
+      <div class="step" data-s="2"><span class="lb">BC 訓練方向　</span>${p.bc.map(b=>`<span class="pill">${b}</span>`).join('')}</div>
+    </div>
+  </div>`});
+let rafP;
+function loopPhase(i){
+  cancelAnimationFrame(rafP);const p=PH[i],svg=$('#phf'+i);let t0=null;
+  const f=ts=>{if(t0===null)t0=ts;const k=((ts-t0)/2200)%1,e=k<.7?pease(k/.7):1,u=p.u0+(p.u-p.u0)*e;
+    svg.innerHTML=moundSVG()+pitcherSVG(pAt(u),{hl:p.hl,ball:u<4.05})+(i===3&&e>.95?`<circle cx="${PPOSE.release.hand[0]+40}" cy="${PPOSE.release.hand[1]+8}" r="9" fill="#fff" stroke="#D0263A" stroke-width="2.5"/>`:'');
+    if(Deck.cur===i+2)rafP=requestAnimationFrame(f)};
+  rafP=requestAnimationFrame(f);
+}
+
+Deck.onEnter={0:()=>requestAnimationFrame(loopTitle)};
+PH.forEach((p,i)=>Deck.onEnter[i+2]=()=>loopPhase(i));
+Deck.onStep={1:s=>sum(s),9:Deck.quiz(9)};
+Deck.start();
+</script>
+</body>
+</html>

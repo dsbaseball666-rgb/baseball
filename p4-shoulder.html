@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>P4 肩胛・肩袖・手臂｜投手課程</title>
+<link rel="stylesheet" href="lib/deck.css">
+<link rel="stylesheet" href="lib/pcourse.css">
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P4</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div class="ptitle" style="flex:0 0 720px">
+      <div class="unit">UNIT P4</div>
+      <div style="font-size:36px;color:var(--muted);font-weight:700">肩膀的底座與穩定器</div>
+      <div class="big" style="font-size:92px">肩胛・肩袖・手臂</div>
+      <p class="lead">出手要快，<br>停下來也要穩</p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 420" style="flex:1;height:520px"></svg>
+  </div>
+</section>
+
+<!-- 2 肩胛骨是底座 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P4｜肩胛骨是底座</div>
+  <h2>肩胛骨：手臂的「底座」</h2>
+  <div class="row" style="align-items:flex-start;gap:30px">
+    <div class="panel" style="padding:6px"><svg id="base" viewBox="0 0 620 440" style="width:620px;height:440px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1">① 肩胛骨貼在背上的肋骨外面，<b>手臂就接在它上面</b></div>
+      <div class="step" data-s="2">② 手臂舉高時，肩胛骨要<b>跟著往上轉</b>，肩膀才有空間</div>
+      <div class="step" data-s="3">③ 像大砲的<b>砲台</b>：砲台不穩，砲管再好也打不準</div>
+      <div class="key step" data-s="3" style="font-size:30px">底座穩、又會跟著轉，<br>肩膀才能安全地做大動作</div>
+    </div>
+  </div>
+  <div class="src">✏️ 示意圖：從背後看右肩</div>
+</section>
+
+<!-- 3 肩胛周圍肌肉 -->
+<section class="slide" data-steps="5">
+  <div class="tag">P4｜肩胛骨周圍肌肉</div>
+  <h2>肩胛骨周圍肌肉：5 條</h2>
+  <div id="mxScap"></div>
+</section>
+
+<!-- 4 肩袖＝高爾夫球放球座 -->
+<section class="slide" data-steps="4">
+  <div class="tag">P4｜肩袖是穩定器</div>
+  <h2>肩袖：肩膀的「穩定器」</h2>
+  <div class="row" style="align-items:flex-start;gap:30px">
+    <div class="panel" style="padding:6px"><svg id="tee" viewBox="0 0 600 450" style="width:600px;height:450px"></svg></div>
+    <div class="side" style="flex:1">
+      <div>肩關節像<b>一顆高爾夫球</b>放在<b>很小的球座</b>上：球很大、座很淺，很容易滑掉。</div>
+      <div class="step" data-s="1">⚪ 肩袖四條肌肉，從<b>上、後、下、前</b>把球「抱」好</div>
+      <div class="step" data-s="2">⚡ 手臂轉得飛快時，它們讓球<b>不會晃出去</b></div>
+      <div class="step" data-s="3">🛑 投完減速時，後面的肩袖還要當<b>剎車</b></div>
+      <div class="key step" data-s="4" style="font-size:30px">肩袖很小，但工作很重要<br>→ 要好好保護、好好訓練（P9）</div>
+    </div>
+  </div>
+  <div class="src">✏️ 比喻示意圖，不是真實的關節形狀</div>
+</section>
+
+<!-- 5 肩袖肌肉 -->
+<section class="slide" data-steps="4">
+  <div class="tag">P4｜肩袖肌群</div>
+  <h2>肩袖肌群：4 條</h2>
+  <div id="mxCuff"></div>
+</section>
+
+<!-- 6 手臂肌肉 -->
+<section class="slide" data-steps="7">
+  <div class="tag">P4｜手臂與前臂</div>
+  <h2>手臂與前臂肌肉：7 條</h2>
+  <div id="mxArm"></div>
+</section>
+
+<!-- 7 加速 vs 減速 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P4｜出手與減速</div>
+  <h2>手臂有兩個工作：加速，和減速</h2>
+  <div class="row"><button class="btn" id="bAcc">⚡ 加速：出手前</button><button class="btn" id="bDec">🛑 減速：出手後</button></div>
+  <div class="row" style="align-items:flex-start;gap:28px;margin-top:14px">
+    <div class="panel" style="padding:6px"><svg id="adSvg" viewBox="0 0 700 420" style="width:640px;height:384px"></svg></div>
+    <div class="side" style="flex:1"><div id="adTxt" style="min-height:300px"></div></div>
+  </div>
+</section>
+
+<!-- 8 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P4｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 肩袖肌群最主要的工作是什麼？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>讓手臂變粗</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>讓肩關節快速轉動時保持穩定</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>讓腳跑得更快</div>
+    </div>
+    <div class="why">💡 肩關節像高爾夫球放在小球座上，肩袖四條肌肉把它抱好，手臂快速轉動時才不會晃。</div></div>
+  <div class="q"><div class="qt">② 球出手後，肩膀後側的棘下肌、小圓肌在做什麼？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>休息</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>讓手臂轉得更快</div>
+      <div class="opt" data-ok="1"><span class="L">C</span>像剎車一樣讓手臂減速</div>
+    </div>
+    <div class="why">💡 出手後手臂還在高速往前，肩膀後側的肌肉一邊被拉長一邊用力，把手臂慢慢停下來。</div></div>
+</section>
+
+<!-- 9 結尾 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P4｜本課重點</div>
+  <h2>本課重點</h2>
+  <div class="ends">
+    <div class="bx coach"><h3>🧢 教練提醒</h3><ul><li>不要只練「出手」的肌肉，肩膀後側的減速肌群一樣要練。</li><li>選手手舉高時聳肩、肩胛骨翹起來，要先處理肩胛控制。</li></ul></div>
+    <div class="bx player"><h3>⚾ 選手記住這件事</h3><ul><li>肩胛骨是底座，肩袖是穩定器。</li><li>出手要快，停下來也要穩。</li></ul></div>
+  </div>
+  <div class="src">解剖圖：Gray's Anatomy 1918（公共領域）　參考：PubMed 22958966、19530752</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pitcher.js"></script>
+<script src="lib/pcourse.js"></script>
+<script>
+const tFig=$('#tFig');
+function loopTitle(ts){const T=(ts/700)%7;tFig.innerHTML=moundSVG()+pitcherSVG(T<5?pAt(pease(T/5)*5):PPOSE.finish,{hl:['arm','hand'],ball:T<4.05});if(Deck.cur===0)requestAnimationFrame(loopTitle)}
+
+/* 2 肩胛骨底座（背面示意，手臂舉高時肩胛上轉） */
+let rafB;
+function drawBase(s){
+  cancelAnimationFrame(rafB);
+  const fr=k=>{
+    const up=s>=2?k:0,ang=-25*up,cx=260,cy=230;          // 肩胛上轉角度
+    const r=a=>a*Math.PI/180,rot=(x,y)=>{const dx=x-cx,dy=y-cy,c=Math.cos(r(ang)),sn=Math.sin(r(ang));return [cx+dx*c-dy*sn,cy+dx*sn+dy*c]};
+    const sc=[[210,150],[340,140],[290,330]].map(p=>rot(...p)),gl=rot(345,155);
+    const armA=r(90-170*up),arm=[gl[0]+Math.cos(armA)*130,gl[1]+Math.sin(armA)*130];
+    let x=`<rect width="620" height="440" fill="#FBF8F2"/>
+      ${[0,1,2,3,4,5,6].map(i=>`<path d="M120 ${70+i*48} Q300 ${50+i*48} 330 ${80+i*48}" stroke="#E3D8C4" stroke-width="14" fill="none"/>`).join('')}
+      <line x1="120" y1="40" x2="120" y2="420" stroke="#C9B99A" stroke-width="20" stroke-linecap="round"/>
+      <text x="120" y="30" font-size="20" fill="#5A6272" text-anchor="middle">脊椎</text>
+      <path d="M${sc.map(p=>p.join(' ')).join(' L')} Z" fill="${s>=1?'#F07F1D':'#D9CBB2'}" stroke="#fff" stroke-width="4"/>
+      <line x1="${gl[0]}" y1="${gl[1]}" x2="${arm[0]}" y2="${arm[1]}" stroke="#3B4252" stroke-width="30" stroke-linecap="round"/>
+      <circle cx="${gl[0]}" cy="${gl[1]}" r="24" fill="#1D4472"/>`;
+    if(s>=1)x+=`<text class="halo" x="${(sc[0][0]+sc[2][0])/2-20}" y="${(sc[0][1]+sc[2][1])/2+10}" font-size="26" font-weight="900" fill="#A9530A" text-anchor="end">肩胛骨</text>`;
+    if(s>=2)x+=`<text class="halo" x="600" y="425" font-size="24" font-weight="900" fill="#1D4472" text-anchor="end">手舉高 → 肩胛骨往上轉</text>`;
+    $('#base').innerHTML=x;
+  };
+  if(s>=2){let t0=null;const f=ts=>{if(t0===null)t0=ts;const k=((ts-t0)/2400)%1,e=k<.5?pease(k*2):pease((1-k)*2);fr(e);if(Deck.cur===1&&Deck.step>=2)rafB=requestAnimationFrame(f)};rafB=requestAnimationFrame(f)}
+  else fr(0);
+}
+
+/* 4 高爾夫球與球座 */
+function drawTee(s){
+  const cols=[['棘上肌','#E4572E',-90],['棘下肌','#1F63D6',-10],['小圓肌','#178A3E',60],['肩胛下肌','#7A3FC2',170]];
+  let x=`<rect width="600" height="450" fill="#FBF8F2"/>
+    <path d="M230 330 L250 250 L350 250 L370 330 Z" fill="#C9B99A"/><rect x="285" y="330" width="30" height="100" fill="#C9B99A"/>
+    <text x="30" y="380" font-size="24" fill="#5A6272">小小的球座</text><text x="30" y="406" font-size="20" fill="#5A6272">（肩胛骨的關節窩）</text>
+    <circle cx="300" cy="170" r="100" fill="#fff" stroke="#999" stroke-width="4"/>
+    ${[0,1,2,3,4,5].map(i=>`<circle cx="${250+(i%3)*50}" cy="${130+Math.floor(i/3)*70}" r="6" fill="#DDD"/>`).join('')}
+    <text x="300" y="178" font-size="24" fill="#5A6272" text-anchor="middle">肱骨頭</text>`;
+  if(s>=1)cols.forEach(([n,c,a])=>{const r=a*Math.PI/180,x1=300+Math.cos(r)*100,y1=170+Math.sin(r)*100,x2=300+Math.cos(r)*165,y2=170+Math.sin(r)*165;
+    x+=`<path d="M${300+Math.cos(r-.45)*104} ${170+Math.sin(r-.45)*104} A104 104 0 0 1 ${300+Math.cos(r+.45)*104} ${170+Math.sin(r+.45)*104}" stroke="${c}" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="5"/><text class="halo" x="${x2}" y="${y2+(a>0&&a<120?24:-6)}" font-size="24" font-weight="900" fill="${c}" text-anchor="middle">${n}</text>`});
+  if(s>=2)x+=`<path d="M170 90 A140 140 0 0 1 430 90" stroke="#F07F1D" stroke-width="6" fill="none" stroke-dasharray="10 8"/><text class="halo" x="20" y="36" font-size="24" font-weight="900" fill="#F07F1D">高速轉動也不晃</text>`;
+  $('#tee').innerHTML=x;
+}
+
+const SCAP=['sa','ut','mt','lt','rh'],CUFF=['ss','is','tm','sub'],ARM=['pm','ld','del','bi','tri','ff','fe'];
+const selScap=muscleExplorer($('#mxScap'),SCAP),selCuff=muscleExplorer($('#mxCuff'),CUFF),selArm=muscleExplorer($('#mxArm'),ARM);
+preloadGray([...SCAP,...CUFF,...ARM]);
+
+/* 7 加速 vs 減速 */
+let rafA;
+function playAD(acc){
+  cancelAnimationFrame(rafA);['#bAcc','#bDec'].forEach((b,i)=>$(b).classList.toggle('sel',i===(acc?0:1)));
+  $('#adTxt').innerHTML=acc?
+    '<b style="color:#E4572E;font-size:34px">⚡ 加速期（出手前）</b><br>手臂從最後面，快速往前、往內轉。<br><span class="pill">肩胛下肌</span><span class="pill">胸大肌</span><span class="pill">背闊肌</span><span class="pill">肱三頭肌</span><span class="pill">前鋸肌</span><br><span class="note">肌肉縮短出力，把速度推上去</span>':
+    '<b style="color:#1F63D6;font-size:34px">🛑 減速期（出手後）</b><br>手臂還在高速往前，要慢慢停下來。<br><span class="pill">棘下肌</span><span class="pill">小圓肌</span><span class="pill">後三角肌</span><span class="pill">下斜方肌</span><span class="pill">菱形肌</span><span class="pill">肱二頭肌</span><br><span class="note">肌肉一邊被拉長一邊用力，像剎車（離心控制）</span>';
+  let t0=null;const D=1400;
+  const f=ts=>{if(t0===null)t0=ts;const k=((ts-t0)/D)%1.4;const kk=Math.min(1,k);const u=acc?3+pease(kk)*1:4+pease(kk)*1;
+    const p=pAt(u),c=acc?'#E4572E':'#1F63D6';
+    $('#adSvg').innerHTML=moundSVG()+pitcherSVG(p,{ball:acc&&u<4.02})+`<circle cx="${p.neck[0]+(acc?16:-16)}" cy="${p.neck[1]+4}" r="40" fill="${c}" opacity=".25"/><line x1="${p.neck[0]}" y1="${p.neck[1]}" x2="${p.el[0]}" y2="${p.el[1]}" stroke="${c}" stroke-width="14" stroke-linecap="round" opacity=".6"/><text class="halo" x="40" y="40" font-size="28" font-weight="900" fill="${c}">${acc?'加速中':'減速中'}</text>`;
+    if(Deck.cur===6)rafA=requestAnimationFrame(f)};
+  rafA=requestAnimationFrame(f);
+}
+$('#bAcc').onclick=()=>playAD(true);$('#bDec').onclick=()=>playAD(false);
+
+Deck.onEnter={
+  0:()=>requestAnimationFrame(loopTitle),
+  6:()=>playAD(true),
+};
+Deck.onStep={
+  1:s=>drawBase(s),
+  2:s=>selScap(s-1),
+  3:s=>drawTee(s),
+  4:s=>selCuff(s-1),
+  5:s=>selArm(s-1),
+  7:Deck.quiz(7),
+};
+Deck.start();
+</script>
+</body>
+</html>

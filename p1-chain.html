@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>P1 動力鏈｜投手課程</title>
+<link rel="stylesheet" href="lib/deck.css">
+<link rel="stylesheet" href="lib/pcourse.css">
+<style>
+.chainList{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.chainList div{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;border:3px solid var(--line);border-radius:12px;padding:6px 12px;background:#fff;cursor:pointer}
+.chainList div .d{flex:0 0 40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:22px}
+.chainList div.on{border-color:var(--orange);background:var(--orange2)}
+.chainList div.on .d{background:var(--orange)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P1</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div class="ptitle" style="flex:0 0 640px">
+      <div class="unit">UNIT P1</div>
+      <div style="font-size:36px;color:var(--muted);font-weight:700">投手的身體</div>
+      <div class="big">動力鏈</div>
+      <p class="lead">為什麼投手<br>不能只訓練手臂？</p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 420" style="flex:1;height:520px"></svg>
+  </div>
+</section>
+
+<!-- 2 迷思 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P1｜先想一想</div>
+  <h2>球投得快，是因為「手臂很有力」嗎？</h2>
+  <div class="row" style="align-items:stretch;gap:30px;margin-top:10px">
+    <div class="card step" data-s="1" style="flex:1"><div class="tn bad">✗ 只靠手臂</div><p style="font-size:30px">手臂只是身體的一小部分。<br>只用手臂投：球<b>不夠快</b>，肩膀和手肘還要<b>自己扛</b>全部的力量，容易受傷。</p></div>
+    <div class="card step" data-s="2" style="flex:1"><div class="tn ok">✓ 全身合作</div><p style="font-size:30px">腳推地 → 髖部轉 → 軀幹轉 → 手臂甩出。<br>力量<b>一段接一段</b>往上傳，手臂只是<b>最後一棒</b>。</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:30px">投球不是只有手臂在出力，<br>而是<b>全身合作</b>完成的一個動作。</div>
+</section>
+
+<!-- 3 甩毛巾 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P1｜動力鏈是什麼</div>
+  <h2>像甩毛巾一樣，力量一段一段傳出去</h2>
+  <div class="life3">
+    <div class="card step" data-s="1"><span class="emo">🧻</span><b>甩毛巾</b><br>手先動，毛巾尾端<br>才「啪」一聲</div>
+    <div class="card step" data-s="2"><span class="emo">🏃</span><b>接力賽</b><br>每一棒把速度<br>交給下一棒</div>
+    <div class="card step" data-s="3"><span class="emo">⚾</span><b>投球</b><br>腳 → 髖 → 軀幹 → 手臂<br>最後交給球</div>
+  </div>
+  <div class="key navy step" data-s="3" style="margin-top:26px">這一連串的接力，叫做「<b>動力鏈</b>」（kinetic chain）</div>
+</section>
+
+<!-- 4 動力鏈互動 -->
+<section class="slide" data-steps="9">
+  <div class="tag">P1｜投手的動力鏈</div>
+  <h2>投手的動力鏈：從腳掌到手掌</h2>
+  <div class="row" style="align-items:flex-start;gap:28px">
+    <div class="panel" style="padding:6px"><svg id="chainSvg" viewBox="150 50 420 350" style="width:620px;height:517px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="chainList" id="chainList"></div>
+      <div class="key navy" id="chainTxt" style="font-size:28px;font-weight:400;min-height:130px"></div>
+      <div class="note">按 → 依序看，或直接點部位。實際上各段會互相重疊、合作。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 下肢 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P1｜下肢</div>
+  <h2>力量從「地面」開始</h2>
+  <div class="row" style="align-items:flex-start;gap:28px">
+    <div class="panel" style="padding:6px"><svg id="legSvg" viewBox="0 0 700 420" style="width:720px;height:432px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1">① <b>軸心腳推投手板</b><br><span class="note">腳推地，地也把身體往前推（作用力與反作用力）</span></div>
+      <div class="step" data-s="2">② <b>跨步腳落地撐住</b><br><span class="note">像煞車，讓下半身停下來</span></div>
+      <div class="step" data-s="3">③ 下半身停住，<b>上半身繼續往前甩</b><br><span class="note">這就是慣性</span></div>
+      <div class="key step" data-s="3" style="font-size:30px">臀部和腿的力量、單腳站穩，<br>是投手的「地基」</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 核心 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P1｜核心</div>
+  <h2>核心：把力量傳上去的「橋」</h2>
+  <div class="row" style="align-items:flex-start;gap:28px">
+    <div class="card step" data-s="1" style="flex:1"><div class="tn">🧱 工作一：穩定</div><p style="font-size:28px">軀幹不亂晃，下半身產生的力量才<b>不會漏掉</b>。<br><span class="note">核心鬆掉，就像用一條軟掉的繩子傳力量。</span></p></div>
+    <div class="card step" data-s="2" style="flex:1.2"><div class="tn">🌀 工作二：控制旋轉</div>
+      <svg id="twist" viewBox="0 0 520 250" style="height:250px"></svg>
+      <p style="font-size:26px">從頭頂往下看：<b style="color:#7A3FC2">骨盆</b>先轉向本壘，<b style="color:#1F63D6">肩膀</b>稍晚才轉，中間像<b>扭緊的毛巾</b>。</p></div>
+  </div>
+</section>
+
+<!-- 7 肩膀與手臂 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P1｜肩膀與手臂</div>
+  <h2>肩膀與手臂：動力鏈的最後一棒</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card step" data-s="1"><div class="tn">🛡 肩胛骨先穩住</div><p>肩胛骨是手臂的底座，要穩定，還要跟著手臂一起轉。</p></div>
+    <div class="card step" data-s="2"><div class="tn">🔄 肩膀大範圍轉動</div><p>肩關節轉動範圍很大，靠肩袖肌群讓它不晃。</p></div>
+    <div class="card step" data-s="3"><div class="tn">👋 手指最後撥球</div><p>手臂在很短時間內把速度推到最快，最後由手指把球送出。</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:26px">手臂<b>接收</b>前面傳來的力量，不是自己從零開始出力</div>
+</section>
+
+<!-- 8 吸收力量 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P1｜投完之後</div>
+  <h2>投完之後：身體要把力量「吸收」掉</h2>
+  <div class="row"><button class="btn" id="bGood">✓ 全身一起收尾</button><button class="btn" id="bBad">✗ 手臂突然停住</button></div>
+  <div class="row" style="align-items:flex-start;gap:28px;margin-top:14px">
+    <div class="panel" style="padding:6px"><svg id="endSvg" viewBox="0 0 700 420" style="width:660px;height:396px"></svg></div>
+    <div class="side" style="flex:1">
+      <div id="endTxt" style="min-height:200px"></div>
+      <div class="key navy" style="font-size:28px">球出手後，肩膀後側和肩胛骨周圍的肌肉要像<b>剎車</b>；身體往前傾、前腳和臀部一起分擔。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P1｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 投球的動力鏈，力量大致從哪裡開始？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>手指</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>肩膀</div>
+      <div class="opt" data-ok="1"><span class="L">C</span>腳掌推地</div>
+    </div>
+    <div class="why">💡 腳推地，地面把力量推回身體，再經過腿、髖、軀幹一路傳到手臂。手臂是最後一棒。</div></div>
+  <div class="q"><div class="qt">② 球出手後，手臂最好怎麼停下來？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>用力讓手臂馬上停住</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>身體往前傾，讓全身一起吸收</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>投完立刻站直</div>
+    </div>
+    <div class="why">💡 手臂硬停，肩膀和手肘要自己扛全部衝力；身體前傾、腿和臀部一起分擔，手臂比較安全。</div></div>
+</section>
+
+<!-- 10 結尾 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P1｜本課重點</div>
+  <h2>本課重點</h2>
+  <div class="ends">
+    <div class="bx coach"><h3>🧢 教練提醒</h3><ul><li>學生說「手臂沒力」時，先看下肢和軀幹有沒有參與。</li><li>觀察順序：前腳落地 → 髖轉 → 肩轉 → 手臂。順序比力量重要。</li></ul></div>
+    <div class="bx player"><h3>⚾ 選手記住這件事</h3><ul><li>投球的力量從<b>腳</b>開始，手臂是最後一棒。</li><li>投完要讓身體自然往前，手臂才不會受傷。</li></ul></div>
+  </div>
+  <div class="key" style="margin-top:30px">投手不是只有一隻手臂，而是運用全身的力量完成一次投球。</div>
+  <div class="src">參考：Seroyer et al., Sports Health 2010（PubMed 23015931）；Fleisig et al., Am J Sports Med 1995（PubMed 7778711）</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pitcher.js"></script>
+<script src="lib/pcourse.js"></script>
+<script>
+/* 1 標題 */
+const tFig=$('#tFig');
+function loopTitle(ts){const T=(ts/700)%7;tFig.innerHTML=moundSVG()+pitcherSVG(T<5?pAt(pease(T/5)*5):PPOSE.finish,{ball:T<4.05});if(Deck.cur===0)requestAnimationFrame(loopTitle)}
+
+/* 4 動力鏈 */
+const R=PPOSE.release;
+const CHAIN=[
+  ['腳掌',[R.ba[0]+8,R.ba[1]+2],'軸心腳的腳掌推蹬投手板，跨步腳的腳掌落地抓住地面。<b>力量從這裡開始。</b>'],
+  ['腿部',[(R.bk[0]+R.ba[0])/2,(R.bk[1]+R.ba[1])/2],'大腿和小腿把推地的力量往上送；前腳落地後撐住，像煞車。'],
+  ['臀部',[R.hip[0]-40,R.hip[1]+14],'臀部是全身最大的肌肉群之一，推動身體往前、控制髖部。'],
+  ['骨盆',[R.hip[0]+18,R.hip[1]-10],'前腳落地後，骨盆<b>先</b>轉向本壘。'],
+  ['核心',[(R.hip[0]+R.neck[0])/2+16,(R.hip[1]+R.neck[1])/2-4],'骨盆轉了之後軀幹才轉，核心像扭緊的毛巾，把力量往上傳。'],
+  ['肩胛骨',[R.neck[0]-22,R.neck[1]+16],'肩胛骨穩定，並跟著手臂一起轉，讓肩膀在安全的位置。'],
+  ['肩膀',[R.neck[0]+4,R.neck[1]-4],'肩關節大範圍轉動，肩袖肌群讓它保持穩定。'],
+  ['手臂',R.el,'手肘伸直、前臂甩出，把速度推到最快。'],
+  ['手掌',R.hand,'手指最後撥球，把整條動力鏈的速度<b>交給球</b>。'],
+];
+function drawChain(sel){
+  let s=moundSVG({plate:false})+pitcherSVG(R,{ball:true}).replace(/<circle cx="[\d.]+" cy="[\d.]+" r="15" fill="#8A5A2B"\/>/,'');
+  const pts=CHAIN.slice(0,Math.max(1,sel+1)).map(c=>c[1]);
+  if(sel>0)s+=`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" stroke="#F07F1D" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  CHAIN.forEach((c,i)=>{const on=i===sel,done=i<sel;s+=`<circle cx="${c[1][0]}" cy="${c[1][1]}" r="${on?18:14}" fill="${on?'#F07F1D':done?'#F9B678':'#0F2A4A'}" stroke="#fff" stroke-width="3"/><text x="${c[1][0]}" y="${c[1][1]+6}" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">${i+1}</text>`});
+  $('#chainSvg').innerHTML=s;
+  document.querySelectorAll('#chainList div').forEach((d,i)=>d.classList.toggle('on',i===sel));
+  $('#chainTxt').innerHTML=sel<0?'腳掌 → 腿部 → 臀部 → 骨盆 → 核心 → 肩胛骨 → 肩膀 → 手臂 → 手掌':`<b>${sel+1}. ${CHAIN[sel][0]}</b>：${CHAIN[sel][2]}`;
+}
+$('#chainList').innerHTML=CHAIN.map((c,i)=>`<div><span class="d">${i+1}</span>${c[0]}</div>`).join('');
+document.querySelectorAll('#chainList div').forEach((d,i)=>d.onclick=()=>drawChain(i));
+
+/* 5 下肢 */
+function drawLeg(s){
+  const p=s>=2?pAt(3.2):PPOSE.stride,y=PGY-24;
+  let x=`<defs>${marker('aR','#D0263A')}${marker('aB','#1F63D6')}${marker('aO','#F07F1D')}</defs>`+moundSVG()+pitcherSVG(p,{hl:s>=2?['front']:[]});
+  if(s>=1)x+=`<line x1="${p.ba[0]+6}" y1="${y}" x2="${p.ba[0]-100}" y2="${y}" stroke="#D0263A" stroke-width="11" marker-end="url(#aR)"/><text class="halo" x="${p.ba[0]-50}" y="${y-20}" font-size="24" font-weight="900" fill="#D0263A" text-anchor="middle">推地</text>
+    <line x1="${p.hip[0]-30}" y1="${p.hip[1]-80}" x2="${p.hip[0]+70}" y2="${p.hip[1]-80}" stroke="#1F63D6" stroke-width="9" marker-end="url(#aB)"/>`;
+  if(s>=2)x+=`<text class="halo" x="${p.fa[0]+26}" y="${PGY-46}" font-size="24" font-weight="900" fill="#E4572E">前腳撐住</text>`;
+  if(s>=3)x+=`<path d="M${p.neck[0]-40} ${p.neck[1]-60} q60 -34 120 6" stroke="#F07F1D" stroke-width="8" fill="none" marker-end="url(#aO)"/><text class="halo" x="${p.neck[0]-20}" y="${p.neck[1]-90}" font-size="24" font-weight="900" fill="#F07F1D">上半身甩出</text>`;
+  $('#legSvg').innerHTML=x;
+}
+
+/* 6 骨盆與肩膀的時間差（從上往下看） */
+let rafT;
+function playTwist(){
+  cancelAnimationFrame(rafT);let t0=null;
+  const f=ts=>{if(t0===null)t0=ts;const k=((ts-t0)/2600)%1;
+    const hipA=-90+90*Math.min(1,pease(Math.min(1,k/0.45))),shA=-90+90*Math.min(1,pease(Math.max(0,(k-0.2)/0.45)));
+    const ln=(cx,a,c,lab,len)=>{const r=a*Math.PI/180,dx=Math.cos(r)*len,dy=Math.sin(r)*len;return `<line x1="${cx-dx}" y1="${125-dy}" x2="${cx+dx}" y2="${125+dy}" stroke="${c}" stroke-width="16" stroke-linecap="round"/><text x="${cx}" y="236" font-size="24" font-weight="900" fill="${c}" text-anchor="middle">${lab}</text>`};
+    $('#twist').innerHTML=`<text x="500" y="28" font-size="20" fill="#5A6272" text-anchor="end">本壘 →</text>`+ln(140,hipA,'#7A3FC2','骨盆',80)+ln(380,shA,'#1F63D6','肩膀',100)+`<text x="260" y="130" font-size="22" font-weight="800" fill="#F07F1D" text-anchor="middle">${hipA-shA>12?'扭緊中':''}</text>`;
+    if(Deck.cur===5)rafT=requestAnimationFrame(f)};
+  rafT=requestAnimationFrame(f);
+}
+
+/* 8 吸收力量 */
+let rafE;
+function playEnd(good){
+  cancelAnimationFrame(rafE);['#bGood','#bBad'].forEach((b,i)=>$(b).classList.toggle('sel',i===(good?0:1)));$('#endTxt').innerHTML='';
+  let t0=null;const D=1300;
+  const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/D);
+    let p;if(good)p=pAt(3+pease(k)*2);else{p=pAt(3+pease(Math.min(1,k*1.6))*1.15);const s=Math.min(1,k*1.6);p=Object.fromEntries(Object.entries(p).map(([j,v])=>[j,['head','neck','el','hand','ge','glove'].includes(j)?[v[0]-18*s,v[1]-14*s]:v]))}
+    let x=moundSVG()+pitcherSVG(p,{ball:false});
+    if(k>=1)x+=good?`<circle cx="${p.el[0]}" cy="${p.el[1]}" r="40" fill="#178A3E" opacity=".18"/><circle cx="${p.hip[0]}" cy="${p.hip[1]}" r="44" fill="#178A3E" opacity=".18"/><circle cx="${p.fk[0]}" cy="${p.fk[1]}" r="40" fill="#178A3E" opacity=".18"/>`
+      :`<circle cx="${p.neck[0]+20}" cy="${p.neck[1]}" r="48" fill="#D0263A" opacity=".25"/><text class="halo" x="${p.neck[0]+40}" y="${p.neck[1]-60}" font-size="28" font-weight="900" fill="#D0263A">肩膀負擔大！</text>`;
+    $('#endSvg').innerHTML=x;
+    if(k<1)rafE=requestAnimationFrame(f);
+    else $('#endTxt').innerHTML=good?'<b class="ok">✓ 全身一起收尾</b><br>身體往前傾，手臂自然甩到對側膝蓋外，前腳、臀部、肩膀後側一起分擔衝力（綠色）。':'<b class="bad">✗ 手臂突然停住</b><br>身體直挺挺，手臂硬停，衝力全部集中在肩膀和手肘（紅色）。'};
+  rafE=requestAnimationFrame(f);
+}
+$('#bGood').onclick=()=>playEnd(true);$('#bBad').onclick=()=>playEnd(false);
+
+Deck.onEnter={
+  0:()=>requestAnimationFrame(loopTitle),
+  5:()=>playTwist(),
+  7:()=>{cancelAnimationFrame(rafE);['#bGood','#bBad'].forEach(b=>$(b).classList.remove('sel'));$('#endSvg').innerHTML=moundSVG()+pitcherSVG(PPOSE.release);$('#endTxt').innerHTML='點上面兩個按鈕比比看 ↑'},
+};
+Deck.onStep={
+  3:s=>drawChain(s-1),
+  4:s=>drawLeg(s),
+  8:Deck.quiz(8),
+};
+Deck.start();
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>P3 核心｜投手課程</title>
+<link rel="stylesheet" href="lib/deck.css">
+<link rel="stylesheet" href="lib/pcourse.css">
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P3</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div class="ptitle" style="flex:0 0 680px">
+      <div class="unit">UNIT P3</div>
+      <div style="font-size:36px;color:var(--muted);font-weight:700">穩定・旋轉・傳遞</div>
+      <div class="big">核心</div>
+      <p class="lead">核心不是只有<br>「六塊肌」</p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 420" style="flex:1;height:520px"></svg>
+  </div>
+</section>
+
+<!-- 2 核心像罐子 -->
+<section class="slide" data-steps="5">
+  <div class="tag">P3｜核心是什麼</div>
+  <h2>核心像一個「罐子」，包住整個軀幹</h2>
+  <div class="row" style="align-items:flex-start;gap:30px">
+    <div class="panel" style="padding:6px"><svg id="can" viewBox="0 0 640 470" style="width:640px;height:470px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1">① <b>蓋子</b>：橫膈膜（呼吸用的肌肉）</div>
+      <div class="step" data-s="2">② <b>前面和側面</b>：腹直肌、腹內外斜肌、腹橫肌</div>
+      <div class="step" data-s="3">③ <b>後面</b>：豎脊肌、多裂肌</div>
+      <div class="step" data-s="4">④ <b>底部</b>：骨盆底的肌肉</div>
+      <div class="key step" data-s="5" style="font-size:30px">四面八方一起用力，罐子才夠「硬」<br>→ 核心不是只有腹肌！</div>
+    </div>
+  </div>
+  <div class="src">✏️ 示意圖，不是精確的解剖圖</div>
+</section>
+
+<!-- 3 核心肌肉 -->
+<section class="slide" data-steps="6">
+  <div class="tag">P3｜核心肌肉</div>
+  <h2>核心肌肉：6 條主角</h2>
+  <div id="mxCore"></div>
+</section>
+
+<!-- 4 核心工作一：穩定 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P3｜工作一：穩定</div>
+  <h2>核心的工作一：穩定，力量才不會漏掉</h2>
+  <div class="row"><button class="btn" id="cOk">✓ 核心穩</button><button class="btn" id="cBad">✗ 核心鬆</button></div>
+  <div class="row" style="align-items:flex-start;gap:28px;margin-top:14px">
+    <div class="panel" style="padding:6px"><svg id="stab" viewBox="0 0 700 420" style="width:680px;height:408px"></svg></div>
+    <div class="side" style="flex:1">
+      <div id="stabTxt" style="min-height:190px"></div>
+      <div class="key navy" style="font-size:28px">想像用<b>一根鐵棒</b>和<b>一條軟繩子</b>去推東西：<br>鐵棒能把力量傳過去，軟繩子不行。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 核心工作二：控制旋轉（斜肌 X） -->
+<section class="slide" data-steps="3">
+  <div class="tag">P3｜工作二：控制旋轉</div>
+  <h2>核心的工作二：控制旋轉</h2>
+  <div class="row" style="align-items:flex-start;gap:30px">
+    <div class="panel" style="padding:6px"><svg id="xs" viewBox="0 0 520 470" style="width:520px;height:470px"></svg></div>
+    <div class="side" style="flex:1">
+      <div class="step" data-s="1">① 一邊的<b style="color:#E4572E">腹外斜肌</b>，和另一邊的<b style="color:#1F63D6">腹內斜肌</b>，方向剛好連成<b>一條斜線</b></div>
+      <div class="step" data-s="2">② 兩邊一起收縮，就把<b>肋骨</b>往對側的<b>骨盆</b>拉 → 軀幹轉動</div>
+      <div class="step" data-s="3">③ 投球時：骨盆<b>先</b>轉，斜肌被拉長、像扭緊的毛巾，接著把胸部<b>帶著</b>轉過去</div>
+      <div class="key step" data-s="3" style="font-size:30px">腹斜肌是骨盆和胸部之間的「傳動帶」</div>
+    </div>
+  </div>
+  <div class="src">✏️ 示意圖：從正面看，只畫出一組斜線方向</div>
+</section>
+
+<!-- 6 摸摸看 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P3｜動手摸摸看</div>
+  <h2>摸摸看：核心什麼時候在工作？</h2>
+  <div class="act">
+    <div class="card step" data-s="1"><span class="emo">😮‍💨</span><b style="font-size:30px">咳一聲</b><p>手指放在<b>肚臍兩側</b>，<br>輕咳一下<br>→ 腹橫肌突然變硬</p></div>
+    <div class="card step" data-s="2"><span class="emo">🔄</span><b style="font-size:30px">慢慢轉身</b><p>手放<b>側腹</b>，坐著<br>慢慢把胸口轉向一邊<br>→ 腹斜肌在工作</p></div>
+    <div class="card step" data-s="3"><span class="emo">🙇</span><b style="font-size:30px">鞠躬</b><p>手放<b>腰的兩旁</b>，<br>慢慢往前彎腰<br>→ 豎脊肌在控制</p></div>
+  </div>
+  <div class="key navy step" data-s="3" style="margin-top:24px">核心的工作不是「用力縮肚子」，而是<b>在動作中保持控制</b></div>
+</section>
+
+<!-- 7 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P3｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 下面哪一個說法正確？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>核心就是六塊肌</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>核心包含腹部、側腹、背部和深層肌肉</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>核心只在仰臥起坐時用到</div>
+    </div>
+    <div class="why">💡 核心像罐子，前、後、左、右、上、下都要一起出力，背部的豎脊肌、多裂肌也是核心。</div></div>
+  <div class="q"><div class="qt">② 骨盆轉向本壘後，哪一群肌肉負責把胸部「帶著轉過去」？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="1"><span class="L">A</span>腹內外斜肌</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>小腿肌肉</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>前臂肌肉</div>
+    </div>
+    <div class="why">💡 一側的腹外斜肌和另一側的腹內斜肌連成斜線，把肋骨拉向對側骨盆，就是軀幹的旋轉。</div></div>
+</section>
+
+<!-- 8 結尾 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P3｜本課重點</div>
+  <h2>本課重點</h2>
+  <div class="ends">
+    <div class="bx coach"><h3>🧢 教練提醒</h3><ul><li>核心訓練先求「控制」，再求次數；姿勢跑掉就停。</li><li>注意選手出手時身體是否晃動、側倒，那常是核心控制不足。</li></ul></div>
+    <div class="bx player"><h3>⚾ 選手記住這件事</h3><ul><li>核心像罐子，四面八方都要一起穩。</li><li>骨盆先轉、胸部再轉，腹斜肌是中間的傳動帶。</li></ul></div>
+  </div>
+  <div class="src">解剖圖：Gray's Anatomy 1918（公共領域）　參考：Seroyer et al., Sports Health 2010（PubMed 23015931）</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pitcher.js"></script>
+<script src="lib/pcourse.js"></script>
+<script>
+const tFig=$('#tFig');
+function loopTitle(ts){const T=(ts/700)%7;tFig.innerHTML=moundSVG()+pitcherSVG(T<5?pAt(pease(T/5)*5):PPOSE.finish,{hl:['trunk'],ball:T<4.05});if(Deck.cur===0)requestAnimationFrame(loopTitle)}
+
+/* 2 罐子 */
+function drawCan(s){
+  const on=(n,c)=>s>=n?c:'#D8DEE6';
+  $('#can').innerHTML=`
+    <ellipse cx="320" cy="90" rx="200" ry="46" fill="${on(1,'#F9B678')}" stroke="#fff" stroke-width="4"/>
+    <path d="M120 90 V380 A200 46 0 0 0 520 380 V90" fill="${on(2,'#F07F1D')}" opacity=".85"/>
+    <path d="M120 90 V380 A200 46 0 0 0 520 380 V90" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M150 140 L260 330 M490 140 L380 330 M150 330 L260 140 M490 330 L380 140" stroke="#fff" stroke-width="5" opacity="${s>=2?.7:0}"/>
+    <rect x="300" y="120" width="40" height="270" rx="12" fill="${on(3,'#1D4472')}" opacity="${s>=3?1:.4}"/>
+    <ellipse cx="320" cy="380" rx="200" ry="46" fill="${on(4,'#7A3FC2')}" opacity=".85"/>
+    <text x="320" y="96" font-size="26" font-weight="900" fill="#0F2A4A" text-anchor="middle">${s>=1?'橫膈膜（蓋子）':''}</text>
+    <text x="320" y="252" font-size="26" font-weight="900" fill="#fff" text-anchor="middle" class="" opacity="${s>=3?1:0}">背部</text>
+    <text x="180" y="252" font-size="24" font-weight="900" fill="#fff" text-anchor="middle" opacity="${s>=2?1:0}">腹部</text>
+    <text x="460" y="252" font-size="24" font-weight="900" fill="#fff" text-anchor="middle" opacity="${s>=2?1:0}">側腹</text>
+    <text x="320" y="388" font-size="24" font-weight="900" fill="#fff" text-anchor="middle" opacity="${s>=4?1:0}">骨盆底（底部）</text>
+    ${s>=5?'<text x="320" y="460" font-size="28" font-weight="900" fill="#178A3E" text-anchor="middle">一起用力 → 罐子變硬 💪</text>':''}`;
+}
+
+const CORE=['ra','eo','io','ta','es','mf'];
+const selCore=muscleExplorer($('#mxCore'),CORE);preloadGray(CORE);
+
+/* 4 穩定：核心鬆時軀幹晃動、球速降低 */
+let rafS;
+function playStab(ok){
+  cancelAnimationFrame(rafS);['#cOk','#cBad'].forEach((b,i)=>$(b).classList.toggle('sel',i===(ok?0:1)));$('#stabTxt').innerHTML='';
+  let t0=null;const D=1500;
+  const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/D),u=2+pease(k)*2.2;let p=pAt(u);
+    if(!ok){const w=Math.sin(k*Math.PI*5)*24*(1-k*.3);p=Object.fromEntries(Object.entries(p).map(([j,v])=>[j,['head','neck','el','hand','ge','glove'].includes(j)?[v[0]+w,v[1]+Math.abs(w)*.4]:v]))}
+    let x=`<defs>${marker('as','#178A3E')}</defs>`+moundSVG()+pitcherSVG(p,{hl:['trunk'],ball:u<4.05});
+    if(!ok)x+=`<path d="M${p.hip[0]} ${p.hip[1]} Q${(p.hip[0]+p.neck[0])/2+30} ${(p.hip[1]+p.neck[1])/2} ${p.neck[0]} ${p.neck[1]}" stroke="#D0263A" stroke-width="5" stroke-dasharray="6 6" fill="none"/>`;
+    $('#stab').innerHTML=x;
+    if(k<1)rafS=requestAnimationFrame(f);
+    else $('#stabTxt').innerHTML=ok?'<b class="ok">✓ 核心穩</b><br>軀幹像一根鐵棒，下半身的力量順利傳到手臂，出手點也穩定。':'<b class="bad">✗ 核心鬆</b><br>軀幹晃來晃去，力量在中間漏掉，出手點每球都不一樣 → 球不準，手臂還要多出力。'};
+  rafS=requestAnimationFrame(f);
+}
+$('#cOk').onclick=()=>playStab(true);$('#cBad').onclick=()=>playStab(false);
+
+/* 5 斜肌 X */
+function drawX(s){
+  $('#xs').innerHTML=`<defs>${marker('ax','#7A3FC2')}</defs>
+    <path d="M130 60 Q260 30 390 60 L410 250 Q260 280 110 250 Z" fill="#EDE6DA" stroke="#B9A98C" stroke-width="3"/>
+    ${[90,130,170,210].map(y=>`<path d="M${130-(y-60)*.1} ${y} Q260 ${y-26} ${390+(y-60)*.1} ${y}" stroke="#C9B99A" stroke-width="3" fill="none"/>`).join('')}
+    <path d="M110 330 Q260 300 410 330 L430 420 Q260 450 90 420 Z" fill="#E2CFA9" stroke="#A8834D" stroke-width="3"/>
+    <text x="260" y="40" font-size="24" font-weight="800" fill="#5A6272" text-anchor="middle">肋骨</text>
+    <text x="260" y="462" font-size="24" font-weight="800" fill="#5A6272" text-anchor="middle">骨盆</text>
+    ${s>=1?`<line x1="380" y1="150" x2="270" y2="290" stroke="#E4572E" stroke-width="30" stroke-linecap="round" opacity=".8"/><line x1="250" y1="315" x2="140" y2="390" stroke="#1F63D6" stroke-width="30" stroke-linecap="round" opacity=".8"/>
+      <text class="halo" x="400" y="140" font-size="22" font-weight="900" fill="#E4572E">右側腹外斜肌</text><text class="halo" x="20" y="420" font-size="22" font-weight="900" fill="#1F63D6">左側腹內斜肌</text>`:''}
+    ${s>=2?`<path d="M380 120 Q300 100 230 140" stroke="#7A3FC2" stroke-width="8" fill="none" marker-end="url(#ax)"/><text class="halo" x="300" y="96" font-size="24" font-weight="900" fill="#7A3FC2" text-anchor="middle">肋骨被拉向對側</text>`:''}`;
+}
+
+Deck.onEnter={
+  0:()=>requestAnimationFrame(loopTitle),
+  3:()=>{cancelAnimationFrame(rafS);['#cOk','#cBad'].forEach(b=>$(b).classList.remove('sel'));$('#stab').innerHTML=moundSVG()+pitcherSVG(PPOSE.stride,{hl:['trunk']});$('#stabTxt').innerHTML='點上面兩個按鈕比比看 ↑'},
+};
+Deck.onStep={
+  1:s=>drawCan(s),
+  2:s=>selCore(s-1),
+  4:s=>drawX(s),
+  6:Deck.quiz(6),
+};
+Deck.start();
+</script>
+</body>
+</html>
