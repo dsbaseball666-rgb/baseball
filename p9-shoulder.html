@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>P9 肩膀保護訓練｜投手課程</title>
+<link rel="stylesheet" href="lib/deck.css">
+<link rel="stylesheet" href="lib/pcourse.css">
+<style>
+.vs2{display:grid;grid-template-columns:780px 1fr;gap:30px;flex:1;min-height:0}
+.vs2 .figbox{align-self:start;background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.vs2 svg{width:100%;display:block}
+.vs2 .btns{display:flex;gap:12px;justify-content:center}
+.vs2 .txt{font-size:30px;line-height:1.5;display:flex;flex-direction:column;gap:14px}
+.when{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.when .card .tn{font-size:34px}
+.when .card p{font-size:26px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P9</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div class="ptitle" style="flex:0 0 700px">
+      <div class="unit">UNIT P9</div>
+      <div class="big" style="font-size:100px">肩膀保護<br>訓練</div>
+      <p class="lead">練好「煞車」和「砲台」，手臂才投得久</p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 420" style="flex:1;height:480px"></svg>
+  </div>
+</section>
+
+<!-- 2 三個問題 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P9｜三個問題</div>
+  <h2>這一課要回答三個問題</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr);gap:22px">
+    <div class="card step" data-s="1"><div class="tn">① 為什麼不能只練內旋？</div><p>投球加速靠內旋，那多練內旋不就好了？</p></div>
+    <div class="card step" data-s="2"><div class="tn">② 為什麼減速很重要？</div><p>球都投出去了，後面還要練什麼？</p></div>
+    <div class="card step" data-s="3"><div class="tn">③ 為什麼肩胛要穩？</div><p>肩胛骨又不是肩膀，為什麼要練它？</p></div>
+  </div>
+  <div class="note" style="margin-top:20px;font-size:24px">肩胛骨、肩袖各條肌肉的位置和功能，請複習 P4「肩胛・肩袖・手臂」。</div>
+</section>
+
+<!-- 3 前後平衡 -->
+<section class="slide" data-steps="1">
+  <div class="tag">P9｜① 前後平衡</div>
+  <h2>① 為什麼不能只練內旋？</h2>
+  <div class="vs2">
+    <div class="figbox"><svg id="saw" viewBox="0 0 760 380"></svg>
+      <div class="btns"><button class="btn" id="sawBad">只練內旋</button><button class="btn" id="sawOk">內旋＋外旋都練</button></div></div>
+    <div class="txt">
+      <div><b>前側（內旋）</b>：胸大肌、背闊肌、肩胛下肌，<b>大塊</b>，負責加速。</div>
+      <div><b>後側（外旋）</b>：棘下肌、小圓肌，<b>小塊</b>，負責控制和減速。</div>
+      <div class="key step" data-s="1" style="font-size:28px">投球本身已經一直在用內旋。<br>只練內旋，前後會更不平衡；<b>後側要特別照顧</b>。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 減速 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P9｜② 減速</div>
+  <h2>② 為什麼減速很重要？</h2>
+  <div class="vs2">
+    <div class="figbox"><svg id="car" viewBox="0 0 760 380"></svg>
+      <div class="btns"><button class="btn" id="carGo">▶ 播放：油門 → 煞車</button></div></div>
+    <div class="txt">
+      <div>球出手時，手臂轉得<b>非常快</b>；出手後要在很短的時間內把它停下來。</div>
+      <div class="step" data-s="1">研究發現，減速期肩膀承受的力量很大。負責「踩煞車」的是<b>肩膀後側（外旋肌群）</b>和<b>肩胛周圍肌肉</b>，同時也要靠全身一起收尾（P1）。</div>
+      <div class="key step" data-s="2" style="font-size:28px">車子跑得快，煞車要更好。<br>油門越練越強、煞車不練，最危險。</div>
+    </div>
+  </div>
+  <div class="src">參考：Fleisig 等 1995（PubMed 7778711）；Escamilla &amp; Andrews 2009（PubMed 19530752）</div>
+</section>
+
+<!-- 5 肩胛穩定 -->
+<section class="slide" data-steps="1">
+  <div class="tag">P9｜③ 肩胛穩定</div>
+  <h2>③ 為什麼肩胛要穩？</h2>
+  <div class="vs2">
+    <div class="figbox"><svg id="can" viewBox="0 0 760 380"></svg>
+      <div class="btns"><button class="btn" id="canOk">砲台穩</button><button class="btn" id="canBad">砲台晃</button></div></div>
+    <div class="txt">
+      <div>肩胛骨是手臂的<b>砲台</b>：手臂（砲管）要裝在穩的底座上，才打得準、打得遠。</div>
+      <div>手舉高時，肩胛骨也要跟著<b>往上轉</b>，肩膀裡面才有空間。</div>
+      <div class="key step" data-s="1" style="font-size:28px">砲台會晃，肩袖這些小肌肉就要多出力去補，<b>容易累、容易受傷</b>。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 總覽 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P9｜肩膀保護動作</div>
+  <h2>肩膀保護：6 個動作</h2>
+  <div class="exlist" id="listS"></div>
+  <div class="key navy" style="margin-top:20px;font-size:28px">輕的彈力帶、慢慢做、不痛 —— 目標是控制，不是練大力</div>
+</section>
+
+<section class="slide exs"></section>
+<section class="slide exs"></section>
+<section class="slide exs"></section>
+<section class="slide exs"></section>
+<section class="slide exs"></section>
+<section class="slide exs"></section>
+
+<!-- 什麼時候做 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P9｜什麼時候做</div>
+  <h2>什麼時候做？</h2>
+  <div class="when">
+    <div class="card step" data-s="1"><div class="tn">投球前（暖身）</div><p>S3 彈力帶拉開、S4 四足肩胛推、S6 胸椎旋轉<br>輕輕做 1 組，<b>叫醒</b>肌肉。</p></div>
+    <div class="card step" data-s="2"><div class="tn">非投球日</div><p>6 個動作都做 2 組，放進 P10 的 BC 課表。</p></div>
+    <div class="card step" data-s="3" style="border-color:var(--bad)"><div class="tn bad">投很多球後</div><p>不要再用力練肩膀。<br>休息、收操、睡飽，隔天再看狀況。</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:22px;font-size:28px">肩膀或手肘會痛：停止投球和訓練，告訴教練和家長。</div>
+</section>
+
+<!-- 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P9｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 為什麼做了內旋，也一定要做外旋（S1）？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>因為外旋比較輕鬆</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>肩膀後側負責減速，前後要平衡</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>因為外旋可以讓球變快</div>
+    </div>
+    <div class="why">💡 投球一直在用前側的內旋；後側的棘下肌、小圓肌比較小，又要負責出手後的煞車，所以要特別練。</div></div>
+  <div class="q"><div class="qt">② 做彈力帶外旋時，手肘為什麼要夾一條毛巾？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>擦汗用</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>讓動作看起來比較專業</div>
+      <div class="opt" data-ok="1"><span class="L">C</span>讓手肘固定，只用肩膀轉，不用身體或甩手代替</div>
+    </div>
+    <div class="why">💡 毛巾掉下來，代表手肘離開身體、在用別的地方出力，就練不到肩膀後側的小肌肉了。</div></div>
+</section>
+
+<!-- 結尾 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P9｜本課重點</div>
+  <h2>本課重點</h2>
+  <div class="ends">
+    <div class="bx coach"><h3>🧢 教練提醒</h3><ul><li>肩膀保護用輕阻力、慢速度，重點在動作品質。</li><li>內旋、外旋都要做，後側優先照顧。</li><li>有疼痛就停，請家長帶去給專業醫療人員評估。</li></ul></div>
+    <div class="bx player"><h3>⚾ 選手記住這件事</h3><ul><li>油門要練，煞車更要練。</li><li>砲台（肩胛骨）穩，手臂才安全。</li><li>肩膀、手肘痛不要忍。</li></ul></div>
+  </div>
+  <div class="key" style="margin-top:28px">動作品質 100% 優先於速度。</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pcourse.js"></script>
+<script src="lib/exfig.js"></script>
+<script src="lib/exdata.js"></script>
+<script>
+const KEYS=["S1","S2","S3","S4","S5","S6"],EX=KEYS.map(k=>EXDATA[k]);
+const secs=buildExSlides(EX);
+$("#listS").innerHTML=KEYS.map(k=>`<div class="card"><svg viewBox="0 0 700 420" data-k="${k}"></svg><b>${k} ${EXDATA[k].name}</b><span>${EXDATA[k].en}</span></div>`).join("");
+/* ① 蹺蹺板 */
+let sawT=0,sawTo=0;
+function drawSaw(){const a=-sawT*9,r=a*Math.PI/180,cx=380,cy=230,L=300,dx=Math.cos(r)*L,dy=Math.sin(r)*L;
+  const blk=(x,y,w,h,c,t)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" rx="10" fill="${c}"/><text x="0" y="${-h/2+10}" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">${t}</text></g>`;
+  $("#saw").innerHTML=`<polygon points="${cx-40},330 ${cx+40},330 ${cx},${cy+8}" fill="#8A8F99"/><rect x="0" y="330" width="760" height="50" fill="#E6E1D6"/>
+   <line x1="${cx-dx}" y1="${cy-dy}" x2="${cx+dx}" y2="${cy+dy}" stroke="#5A6272" stroke-width="14" stroke-linecap="round"/>
+   ${blk(cx-dx*.62,cy-dy*.62-7,170,70+sawT*50,"#1F63D6","前側內旋")}${blk(cx+dx*.62,cy+dy*.62-7,130,70,"#F07F1D","後側外旋")}
+   <text x="380" y="40" font-size="30" font-weight="900" text-anchor="middle" fill="${sawT>.5?"#D0263A":"#178A3E"}">${sawT>.5?"前後失衡：後側負擔變大":"前後平衡"}</text>`;}
+function animSaw(to){sawTo=to;const f=()=>{sawT+=(sawTo-sawT)*.12;drawSaw();if(Math.abs(sawTo-sawT)>.005)requestAnimationFrame(f)};f()}
+$("#sawBad").onclick=()=>animSaw(1);$("#sawOk").onclick=()=>animSaw(0);
+/* ② 油門與煞車 */
+function drawCar(x,phase){$("#car").innerHTML=`<rect x="0" y="300" width="760" height="80" fill="#5A6272"/><line x1="0" y1="340" x2="760" y2="340" stroke="#fff" stroke-width="5" stroke-dasharray="30 24" opacity=".5"/>
+  <rect x="300" y="300" width="200" height="12" fill="#D0263A" opacity="${phase==="brake"?1:.25}"/><text x="400" y="372" font-size="24" font-weight="900" text-anchor="middle" fill="#FFB3BD">煞車區＝減速期</text>
+  <rect x="40" y="300" width="260" height="12" fill="#178A3E" opacity="${phase==="gas"?1:.25}"/><text x="170" y="372" font-size="24" font-weight="900" text-anchor="middle" fill="#9BE3B0">油門＝加速期</text>
+  <g transform="translate(${x} 0)"><rect x="-70" y="210" width="140" height="56" rx="16" fill="#1D4472"/><rect x="-40" y="182" width="80" height="36" rx="10" fill="#7FA7D9"/><circle cx="-40" cy="270" r="18" fill="#222"/><circle cx="40" cy="270" r="18" fill="#222"/></g>
+  <text x="380" y="60" font-size="32" font-weight="900" text-anchor="middle" fill="#1D4472">${phase==="gas"?"加速：前側內旋肌群":phase==="brake"?"減速：肩膀後側＋肩胛周圍＋全身收尾":"出手！"}</text>`}
+function playCar(){let t0=null;const f=ts=>{if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/3000);let x,ph;
+  if(t<.55){const k=t/.55;x=60+k*k*240;ph="gas"}else if(t<.6){x=300+(t-.55)/.05*20;ph="rel"}else{const k=(t-.6)/.4;x=320+(1-(1-k)**2)*170;ph="brake"}
+  drawCar(x,ph);if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+$("#carGo").onclick=playCar;
+/* ③ 砲台 */
+let canLoop=0;
+function drawCan(bad,t){const w=bad?Math.sin(t*9)*9:0;
+  $("#can").innerHTML=`<rect x="0" y="330" width="760" height="50" fill="#E6E1D6"/>
+  <g transform="rotate(${w} 300 330)"><rect x="190" y="250" width="220" height="80" rx="14" fill="${bad?"#C9B38A":"#1D4472"}"/><text x="300" y="300" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">肩胛骨＝砲台</text>
+  <g transform="rotate(${-22+w*1.6} 300 250)"><rect x="300" y="228" width="280" height="40" rx="18" fill="#5A6272"/><text x="440" y="256" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">手臂＝砲管</text></g>
+  <circle cx="300" cy="250" r="24" fill="#F07F1D"/></g>
+  <text x="300" y="214" font-size="20" fill="#A9530A" font-weight="900" text-anchor="middle">肩袖</text>
+  <path d="M600 ${130+w*3} q60 0 110 -30" stroke="${bad?"#D0263A":"#178A3E"}" stroke-width="5" stroke-dasharray="10 8" fill="none"/>
+  <text x="380" y="60" font-size="30" font-weight="900" text-anchor="middle" fill="${bad?"#D0263A":"#178A3E"}">${bad?"底座晃：肩袖要多出力補":"底座穩：手臂穩定、方向準"}</text>`}
+function playCan(bad){cancelAnimationFrame(canLoop);let t0=null;const f=ts=>{if(t0===null)t0=ts;drawCan(bad,(ts-t0)/1000);if($("#can").closest(".slide.active"))canLoop=requestAnimationFrame(f)};canLoop=requestAnimationFrame(f)}
+$("#canOk").onclick=()=>playCan(false);$("#canBad").onclick=()=>playCan(true);
+
+const ALL=[...document.querySelectorAll(".slide")];
+const I=id=>ALL.indexOf($(id).closest(".slide"));
+Deck.onEnter={0:()=>exPlay($("#tFig"),EXDATA.S1),
+  [I("#saw")]:()=>{sawT=0;drawSaw()},[I("#car")]:()=>drawCar(60,"gas"),[I("#can")]:()=>playCan(false),
+  [I("#listS")]:()=>document.querySelectorAll("#listS svg").forEach(s=>exPlay(s,EXDATA[s.dataset.k]))};
+secs.forEach((sl,i)=>{Deck.onEnter[ALL.indexOf(sl)]=()=>exPlay(sl.querySelector("svg"),EX[i])});
+const QI=ALL.findIndex(x=>x.querySelector(".qgroup"));
+Deck.onStep={[I("#saw")]:s=>animSaw(s?1:0),[I("#car")]:s=>{if(s===1)playCar()},[QI]:Deck.quiz(QI)};
+Deck.start();
+</script>
+</body>
+</html>

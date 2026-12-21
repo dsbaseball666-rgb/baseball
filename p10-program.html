@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>P10 課表與能力檢測｜投手課程</title>
+<link rel="stylesheet" href="lib/deck.css">
+<link rel="stylesheet" href="lib/pcourse.css">
+<style>
+.ph4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.ph4 .card{text-align:center;padding:16px 12px;position:relative}
+.ph4 .card .n{font-size:58px;font-weight:900;color:var(--orange);line-height:1}
+.ph4 .card .t{font-size:34px;font-weight:900;color:var(--navy);margin:8px 0}
+.ph4 .card p{font-size:24px;line-height:1.45;margin:0}
+.ph4 .card .wk{margin-top:10px;font-size:21px;color:var(--muted)}
+.phs{display:grid;grid-template-columns:1fr 560px;gap:26px;flex:1;min-height:0}
+.phs dl{display:grid;grid-template-columns:150px 1fr;gap:12px 14px;margin:0;font-size:27px;line-height:1.42}
+.phs dt{font-weight:900;color:var(--navy2)}
+.phs dd{margin:0}
+.phs dd.up{background:#E8F6EC;border-left:8px solid #178A3E;border-radius:8px;padding:4px 12px}
+.phs .figs{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.phs .figs div{background:#fff;border:3px solid var(--line);border-radius:14px;text-align:center;font-size:22px;font-weight:800;color:var(--navy);padding:2px 4px 6px}
+.phs .figs svg{width:100%;display:block}
+table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:30px;line-height:1.4;background:#fff;border:3px solid var(--line);border-radius:16px;overflow:hidden}
+.tb th{background:var(--navy);color:#fff;padding:14px 18px;text-align:left;font-size:30px}
+.tb td{padding:16px 18px;border-top:2px solid var(--line);vertical-align:top}
+.tb td:first-child{font-weight:900;color:var(--navy2);white-space:nowrap}
+.tline{display:flex;height:140px;border-radius:16px;overflow:hidden;border:3px solid var(--navy)}
+.tline div{display:grid;place-items:center;color:#fff;font-weight:900;font-size:26px;text-align:center;line-height:1.25;opacity:.18;transition:opacity .3s}
+.tline div.on{opacity:1}
+.tline div b{font-size:38px}
+#tDet{margin-top:30px;font-size:36px;line-height:1.6;min-height:220px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:24px 30px}
+.tests{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tests .card{padding:18px 18px;min-height:280px}
+.tests .card .tn{font-size:30px;margin-bottom:8px}
+.tests .card p{font-size:26px;line-height:1.4;margin:0}
+.tests .card .rec{margin-top:10px;font-size:23px;color:#A9530A;font-weight:800}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P10</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div class="ptitle" style="flex:0 0 720px">
+      <div class="unit">UNIT P10</div>
+      <div class="big" style="font-size:100px">課表與<br>能力檢測</div>
+      <p class="lead">怎麼排、練多少、怎麼知道自己進步</p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 420" style="flex:1;height:480px"></svg>
+  </div>
+</section>
+
+<!-- 2 四階段 -->
+<section class="slide" data-steps="4">
+  <div class="tag">P10｜四個階段</div>
+  <h2>訓練分四個階段，一階一階往上</h2>
+  <div class="ph4"><div class="card step" data-s="1"><div class="n">①</div><div class="t">基礎控制</div><p>學會「穩」：手腳在動，軀幹不動；單腳站得住</p><div class="wk">建議約 3–4 週，依選手狀況</div></div><div class="card step" data-s="2"><div class="n">②</div><div class="t">力量建立</div><p>在穩定的基礎上，加一點阻力和單腳難度</p><div class="wk">建議約 3–4 週，依選手狀況</div></div><div class="card step" data-s="3"><div class="n">③</div><div class="t">旋轉協調</div><p>學會「骨盆先轉、軀幹再轉」，而且停得住</p><div class="wk">建議約 3–4 週，依選手狀況</div></div><div class="card step" data-s="4"><div class="n">④</div><div class="t">動作整合</div><p>把穩定、旋轉、落地連起來，接近投球的動作</p><div class="wk">建議約 3–4 週，依選手狀況</div></div></div>
+  <div class="key step" data-s="4" style="margin-top:22px;font-size:27px">不是時間到就升級，而是<b>動作品質達到進階條件</b>才往下一階段。新加入的選手，一律從 ① 開始。</div>
+</section>
+
+<section class="slide" data-steps="1">
+  <div class="tag">P10｜階段①</div>
+  <h2>階段①　基礎控制</h2>
+  <div class="phs">
+    <dl><dt>目標</dt><dd>學會「穩」：手腳在動，軀幹不動；單腳站得住</dd><dt>動作</dt><dd>A1 死蟲式、A2 鳥狗式、A3 棒式、B1 單腳站立、C1 臀橋、C2 髖鉸鏈</dd><dt>組數次數</dt><dd>每個動作 2 組，8–10 次或 20–30 秒</dd><dt>休息</dt><dd>每組之間 45–60 秒</dd><dt>教練口令</dt><dd>「慢、穩、吐氣」「腰貼地」「骨盆水平」</dd>
+      <dt class="step" data-s="1">進階條件</dt><dd class="step up" data-s="1">每個動作都能用正確姿勢做完全部組數（教練目視）；單腳站立左右都穩</dd></dl>
+    <div class="figs" id="figs0"><div><svg viewBox="0 0 700 420" data-k="A1"></svg>A1 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="A3"></svg>A3 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="B1"></svg>B1 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="C1"></svg>C1 <span class="nm"></span></div></div>
+  </div>
+</section>
+
+<section class="slide" data-steps="1">
+  <div class="tag">P10｜階段②</div>
+  <h2>階段②　力量建立</h2>
+  <div class="phs">
+    <dl><dt>目標</dt><dd>在穩定的基礎上，加一點阻力和單腳難度</dd><dt>動作</dt><dd>A4 側棒式、A5 抗旋轉推、B2 單腳髖鉸鏈、B3 單腳蹲、C3 側向彈力帶行走、C4 分腿蹲、C5 側向跨步</dd><dt>組數次數</dt><dd>2–3 組，每邊 8–12 次</dd><dt>休息</dt><dd>每組之間約 60 秒</dd><dt>教練口令</dt><dd>「膝蓋對準腳尖」「身體不被拉轉」</dd>
+      <dt class="step" data-s="1">進階條件</dt><dd class="step up" data-s="1">單腳動作左右都穩、膝蓋不往內倒；彈力帶動作身體不被拉轉</dd></dl>
+    <div class="figs" id="figs1"><div><svg viewBox="0 0 700 420" data-k="A5"></svg>A5 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="B3"></svg>B3 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="C4"></svg>C4 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="C3"></svg>C3 <span class="nm"></span></div></div>
+  </div>
+</section>
+
+<section class="slide" data-steps="1">
+  <div class="tag">P10｜階段③</div>
+  <h2>階段③　旋轉協調</h2>
+  <div class="phs">
+    <dl><dt>目標</dt><dd>學會「骨盆先轉、軀幹再轉」，而且停得住</dd><dt>動作</dt><dd>D2 水袋左右旋轉控制、D3 站姿軀幹旋轉、D4 半跪姿抗旋轉、D1 水袋上下轉（慢速）、B4 單腳落地穩定</dd><dt>組數次數</dt><dd>2–3 組，每邊 6–8 次</dd><dt>休息</dt><dd>每組之間 60–90 秒</dd><dt>教練口令</dt><dd>「先轉屁股」「停住，等水不晃」</dd>
+      <dt class="step" data-s="1">進階條件</dt><dd class="step up" data-s="1">水袋轉完水能很快停住；旋轉時頭和身體不晃，能停在指定位置</dd></dl>
+    <div class="figs" id="figs2"><div><svg viewBox="0 0 700 420" data-k="D2"></svg>D2 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="D3"></svg>D3 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="D1"></svg>D1 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="B4"></svg>B4 <span class="nm"></span></div></div>
+  </div>
+</section>
+
+<section class="slide" data-steps="1">
+  <div class="tag">P10｜階段④</div>
+  <h2>階段④　動作整合</h2>
+  <div class="phs">
+    <dl><dt>目標</dt><dd>把穩定、旋轉、落地連起來，接近投球的動作</dd><dt>動作</dt><dd>D5 醫療球旋轉拋、E1 側向跳躍、E2 側向跳躍落地控制、E3 單腳落地平衡、E4 前後方向移動控制</dd><dt>組數次數</dt><dd>2–3 組，每邊 5–6 次（爆發動作次數要少）</dd><dt>休息</dt><dd>每組之間約 90 秒，休息要足夠</dd><dt>教練口令</dt><dd>「推得出去、停得下來」「動作做對再加速」</dd>
+      <dt class="step" data-s="1">進階條件</dt><dd class="step up" data-s="1">落地都能停住 2–3 秒、左右差異變小；此階段持續做，並維持前三階段的動作</dd></dl>
+    <div class="figs" id="figs3"><div><svg viewBox="0 0 700 420" data-k="D5"></svg>D5 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="E1"></svg>E1 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="E2"></svg>E2 <span class="nm"></span></div><div><svg viewBox="0 0 700 420" data-k="E4"></svg>E4 <span class="nm"></span></div></div>
+  </div>
+</section>
+
+<!-- 7 依狀況調整 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P10｜依投球量調整</div>
+  <h2>依投球量和程度調整</h2>
+  <table class="tb">
+    <tr><th style="width:250px">什麼日子</th><th>BC 訓練怎麼做</th></tr>
+    <tr class="step" data-s="1"><td>投球日</td><td>只做暖身用的輕量動作（A 組 1–2 個、S3、S4、S6 各 1 組）。<b>不做</b>跳躍、醫療球、重的訓練。</td></tr>
+    <tr class="step" data-s="2"><td>投很多球後隔天</td><td>以恢復為主：輕鬆的 A、B、C 組和伸展，肩膀只做很輕的 S1、S2。<b>不做</b>旋轉爆發和跳躍。</td></tr>
+    <tr class="step" data-s="3"><td>非投球日</td><td>做完整的 45 分鐘 BC 課表（下一頁），依選手所在的階段選動作。</td></tr>
+  </table>
+  <div class="cards step" data-s="3" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+    <div class="card"><div class="tn">剛入門</div><p>次數用範圍的<b>下限</b>，先求動作對。</p></div>
+    <div class="card"><div class="tn">有基礎</div><p>也先做 1–2 週階段①，確認動作，再依進階條件往上。</p></div>
+  </div>
+</section>
+
+<!-- 8 45 分鐘 -->
+<section class="slide" data-steps="7">
+  <div class="tag">P10｜45 分鐘課表</div>
+  <h2>非投球日：45 分鐘 BC 課表（按 → 一段一段看）</h2>
+  <div class="tline" id="tline"><div style="flex:8;background:#5A6272"><span><b>8</b> 分<br>暖身</span></div><div style="flex:8;background:#1D4472"><span><b>8</b> 分<br>核心穩定</span></div><div style="flex:7;background:#2D5D99"><span><b>7</b> 分<br>單腳穩定</span></div><div style="flex:8;background:#3C8CDC"><span><b>8</b> 分<br>髖部下肢</span></div><div style="flex:7;background:#F07F1D"><span><b>7</b> 分<br>旋轉／落地</span></div><div style="flex:5;background:#A9530A"><span><b>5</b> 分<br>肩膀保護</span></div><div style="flex:2;background:#178A3E"><span><b>2</b> 分<br>收操</span></div></div>
+  <div id="tDet"></div>
+  <div class="note" style="font-size:22px">各段時間是建議，請依人數、場地調整；組數次數看選手所在的階段。</div>
+</section>
+
+<!-- 9 比較表 -->
+<section class="slide" data-steps="4">
+  <div class="tag">P10｜兩種想法比較</div>
+  <h2>「只練某一條肌肉」和「整體連動訓練」有什麼不同？</h2>
+  <table class="tb">
+    <tr><th style="width:190px"></th><th>只練某一條肌肉</th><th>本教材的整體連動訓練</th></tr>
+    <tr class="step" data-s="1"><td>想法</td><td>手臂有力，球就快</td><td>全身連起來，力量才傳得到手</td></tr>
+    <tr class="step" data-s="2"><td>練法</td><td>固定一個關節，反覆練一個動作</td><td>穩定、單腳、旋轉、落地一起練</td></tr>
+    <tr class="step" data-s="3"><td>重點</td><td>重量和次數</td><td>動作品質和控制，再慢慢加量</td></tr>
+    <tr class="step" data-s="4"><td>對投球</td><td>局部變強，但不一定用得上</td><td>動作更協調、更穩；不保證球速一定變快</td></tr>
+  </table>
+  <div class="key navy step" data-s="4" style="margin-top:18px;font-size:26px">兩者不是互相排斥。國中階段先把「動作學好、全身連起來」，是比較安全的順序。</div>
+</section>
+
+<!-- 10 八項檢測 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P10｜八項能力檢測</div>
+  <h2>八項能力檢測</h2>
+  <div class="tests"><div class="card"><div class="tn">① 單腳站立（閉眼）</div><p>雙手叉腰、閉眼單腳站，最多記到 30 秒</p><div class="rec">記錄：左／右 秒數</div></div><div class="card"><div class="tn">② 單腳蹲</div><p>單腳蹲到椅子 5 次，看膝蓋和骨盆</p><div class="rec">記錄：左／右 ✓ △ ✗</div></div><div class="card"><div class="tn">③ 棒式</div><p>姿勢正確能維持多久；姿勢一跑掉就停</p><div class="rec">記錄：秒數</div></div><div class="card"><div class="tn">④ 側棒式</div><p>骨盆不掉能維持多久</p><div class="rec">記錄：左／右 秒數</div></div><div class="card"><div class="tn">⑤ 鳥狗式</div><p>每邊 5 次，背是否保持平、骨盆不轉</p><div class="rec">記錄：左／右 ✓ △ ✗</div></div><div class="card"><div class="tn">⑥ 坐姿胸椎旋轉</div><p>跨坐椅子、棍子放肩上，往左右轉</p><div class="rec">記錄：左／右 比較（拍照）</div></div><div class="card"><div class="tn">⑦ 側向跳躍落地</div><p>每邊 3 次，能否單腳停住 2 秒</p><div class="rec">記錄：左／右 ✓ △ ✗</div></div><div class="card"><div class="tn">⑧ 肩膀旋轉活動度</div><p>仰躺，由教練或防護員觀察內、外旋</p><div class="rec">記錄：左右差異（文字描述）</div></div></div>
+  <div class="note" style="margin-top:12px;font-size:21px">✓ 動作穩定正確　△ 有一點晃或偏　✗ 明顯晃動、膝蓋內倒或姿勢跑掉</div>
+</section>
+
+<!-- 11 怎麼看結果 -->
+<section class="slide" data-steps="4">
+  <div class="tag">P10｜怎麼看結果</div>
+  <h2>檢測結果怎麼看？</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card step" data-s="1"><div class="tn">和「自己」比</div><p>沒有及格分數。每 4–6 週測一次，看自己有沒有進步。</p></div>
+    <div class="card step" data-s="2"><div class="tn">看「左右差異」</div><p>左右差很多的項目，就是接下來要多練的地方。</p></div>
+    <div class="card step" data-s="3"><div class="tn">檢測不是診斷</div><p>這是看動作能力，不能判斷有沒有受傷。</p></div>
+    <div class="card step" data-s="4" style="border-color:var(--bad)"><div class="tn bad">測的時候會痛</div><p>馬上停止，告訴教練和家長，請專業醫療人員評估。</p></div>
+  </div>
+  <div class="key step" data-s="4" style="margin-top:20px;font-size:28px">🖨 紀錄表可以列印：投手課程選單 →「📋 檢測與球數紀錄表」</div>
+</section>
+
+<!-- 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P10｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 什麼時候可以從階段①進到階段②？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>練滿 3 週就可以</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>動作品質達到進階條件時</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>覺得太簡單、想換新動作時</div>
+    </div>
+    <div class="why">💡 週數只是參考。動作做對、做穩，才往上加難度；做不穩就繼續練，不丟臉。</div></div>
+  <div class="q"><div class="qt">② 昨天比賽投了很多球，今天的 BC 訓練應該？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>做側向跳躍和醫療球旋轉拋，把狀態練回來</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>以恢復為主，輕鬆的穩定動作和伸展</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>做完整 45 分鐘課表，加倍組數</div>
+    </div>
+    <div class="why">💡 疲勞時不做高速旋轉和跳躍。投很多球後，身體需要的是恢復。</div></div>
+</section>
+
+<!-- 結尾 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P10｜本課重點</div>
+  <h2>本課重點</h2>
+  <div class="ends">
+    <div class="bx coach"><h3>🧢 教練提醒</h3><ul><li>升級看動作品質，不看週數。</li><li>依投球量調整：投很多球後只做恢復。</li><li>檢測每 4–6 週一次，和自己比、看左右差異。</li></ul></div>
+    <div class="bx player"><h3>⚾ 選手記住這件事</h3><ul><li>一階一階往上，不要跳級。</li><li>把自己的檢測紀錄留好，看見自己的進步。</li><li>測的時候會痛，就停下來說出來。</li></ul></div>
+  </div>
+  <div class="key" style="margin-top:28px">動作品質 100% 優先於速度。</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pcourse.js"></script>
+<script src="lib/exfig.js"></script>
+<script src="lib/exdata.js"></script>
+<script>
+const TL=[["暖身",8,"#5A6272","慢跑、動態伸展（腿擺、弓箭步走、手臂畫圈）"],["核心穩定",8,"#1D4472","A 組選 3 個（例：A1、A3、A5）"],["單腳穩定",7,"#2D5D99","B 組選 2–3 個（例：B1、B3）"],["髖部下肢",8,"#3C8CDC","C 組選 2–3 個（例：C1、C4、C3）"],["旋轉／落地",7,"#F07F1D","依階段選 D 或 E 組 2 個（例：D2、E2）"],["肩膀保護",5,"#A9530A","S1、S2、S3 各 1–2 組（輕彈力帶）"],["收操",2,"#178A3E","慢走、伸展、喝水，記錄今天的狀況"]];
+document.querySelectorAll(".figs div").forEach(d=>{const v=d.querySelector("svg");d.lastChild.textContent=EXDATA[v.dataset.k].name});
+function selTL(s){document.querySelectorAll("#tline div").forEach((d,i)=>d.classList.toggle("on",s===0||i===s-1));
+  $("#tDet").innerHTML=s?`<b style="color:${TL[s-1][2]}">${TL[s-1][0]}（${TL[s-1][1]} 分）</b>：${TL[s-1][3]}`:"暖身 → 核心 → 單腳 → 髖部 → 旋轉／落地 → 肩膀 → 收操，共 45 分鐘。<br><b>如果選手已經很累，旋轉／落地這段改做穩定動作。</b>"}
+const ALL=[...document.querySelectorAll(".slide")];
+const I=id=>ALL.indexOf($(id).closest(".slide"));
+const QI=ALL.findIndex(x=>x.querySelector(".qgroup"));
+Deck.onEnter={0:()=>exPlay($("#tFig"),EXDATA.C4)};
+[0,1,2,3].forEach(k=>{Deck.onEnter[I("#figs"+k)]=()=>document.querySelectorAll("#figs"+k+" svg").forEach(v=>exPlay(v,EXDATA[v.dataset.k]))});
+Deck.onStep={[I("#tline")]:selTL,[QI]:Deck.quiz(QI)};
+Deck.start();
+</script>
+</body>
+</html>

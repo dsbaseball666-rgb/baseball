@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="棒球打擊">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="lib/mobile.js"></script>
+<title>P11 訓練安全｜投手課程</title>
+<link rel="stylesheet" href="lib/deck.css">
+<link rel="stylesheet" href="lib/pcourse.css">
+<style>
+.r7{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.r7 .card{padding:20px 20px;min-height:290px}
+.r7 .card .e{font-size:64px;line-height:1}
+.r7 .card .tn{font-size:36px;margin:10px 0}
+.r7 .card p{font-size:27px;line-height:1.45;margin:0}
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;min-height:0}
+.ps .big{font-size:130px;font-weight:900;color:var(--navy);line-height:1}
+.ps input[type=range]{width:100%;height:40px}
+.rest{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;font-size:22px;text-align:center;margin-top:16px}
+.rest div{padding:12px 4px;border-radius:12px;border:3px solid var(--line);background:#fff}
+.rest div.on{border-color:var(--orange);background:var(--orange2);font-weight:800}
+.rest b{display:block;font-size:34px}
+.ps .card{align-self:start}
+.ps ul{font-size:33px;line-height:1.7;padding-left:30px;margin:0}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.wk .d{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.wk .d .dn{font-size:28px;font-weight:900;color:var(--navy)}
+.wk .d input{width:100%;font:inherit;font-size:34px;font-weight:900;text-align:center;border:2px solid var(--line);border-radius:10px;padding:4px 0}
+.wk .d .st{margin-top:8px;font-size:20px;line-height:1.35;min-height:84px;font-weight:800}
+.wk .d.ok{border-color:#178A3E}.wk .d.ok .st{color:#178A3E}
+.wk .d.bad{border-color:var(--bad);background:#FDECEE}.wk .d.bad .st{color:var(--bad)}
+.wk .d.rest0 .st{color:var(--muted)}
+.wbtn{display:flex;gap:12px;margin:16px 0}
+.sore{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.sore .card{font-size:27px;line-height:1.5}
+.sore ul{padding-left:30px;margin:6px 0 0}
+.flow{display:flex;gap:10px;align-items:stretch}
+.flow .card{flex:1;text-align:center;padding:20px 10px}
+.flow .card .e{font-size:64px}
+.flow .card .tn{font-size:30px}
+.flow .card p{font-size:25px;margin:6px 0 0;line-height:1.4}
+.flab{font-size:28px;font-weight:900;color:var(--navy2);margin:4px 0 8px}
+.flow .ar{align-self:center;font-size:36px;color:var(--orange);font-weight:900}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 標題 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P11</div>
+  <div class="row" style="flex:1;gap:30px">
+    <div class="ptitle" style="flex:0 0 760px">
+      <div class="unit">UNIT P11</div>
+      <div class="big" style="font-size:110px">訓練安全</div>
+      <p class="lead">能一直投下去，才是好投手</p>
+    </div>
+    <svg id="tFig" viewBox="0 0 700 420" style="flex:1;height:480px"></svg>
+  </div>
+</section>
+
+<!-- 2 七條守則 -->
+<section class="slide" data-steps="7">
+  <div class="tag">P11｜七條守則</div>
+  <h2>投手的七條安全守則</h2>
+  <div class="r7"><div class="card step" data-s="1"><div class="e">😴</div><div class="tn">休息</div><p>投球後要有休息日，身體在休息時恢復</p></div><div class="card step" data-s="2"><div class="e">🚫</div><div class="tn">不每天全力投</div><p>全力投球要隔天數；練習也要控制量</p></div><div class="card step" data-s="3" style="border-color:var(--bad)"><div class="e">🛑</div><div class="tn bad">痛就停</div><p>停下來，告訴教練和家長，不要忍</p></div><div class="card step" data-s="4"><div class="e">🦵</div><div class="tn">練腿和核心</div><p>下肢和核心強，手臂負擔小（P2、P3）</p></div><div class="card step" data-s="5"><div class="e">🔥</div><div class="tn">先暖身</div><p>沒暖身不投球、不做爆發動作</p></div><div class="card step" data-s="6"><div class="e">📝</div><div class="tn">記錄球數</div><p>每天投幾球都寫下來，算休息天數</p></div><div class="card step" data-s="7"><div class="e">🍚</div><div class="tn">睡飽吃好</div><p>13–18 歲建議每晚睡 8–10 小時</p></div>
+    <div class="card step" data-s="7" style="background:var(--navy);border-color:var(--navy);color:#fff;display:grid;place-items:center;text-align:center"><div style="font-size:32px;font-weight:900;line-height:1.4">保護手臂<br>是每天的事</div></div>
+  </div>
+</section>
+
+<!-- 3 Pitch Smart -->
+<section class="slide" data-steps="0">
+  <div class="tag">P11｜球數與休息</div>
+  <h2>投幾球，要休息幾天？（13–14 歲）</h2>
+  <div class="ps">
+    <div class="card">
+      <div style="font-size:28px;font-weight:800;color:var(--navy2)">拉拉看：今天投了</div>
+      <div><span class="big" id="pn">40</span><span style="font-size:44px;font-weight:900"> 球</span></div>
+      <input type="range" id="psl" min="1" max="95" value="40">
+      <div class="rest" id="prest">
+        <div><b>0 天</b>1–20 球</div><div><b>1 天</b>21–35 球</div><div><b>2 天</b>36–50 球</div><div><b>3 天</b>51–65 球</div><div><b>4 天</b>66–95 球</div>
+      </div>
+      <div id="pmsg" style="margin-top:16px;font-size:30px;font-weight:900;color:#A9530A"></div>
+    </div>
+    <div>
+      <div class="tn" style="font-size:32px;color:var(--navy)">其他規則</div>
+      <ul>
+        <li>一天最多 <b>95 球</b></li>
+        <li><b>不可以連續三天</b>上場投球（不管球數多少）</li>
+        <li>同一天<b>不投兩場</b>比賽</li>
+        <li>不投球的時候，<b>避免當捕手</b></li>
+        <li>不要同時參加好幾個球隊</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">資料來源：MLB／USA Baseball Pitch Smart 13–14 歲投球建議（mlb.com/pitch-smart）</div>
+</section>
+
+<!-- 4 一週紀錄 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P11｜一週投球紀錄</div>
+  <h2>試試看：這一週的投球安全嗎？</h2>
+  <div class="wbtn"><button class="btn" id="wEx">範例一週</button><button class="btn" id="wClr">全部清空</button><span style="font-size:24px;color:var(--muted);align-self:center">在格子裡輸入每天的球數（沒投就填 0）</span></div>
+  <div class="wk" id="wk"></div>
+  <div id="wSum" class="key navy" style="margin-top:18px;font-size:28px"></div>
+  <div class="src">依 Pitch Smart 13–14 歲建議計算；只看比賽投球數，練習量請教練另外控制。</div>
+</section>
+
+<!-- 5 一年 -->
+<section class="slide" data-steps="3">
+  <div class="tag">P11｜一整年</div>
+  <h2>一整年怎麼安排？</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr);gap:22px">
+    <div class="card step" data-s="1"><div class="tn">一年至少 4 個月不投球</div><p>其中 2–3 個月要<b>連續</b>休息，讓手臂完整恢復。</p></div>
+    <div class="card step" data-s="2"><div class="tn">12 個月內不超過 100 局</div><p>把比賽投的局數加起來記錄。</p></div>
+    <div class="card step" data-s="3"><div class="tn">也去玩其他運動</div><p>跑、跳、游泳、球類……全身都動，不只練投球。</p></div>
+  </div>
+  <div class="key step" data-s="3" style="margin-top:22px;font-size:28px">變化球：先把<b>直球和變速球</b>投穩定，再開始學。</div>
+  <div class="src">資料來源：MLB／USA Baseball Pitch Smart 13–14 歲投球建議</div>
+</section>
+
+<!-- 6 疲勞 -->
+<section class="slide" data-steps="5">
+  <div class="tag">P11｜疲勞的徵兆</div>
+  <h2>可能已經累了：這些情形要告訴教練</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr);gap:20px">
+    <div class="card step" data-s="1"><div class="tn">🎯 控球變差</div><p>突然常常投不進好球帶</p></div>
+    <div class="card step" data-s="2"><div class="tn">📉 球速明顯變慢</div><p>同樣用力，球卻沒有力</p></div>
+    <div class="card step" data-s="3"><div class="tn">🔀 動作變形</div><p>手肘掉下來、身體太早打開</p></div>
+    <div class="card step" data-s="4"><div class="tn">🪨 手臂很沉重</div><p>舉手、甩手都覺得重</p></div>
+    <div class="card step" data-s="5"><div class="tn">⏳ 需要休息更久</div><p>兩球之間要喘很久</p></div>
+    <div class="card step" data-s="5" style="background:var(--navy);color:#fff;border-color:var(--navy)"><div class="tn" style="color:#fff">→ 換下來休息</div><p>疲勞時繼續投，受傷風險會增加</p></div>
+  </div>
+  <div class="src">參考：Pitch Smart「Monitor for other signs of fatigue」；Fleisig 等 2011（PubMed 21098816）</div>
+</section>
+
+<!-- 7 痠和痛 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P11｜痠和痛</div>
+  <h2>「痠」和「痛」不一樣</h2>
+  <div class="sore">
+    <div class="card step" data-s="1" style="border-color:#178A3E"><div class="tn" style="color:#178A3E">肌肉痠（通常是正常的）</div><ul><li>訓練後 1–2 天出現</li><li>整塊肌肉痠痠的</li><li>活動一下、休息後慢慢變好</li></ul></div>
+    <div class="card step" data-s="2" style="border-color:var(--bad);background:#FDECEE"><div class="tn bad">要停下來的痛</div><ul><li>刺痛、尖銳的痛，或在關節裡面</li><li>手肘內側、肩膀前面或後面痛</li><li>手指發麻、使不上力</li><li>越投越痛，或休息也不會好</li></ul></div>
+  </div>
+  <div class="key step" data-s="2" style="margin-top:20px;font-size:29px">🛑 停止投球和訓練 → 告訴教練和家長 → 請專業醫療人員評估。<b>不要忍著投。</b></div>
+</section>
+
+<!-- 8 暖身收操 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P11｜暖身與收操</div>
+  <h2>投球前暖身、投完收操</h2>
+  <div class="flab">投球前</div>
+  <div class="flow">
+    <div class="card"><div class="e">🏃</div><div class="tn">慢跑</div><p>身體變熱、微微流汗</p></div><div class="ar">→</div>
+    <div class="card"><div class="e">🦵</div><div class="tn">動態伸展</div><p>腿擺、弓箭步走、轉身</p></div><div class="ar">→</div>
+    <div class="card"><div class="e">🧷</div><div class="tn">肩膀喚醒</div><p>S3、S4、S6 各 1 組</p></div><div class="ar">→</div>
+    <div class="card"><div class="e">⚾</div><div class="tn">短距離傳球</div><p>由近到遠、由輕到重</p></div><div class="ar">→</div>
+    <div class="card"><div class="e">🎯</div><div class="tn">投球</div><p>記錄球數</p></div>
+  </div>
+  <div class="flab" style="margin-top:24px;color:#178A3E">投完之後</div>
+  <div class="flow">
+    <div class="card" style="border-color:#178A3E"><div class="e">🚶</div><div class="tn">投完：慢走、輕鬆活動</div><p>讓身體慢慢緩下來</p></div><div class="ar">→</div>
+    <div class="card" style="border-color:#178A3E"><div class="e">🧘</div><div class="tn">伸展</div><p>腿、髖、軀幹、肩膀，慢慢做</p></div><div class="ar">→</div>
+    <div class="card" style="border-color:#178A3E"><div class="e">💧</div><div class="tn">補水、記錄</div><p>寫下球數和身體感覺</p></div>
+  </div>
+</section>
+
+<!-- 9 睡眠營養 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P11｜睡眠與營養</div>
+  <h2>恢復靠睡覺和吃飯</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr;gap:24px">
+    <div class="card step" data-s="1"><div class="tn">😴 睡眠</div><p style="font-size:28px">13–18 歲建議<b>每晚睡 8–10 小時</b>。<br>身體在睡覺時修復肌肉；睡不夠，反應和專注也會變差。比賽前一晚少滑手機。</p></div>
+    <div class="card step" data-s="2"><div class="tn">🍚 營養</div><p style="font-size:28px">三餐正常吃，有<b>主食、蛋白質（蛋、豆、魚、肉、奶）、蔬菜水果</b>。<br>運動時記得喝水。營養補充品請先和家長、醫師討論。</p></div>
+  </div>
+  <div class="src">參考：美國睡眠醫學會兒童青少年睡眠建議，Paruthi 等 2016（PubMed 27250809）</div>
+</section>
+
+<!-- 小測驗 -->
+<section class="slide" data-steps="2">
+  <div class="tag">P11｜小測驗</div>
+  <h2>小測驗</h2>
+  <div class="q"><div class="qt">① 13–14 歲投手今天投了 55 球，依建議要休息幾天才能再投？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>1 天</div>
+      <div class="opt" data-ok="1"><span class="L">B</span>3 天</div>
+      <div class="opt" data-ok="0"><span class="L">C</span>不用休息</div>
+    </div>
+    <div class="why">💡 51–65 球要休息 3 天。所以每天都要記錄球數，才算得出休息天數。</div></div>
+  <div class="q"><div class="qt">② 投球時手肘內側突然刺痛，應該怎麼做？</div>
+    <div class="opts qgroup">
+      <div class="opt" data-ok="0"><span class="L">A</span>忍一下，把這局投完</div>
+      <div class="opt" data-ok="0"><span class="L">B</span>自己冰敷，不用跟別人說</div>
+      <div class="opt" data-ok="1"><span class="L">C</span>停止投球，告訴教練和家長，請專業醫療人員評估</div>
+    </div>
+    <div class="why">💡 刺痛是身體在警告你。說出來不是軟弱，是保護自己還能投很多年。</div></div>
+</section>
+
+<!-- 結尾 -->
+<section class="slide" data-steps="0">
+  <div class="tag">P11｜本課重點</div>
+  <h2>本課重點</h2>
+  <div class="ends">
+    <div class="bx coach"><h3>🧢 教練提醒</h3><ul><li>每位投手都記錄比賽球數，照休息天數安排。</li><li>注意疲勞徵兆，寧可早一點換下來。</li><li>選手說會痛，立刻停止，並通知家長。</li></ul></div>
+    <div class="bx player"><h3>⚾ 選手記住這件事</h3><ul><li>痛就停，說出來。</li><li>記球數、照休息天數。</li><li>暖身、睡飽、吃好，是訓練的一部分。</li></ul></div>
+  </div>
+  <div class="src">資料來源：Pitch Smart（mlb.com/pitch-smart）；PubMed 21098816、27250809</div>
+</section>
+
+<div id="help">← → 換頁　F 全螢幕</div>
+<div id="nav"><button id="homeBtn">選單</button><button id="prevBtn">◀</button><span id="page"></span><button id="nextBtn">▶</button></div>
+</div>
+
+<script src="lib/deck.js"></script>
+<script src="lib/pcourse.js"></script>
+<script src="lib/exfig.js"></script>
+<script src="lib/exdata.js"></script>
+<script>
+const restOf=n=>n<=0?-1:n<=20?0:n<=35?1:n<=50?2:n<=65?3:4;
+function upd(){const n=+$("#psl").value,i=restOf(n);$("#pn").textContent=n;
+  document.querySelectorAll("#prest div").forEach((d,j)=>d.classList.toggle("on",j===i));
+  $("#pmsg").textContent=i===0?"今天投的少，明天可以再投（但不能連續三天）":"至少要休息 "+i+" 天，再上場投球"}
+$("#psl").oninput=upd;
+const DAYS=["一","二","三","四","五","六","日"],EXW=[50,0,25,15,10,0,0];
+$("#wk").innerHTML=DAYS.map((d,k)=>`<div class="d"><div class="dn">星期${d}</div><input type="number" min="0" max="150" value="0"><div class="st"></div></div>`).join("");
+const ins=[...document.querySelectorAll("#wk input")];
+ins.forEach(x=>x.oninput=check);
+function check(){const v=ins.map(x=>Math.max(0,+x.value||0)),cells=[...document.querySelectorAll("#wk .d")];let bad=0;
+  const msg=v.map(()=>[]);
+  v.forEach((n,k)=>{if(!n)return;if(n>95)msg[k].push("超過 95 球");
+    const r=restOf(Math.min(n,95));for(let t=1;t<=r&&k+t<7;t++)if(v[k+t])msg[k+t].push("還在休息期（星期"+DAYS[k]+"投 "+n+" 球，要休 "+r+" 天）");
+    if(k>=2&&v[k-1]&&v[k-2])msg[k].push("連續第三天投球")});
+  cells.forEach((c,k)=>{c.className="d";const st=c.querySelector(".st");
+    if(msg[k].length){c.classList.add("bad");st.innerHTML="⚠ "+msg[k].join("<br>⚠ ");bad++}
+    else if(v[k]){c.classList.add("ok");const r=restOf(v[k]);st.textContent="✓ 之後休 "+r+" 天"}
+    else{c.classList.add("rest0");st.textContent="休息"}});
+  $("#wSum").innerHTML=bad?"⚠ 有 "+bad+" 天不符合建議，紅色格子要調整。":"✓ 這一週的投球安排符合建議。";}
+$("#wEx").onclick=()=>{ins.forEach((x,k)=>x.value=EXW[k]);check()};
+$("#wClr").onclick=()=>{ins.forEach(x=>x.value=0);check()};
+const ALL=[...document.querySelectorAll(".slide")];
+const I=id=>ALL.indexOf($(id).closest(".slide"));
+const QI=ALL.findIndex(x=>x.querySelector(".qgroup"));
+Deck.onEnter={0:()=>exPlay($("#tFig"),EXDATA.S3),[I("#psl")]:upd,[I("#wk")]:()=>{ins.forEach((x,k)=>x.value=EXW[k]);check()}};
+Deck.onStep={[QI]:Deck.quiz(QI)};
+Deck.start();
+</script>
+</body>
+</html>
