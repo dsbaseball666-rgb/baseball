@@ -55,7 +55,7 @@
     <div class="panel" style="padding:6px"><svg id="brake" viewBox="0 0 700 420" style="width:760px;height:456px"></svg></div>
     <div class="side" style="flex:1">
       <div class="row"><button class="btn" id="bOk">✓ 前腳撐住</button><button class="btn" id="bSoft">✗ 前腳軟掉</button></div>
-      <div class="row" style="gap:20px">球速 <div class="speed" id="spd3">－<small> km/h</small></div></div>
+      <div class="row" style="gap:20px">球速 <div class="speed" id="spd3">－<small> 公里／時</small></div></div>
       <div id="txt3" style="min-height:130px"></div>
       <div class="key step" data-s="2" style="font-size:30px">前腳撐住 → 下半身<b>停下來</b><br>上半身因為<b>慣性</b>繼續往前 → 甩得更快！</div>
     </div>
@@ -91,7 +91,7 @@
     </div>
   </div>
   <div class="row" style="gap:30px;margin-top:14px">
-    <div class="row" style="gap:16px;font-size:30px;font-weight:700">球速 <div class="speed" id="spd5">－<small> km/h</small></div></div>
+    <div class="row" style="gap:16px;font-size:30px;font-weight:700">球速 <div class="speed" id="spd5">－<small> 公里／時</small></div></div>
     <div id="txt5" style="font-size:28px;line-height:1.45;white-space:normal"></div>
   </div>
 </section>
@@ -138,9 +138,9 @@
   </div>
   <div class="row" style="gap:40px;margin-top:14px;font-size:30px">
     <div>球飛 <b id="t8"></b> 秒</div>
-    <div>打者覺得像 <b id="v8" class="bad"></b> km/h 的球</div>
+    <div>打者覺得像時速 <b id="v8" class="bad"></b> 公里的球</div>
   </div>
-  <div class="key" style="margin-top:16px;font-size:30px">同樣 100 km/h：跨步大一點、手在身體前面出手 → 打者反應時間更少（還記得「光」那一課：球只飛 0.5～0.7 秒）</div>
+  <div class="key" style="margin-top:16px;font-size:30px">同樣時速 100 公里：跨步大一點、手在身體前面出手 → 打者反應時間更少（還記得「光」那一課：球只飛 0.5～0.7 秒）</div>
 </section>
 
 <!-- 9 常見錯誤 -->
@@ -181,8 +181,8 @@
   <h2>球速快一點，威力大很多？</h2>
   <p class="lead">國三上「<b>功與能</b>」會學到「<b>動能</b>」：動的東西帶著的能量。</p>
   <div class="bars">
-    <div class="bar step" data-s="1"><span class="lab">球速 50 km/h</span><div class="b" style="width:120px;background:var(--bat)"></div><span>動能 ×1</span></div>
-    <div class="bar step" data-s="2"><span class="lab">球速 100 km/h</span><div class="b" style="width:480px;background:var(--ball)"></div><span>動能 ×4</span></div>
+    <div class="bar step" data-s="1"><span class="lab">時速 50 公里</span><div class="b" style="width:120px;background:var(--bat)"></div><span>動能 ×1</span></div>
+    <div class="bar step" data-s="2"><span class="lab">時速 100 公里</span><div class="b" style="width:480px;background:var(--ball)"></div><span>動能 ×4</span></div>
   </div>
   <div class="key step" data-s="3">速度變 <b>2</b> 倍，動能變 <b>4</b> 倍！<br><span style="font-size:28px;font-weight:400">還會學到「槓桿、力矩」：手臂怎麼像槓桿一樣把力量放大</span></div>
 </section>
@@ -209,7 +209,7 @@ const brake=$('#brake');let raf3;
 function play3(ok){
   cancelAnimationFrame(raf3);
   ['#bOk','#bSoft'].forEach((b,i)=>$(b).classList.toggle('sel',i===(ok?0:1)));
-  $('#spd3').innerHTML='－<small> km/h</small>';$('#txt3').innerHTML='';
+  $('#spd3').innerHTML='－<small> 公里／時</small>';$('#txt3').innerHTML='';
   let t0=null;const D=1500;
   const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/D),u=2+pease(k)*3;let p=pAt(u);
     let extra='';
@@ -229,7 +229,7 @@ function fly3(ok,p){
   const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/(ok?500:700));
     brake.innerHTML=base+`<circle cx="${p.hand[0]+k*(700-p.hand[0])}" cy="${p.hand[1]+k*(ok?40:90)}" r="9" fill="#fff" stroke="#D0263A" stroke-width="2.5"/>`;
     if(k<1)raf3=requestAnimationFrame(f);
-    else{$('#spd3').innerHTML=`<span class="${ok?'ok':'bad'}">${v}</span><small> km/h</small>`;
+    else{$('#spd3').innerHTML=`<span class="${ok?'ok':'bad'}">${v}</span><small> 公里／時</small>`;
       $('#txt3').innerHTML=ok?'<b class="ok">✓ 前腳撐住</b><br>下半身停住，上半身和手臂「甩」出去，球最快。':'<b class="bad">✗ 前腳軟掉</b><br>身體一直往前滑，沒有「煞車」，上半身甩不出去，球速變慢、也投不準。'}};
   raf3=requestAnimationFrame(f);
 }
@@ -248,7 +248,7 @@ function axes5(){return `<line x1="60" y1="270" x2="810" y2="270" stroke="#999" 
   <text x="805" y="295" font-size="20" fill="#5A6272" text-anchor="end">時間 →</text><text x="70" y="28" font-size="20" fill="#5A6272">速度</text>`}
 function play5(m){
   cancelAnimationFrame(raf5);document.querySelectorAll('#chainBtns .btn').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
-  const M=MODE[m];$('#spd5').innerHTML='－<small> km/h</small>';$('#txt5').innerHTML='';
+  const M=MODE[m];$('#spd5').innerHTML='－<small> 公里／時</small>';$('#txt5').innerHTML='';
   const curve=(i,t)=>{const [c,h]=M.peaks[i];return h*Math.exp(-(((t-c)/.09)**2))};
   let t0=null;const D=2000;
   const f=ts=>{if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/D);
@@ -260,7 +260,7 @@ function play5(m){
     // 火柴人：哪一段正在出力就標紅
     const act=SEG.filter((s,i)=>curve(i,k)>.5*M.peaks[i][1]&&M.peaks[i][1]>8).map(s=>s[2]);
     cF.innerHTML=moundSVG({plate:false})+pitcherSVG(pAt(2+pease(Math.min(1,k/.85))*2.2),{hl:act,ball:k<.8});
-    if(k<1)raf5=requestAnimationFrame(f);else{$('#spd5').innerHTML=`<span class="${m==='seq'?'ok':'bad'}">${M.ball}</span><small> km/h</small>`;$('#txt5').innerHTML=M.t}};
+    if(k<1)raf5=requestAnimationFrame(f);else{$('#spd5').innerHTML=`<span class="${m==='seq'?'ok':'bad'}">${M.ball}</span><small> 公里／時</small>`;$('#txt5').innerHTML=M.t}};
   raf5=requestAnimationFrame(f);
 }
 document.querySelectorAll('#chainBtns .btn').forEach(b=>b.onclick=()=>play5(b.dataset.m));
@@ -316,8 +316,8 @@ $('#sl8').oninput=draw8;
 
 Deck.onEnter={
   0:()=>requestAnimationFrame(loopTitle),
-  2:()=>{cancelAnimationFrame(raf3);['#bOk','#bSoft'].forEach(b=>$(b).classList.remove('sel'));brake.innerHTML=moundSVG()+pitcherSVG(PPOSE.stride);$('#spd3').innerHTML='－<small> km/h</small>';$('#txt3').innerHTML='點上面的按鈕看看 ↑'},
-  4:()=>{cancelAnimationFrame(raf5);document.querySelectorAll('#chainBtns .btn').forEach(b=>b.classList.remove('sel'));cG.innerHTML=axes5();cF.innerHTML=moundSVG({plate:false})+pitcherSVG(PPOSE.stride);$('#spd5').innerHTML='－<small> km/h</small>';$('#txt5').innerHTML='選一種出力方式，看看球速 ↑'},
+  2:()=>{cancelAnimationFrame(raf3);['#bOk','#bSoft'].forEach(b=>$(b).classList.remove('sel'));brake.innerHTML=moundSVG()+pitcherSVG(PPOSE.stride);$('#spd3').innerHTML='－<small> 公里／時</small>';$('#txt3').innerHTML='點上面的按鈕看看 ↑'},
+  4:()=>{cancelAnimationFrame(raf5);document.querySelectorAll('#chainBtns .btn').forEach(b=>b.classList.remove('sel'));cG.innerHTML=axes5();cF.innerHTML=moundSVG({plate:false})+pitcherSVG(PPOSE.stride);$('#spd5').innerHTML='－<small> 公里／時</small>';$('#txt5').innerHTML='選一種出力方式，看看球速 ↑'},
   5:()=>{$('#ang6').value=18;draw6()},
   7:()=>{$('#sl8').value=150;draw8()},
 };

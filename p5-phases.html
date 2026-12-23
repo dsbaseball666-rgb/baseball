@@ -37,7 +37,7 @@
   <div class="tag">P5</div>
   <div class="row" style="flex:1;gap:30px">
     <div class="ptitle" style="flex:0 0 680px">
-      <div class="unit">UNIT P5</div>
+      <div class="unit">單元 P5</div>
       <div style="font-size:36px;color:var(--muted);font-weight:700">每個階段身體在做什麼</div>
       <div class="big">投球六階段</div>
       <p class="lead">肌肉是接力合作，<br>不是單打獨鬥</p>
@@ -103,7 +103,7 @@
     <div class="bx player"><h3>⚾ 選手記住這件事</h3><ul><li>前腳落地後，屁股先轉、肩膀再轉。</li><li>球出手不是結束，收尾做完才算投完一球。</li></ul></div>
   </div>
   <div class="key navy" style="margin-top:26px;font-size:28px">BC 訓練方向（本教材的教學分類）：①身體穩定 ②單腳支撐 ③核心控制 ④身體旋轉 ⑤力量吸收與減速</div>
-  <div class="src">參考：Fleisig 1995（PubMed 7778711）；DiGiovine 1992（PubMed 22958966）</div>
+  參考的研究文獻，列在投手手冊「參考資料」
 </section>
 
 <div id="help">← → 換頁　F 全螢幕</div>
@@ -115,32 +115,32 @@
 <script src="lib/pcourse.js"></script>
 <script>
 const PH=[
- {zh:'準備期',en:'Wind-up',u0:0,u:1,hl:['legs'],
+ {zh:'準備期',u0:0,u:1,hl:['legs'],
   what:'從開始動作，到抬腿最高點、球和手套分開。',
   mus:'支撐腳的臀中肌、臀大肌、股四頭肌、小腿；核心讓軀幹直立。',
   job:'單腳站立時<b>不晃</b>，重心穩穩留在支撐腳上。',
   err:'抬腿時身體往後倒或往前衝；腳抬太急，重心不穩。',bc:['①身體穩定','②單腳支撐']},
- {zh:'跨步期',en:'Stride',u0:1,u:2,hl:['legs','front'],
+ {zh:'跨步期',u0:1,u:2,hl:['legs','front'],
   what:'球和手套分開，到跨步腳落地。',
   mus:'支撐腳的臀大肌、腿後肌群推送；跨步腳的髂腰肌、內收肌群控制方向；三角肌、棘上肌抬起手臂。',
   job:'把身體往本壘<b>送出去</b>，同時髖部保持關著，不要太早轉開。',
   err:'跨步方向偏；跨步太短；胸口太早朝向本壘（身體太早打開）。',bc:['②單腳支撐','③核心控制']},
- {zh:'引臂期',en:'Arm Cocking',u0:2,u:3,hl:['hip','trunk','arm'],
+ {zh:'引臂期',u0:2,u:3,hl:['hip','trunk','arm'],
   what:'跨步腳落地，到肩膀轉到最後面（最大外旋）。',
   mus:'腹斜肌、臀部帶動骨盆和軀幹旋轉；棘下肌、小圓肌外旋；肩胛下肌穩住肩關節前方；前鋸肌、斜方肌控制肩胛骨。',
   job:'骨盆<b>先</b>轉、胸部稍後再轉，像扭緊毛巾；肩胛和肩袖讓手臂在安全位置「拉滿」。',
   err:'手肘低於肩膀；骨盆和肩膀同時轉；手臂太晚舉起來。',bc:['④身體旋轉','③核心控制']},
- {zh:'加速期',en:'Acceleration',u0:3,u:3.6,hl:['trunk','arm','front'],
+ {zh:'加速期',u0:3,u:3.6,hl:['trunk','arm','front'],
   what:'肩膀最大外旋，到球出手。時間非常短，只有幾百分之一秒。',
   mus:'核心讓軀幹前彎並旋轉；肩胛下肌、胸大肌、背闊肌快速內旋；肱三頭肌伸肘；前腳股四頭肌撐住。',
   job:'把前面累積的速度，<b>接力</b>傳到手臂和手指上。',
   err:'前膝軟掉沒有煞車；只用手臂甩；頭往旁邊甩開。',bc:['④身體旋轉','②單腳支撐']},
- {zh:'減速期',en:'Deceleration',u0:3.6,u:4.45,hl:['arm'],
+ {zh:'減速期',u0:3.6,u:4.45,hl:['arm'],
   what:'球出手後，到手臂往內轉到最後。',
   mus:'棘下肌、小圓肌、後三角肌、下斜方肌、菱形肌一邊被拉長一邊用力；肱二頭肌控制手肘。',
   job:'讓高速的手臂<b>安全地停下來</b>，是肩膀後側最辛苦的時候。',
   err:'手臂突然停住；身體直挺挺沒有前傾，讓手臂自己硬停。',bc:['⑤力量吸收與減速']},
- {zh:'完成期',en:'Follow-through',u0:4.45,u:5,hl:['legs','front','trunk'],
+ {zh:'完成期',u0:4.45,u:5,hl:['legs','front','trunk'],
   what:'手臂減速完成，到身體恢復平衡、準備守備。',
   mus:'前腳股四頭肌、臀大肌吸收衝力；核心和豎脊肌控制身體前傾；後腳跟上。',
   job:'讓<b>全身一起分擔</b>投球的衝力，並馬上準備守備。',
@@ -153,7 +153,7 @@ const tFig=$('#tFig');
 function loopTitle(ts){const T=(ts/700)%7;tFig.innerHTML=moundSVG()+pitcherSVG(T<5?pAt(pease(T/5)*5):PPOSE.finish,{ball:T<4.05});if(Deck.cur===0)requestAnimationFrame(loopTitle)}
 
 /* 2 總覽 */
-$('#strip').innerHTML=PH.map((p,i)=>`<div class="c">${mini(p.u)}${i+1}. ${p.zh}<small>${p.en}</small></div>`).join('');
+$('#strip').innerHTML=PH.map((p,i)=>`<div class="c">${mini(p.u)}${i+1}. ${p.zh}</div>`).join('');
 function sum(s){document.querySelectorAll('#strip .c').forEach((c,i)=>c.classList.toggle('on',i===s-1));
   $('#sumTxt').innerHTML=s?`<b>${s}. ${PH[s-1].zh}</b>：${PH[s-1].what}`:'按 → 一個一個看，下一頁開始每個階段詳細介紹'}
 
@@ -161,7 +161,7 @@ function sum(s){document.querySelectorAll('#strip .c').forEach((c,i)=>c.classLis
 const phSlides=[...document.querySelectorAll('section.phase')];
 phSlides.forEach((sl,i)=>{const p=PH[i];
   sl.innerHTML=`<div class="tag">P5｜第 ${i+1} 階段</div>
-  <h2><span class="pn">${i+1}</span>${p.zh}<small>${p.en}</small></h2>
+  <h2><span class="pn">${i+1}</span>${p.zh}</h2>
   <div class="ph">
     <div class="fig"><svg id="phf${i}" viewBox="0 0 700 420"></svg><div class="note" style="text-align:center">✏️ 紅色＝這個階段主要工作的部位（示意）</div></div>
     <div class="info">

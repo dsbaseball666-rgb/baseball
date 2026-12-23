@@ -118,7 +118,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
 <!-- 4 揮棒線 -->
 <section class="slide" data-steps="3">
   <div class="tag">重力｜揮棒水平線</div>
-  <h2>揮棒線：球棒的路線 vs 球的路線</h2>
+  <h2>揮棒線：球棒的路線和球的路線</h2>
   <div class="legend">
     <span><i style="background:var(--ball)"></i>球的路線</span>
     <span class="step" data-s="2"><i style="background:var(--bat)"></i>球棒的路線</span>
@@ -166,9 +166,9 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
           <img id="pic" alt="">
           <canvas id="cv" width="1000" height="560"></canvas>
         </div>
-        <div id="ph">按右邊「選擇影片／照片」<small>打者正側面、慢動作、5～10 秒，AI 才判斷得準</small></div>
+        <div id="ph">按右邊「選擇影片／照片」<small>打者正側面、慢動作、5～10 秒，電腦才判斷得準</small></div>
         <button class="btn sm" id="zoomBtn" style="position:absolute;top:10px;right:10px;display:none">🔍 全畫面</button>
-        <div id="aiBusy"><div id="aiMsg">AI 分析中…</div><div class="meter" style="width:420px;margin-top:14px"><div id="aiBar" style="width:0"></div></div></div>
+        <div id="aiBusy"><div id="aiMsg">電腦分析中…</div><div class="meter" style="width:420px;margin-top:14px"><div id="aiBar" style="width:0"></div></div></div>
       </div>
       <div class="row" style="margin-top:10px;gap:8px">
         <button class="btn sm" id="vPlay">▶ 播放</button>
@@ -186,7 +186,7 @@ input[type=range]{width:300px;height:40px;accent-color:var(--bat)}
       <button class="btn tool sel" data-tool="ball" style="border-color:#E4572E">━ 畫球的路線</button>
       <button class="btn tool" data-tool="bat" style="border-color:#1F63D6">━ 畫揮棒線</button>
       <button class="btn tool" data-tool="track" style="border-color:#1F63D6">● 逐格點球棒頭</button>
-      <button class="btn" id="autoBtn" style="background:#FFF4D6;border-color:#F2B705">🤖 AI 自動偵測</button>
+      <button class="btn" id="autoBtn" style="background:#FFF4D6;border-color:#F2B705">🤖 電腦自動偵測</button>
       <div class="row" style="gap:10px"><button class="btn sm" id="undo" style="flex:1">↩ 復原</button><button class="btn sm" id="clear" style="flex:1">清除全部</button></div>
       <div id="result"></div>
     </div>
@@ -519,7 +519,7 @@ function analyse(){
   const auto=[...marks].reverse().find(m=>m.k==='auto');
   if(auto&&!batLine){                                // 只有 AI 結果：直接判斷揮棒角度（往上 5～15° 最好）
     const a=auto.angle;
-    h='<b>AI 檢測結果</b><br>';
+    h='<b>電腦檢測結果</b><br>';
     if(a==null){
       h+='<span class="v bad">無法判斷</span><br><span style="font-size:20px">球棒揮太快、在影片裡糊掉了。請用手機「慢動作」模式拍，或改用手動逐格點球棒頭。</span>';
     }else{
@@ -594,7 +594,7 @@ function showSwing(n){                               // 顯示第 n 次揮棒（
 }
 document.getElementById('autoBtn').onclick=async()=>{
   if(mediaType!=='video'){alert('請先選擇一段揮棒影片');return}
-  if(!window.SwingDetect){alert('找不到 AI 模組（lib 資料夾）');return}
+  if(!window.SwingDetect){alert('找不到偵測程式');return}
   const busy=document.getElementById('aiBusy'),msg=document.getElementById('aiMsg'),bar=document.getElementById('aiBar');
   busy.style.display='flex';
   try{
@@ -603,7 +603,7 @@ document.getElementById('autoBtn').onclick=async()=>{
     const a=aiMap([0,0]),b=aiMap([aiRes.W,aiRes.H]);zoomBox={x:a[0],y:a[1],w:b[0]-a[0],h:b[1]-a[1]};
     showSwing(aiRes.best);setZoom(true);
   }catch(e){console.error(e);
-    alert(e.name==='SecurityError'?'請按「選擇影片／照片」重新選這段影片，再按 AI 自動偵測。':'AI 分析失敗：'+e.message)}
+    alert(e.name==='SecurityError'?'請按「選擇影片／照片」重新選這段影片，再按電腦自動偵測。':'電腦分析失敗：'+e.message)}
   finally{busy.style.display='none'}
 };
 

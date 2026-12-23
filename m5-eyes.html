@@ -89,11 +89,11 @@
   <div class="tag">光｜擊球點與看球</div>
   <h2>反應測驗：看到球就按！</h2>
   <div class="row" style="align-items:flex-start;gap:28px">
-    <div id="rtBox"><div id="rtBall"></div><div id="rtMsg">點這裡（或按 Enter）開始</div></div>
+    <div id="rtBox"><div id="rtBall"></div><div id="rtMsg">點這裡（或按輸入鍵）開始</div></div>
     <div class="side" style="flex:1">
       <div>1. 點一下開始，出現「準備……」</div>
       <div>2. 等<b style="color:var(--ball)">球出現</b>、畫面變綠</div>
-      <div>3. 馬上再點一下（或按 Enter）</div>
+      <div>3. 馬上再點一下（或按輸入鍵）</div>
       <div class="note">太早按會顯示「太早了」</div>
       <div style="font-weight:800">最近的成績（秒）：</div>
       <div class="hist" id="rtHist"></div>
@@ -165,7 +165,7 @@
   <div class="tag">光｜擊球點與看球・互動</div>
   <h2>打擊挑戰：你是打者，球朝你飛過來！</h2>
   <div class="row" id="numBtns" style="gap:10px">
-    <button class="btn sm" data-t="1.8">🐢 慢動作</button><button class="btn sm sel" data-t="0.66">⚾ 國中 100 km/h</button><button class="btn sm" data-t="0.46">🔥 職棒 145 km/h</button>
+    <button class="btn sm" data-t="1.8">🐢 慢動作</button><button class="btn sm sel" data-t="0.66">⚾ 國中 時速 100 公里</button><button class="btn sm" data-t="0.46">🔥 職棒 時速 145 公里</button>
     <button class="btn go" id="numGo" style="margin-left:12px">▶ 投球</button>
     <button class="btn" id="numSw" style="background:var(--ball);border-color:var(--ball);color:#fff">🏏 揮棒</button>
     <button class="btn" id="numAns">看答案</button>
@@ -373,7 +373,7 @@ function drawLoc(k){
 document.querySelectorAll('#locBtns .btn').forEach(b=>b.onclick=()=>drawLoc(b.dataset.l));
 
 /* ---------- 換頁設定 ---------- */
-Deck.onEnter={3:()=>update4(100),4:()=>rtSet('idle','點這裡（或按 Enter）開始'),5:()=>drawLoc('in')};
+Deck.onEnter={3:()=>update4(100),4:()=>rtSet('idle','點這裡（或按輸入鍵）開始'),5:()=>drawLoc('in')};
 Deck.onStep={1:s=>{vis(see,'s1',s>=1);vis(see,'s2',s>=2);vis(see,'s3',s>=3)}};
 document.querySelectorAll('.slide').forEach((sl,i)=>{if(sl.querySelector('.qgroup'))Deck.onStep[i]=Deck.quiz(i)});
 

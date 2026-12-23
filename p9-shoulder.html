@@ -32,7 +32,7 @@
   <div class="tag">P9</div>
   <div class="row" style="flex:1;gap:30px">
     <div class="ptitle" style="flex:0 0 700px">
-      <div class="unit">UNIT P9</div>
+      <div class="unit">單元 P9</div>
       <div class="big" style="font-size:100px">肩膀保護<br>訓練</div>
       <p class="lead">練好「煞車」和「砲台」，手臂才投得久</p>
     </div>
@@ -80,7 +80,7 @@
       <div class="key step" data-s="2" style="font-size:28px">車子跑得快，煞車要更好。<br>油門越練越強、煞車不練，最危險。</div>
     </div>
   </div>
-  <div class="src">參考：Fleisig 等 1995（PubMed 7778711）；Escamilla &amp; Andrews 2009（PubMed 19530752）</div>
+  <div class="src">參考的研究文獻，列在投手手冊「參考資料」</div>
 </section>
 
 <!-- 5 肩胛穩定 -->
@@ -167,7 +167,7 @@
 <script>
 const KEYS=["S1","S2","S3","S4","S5","S6"],EX=KEYS.map(k=>EXDATA[k]);
 const secs=buildExSlides(EX);
-$("#listS").innerHTML=KEYS.map(k=>`<div class="card"><svg viewBox="0 0 700 420" data-k="${k}"></svg><b>${k} ${EXDATA[k].name}</b><span>${EXDATA[k].en}</span></div>`).join("");
+$("#listS").innerHTML=KEYS.map(k=>`<div class="card"><svg viewBox="0 0 700 420" data-k="${k}"></svg><b>${k} ${EXDATA[k].name}</b></div>`).join("");
 /* ① 蹺蹺板 */
 let sawT=0,sawTo=0;
 function drawSaw(){const a=-sawT*9,r=a*Math.PI/180,cx=380,cy=230,L=300,dx=Math.cos(r)*L,dy=Math.sin(r)*L;

@@ -22,7 +22,7 @@
   <div class="tag">P8</div>
   <div class="row" style="flex:1;gap:30px">
     <div class="ptitle" style="flex:0 0 700px">
-      <div class="unit">UNIT P8</div>
+      <div class="unit">單元 P8</div>
       <div style="font-size:36px;color:var(--muted);font-weight:700">BC 動作圖鑑（二）</div>
       <div class="big" style="font-size:84px">髖部・旋轉<br>側向與落地</div>
       <p class="lead">14 個動作，從「穩」走到「轉」和「停」</p>
@@ -122,7 +122,7 @@
 const KEYS=['C1','C2','C3','C4','C5','D1','D2','D3','D4','D5','E1','E2','E3','E4'],EX=KEYS.map(k=>EXDATA[k]);
 const secs=buildExSlides(EX);
 const lists={listC:KEYS.slice(0,5),listD:KEYS.slice(5,10),listE:KEYS.slice(10)};
-for(const [id,ks] of Object.entries(lists))$('#'+id).innerHTML=ks.map(k=>`<div class="card"><svg viewBox="0 0 700 420" data-k="${k}"></svg><b>${k} ${EXDATA[k].name}</b><span>${EXDATA[k].en}</span></div>`).join('');
+for(const [id,ks] of Object.entries(lists))$('#'+id).innerHTML=ks.map(k=>`<div class="card"><svg viewBox="0 0 700 420" data-k="${k}"></svg><b>${k} ${EXDATA[k].name}</b></div>`).join('');
 const playList=id=>document.querySelectorAll('#'+id+' svg').forEach(s=>exPlay(s,EXDATA[s.dataset.k]));
 
 const ALL=[...document.querySelectorAll(".slide")];
