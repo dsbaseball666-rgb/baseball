@@ -93,6 +93,10 @@ td.m small{display:block;font-weight:400;color:var(--muted);white-space:normal}
 .phase dl{margin:0;display:grid;grid-template-columns:118px 1fr;gap:6px 10px;font-size:16px;line-height:1.6}
 .phase dt{font-weight:800;color:var(--navy)}
 .phase dd{margin:0}
+.exv{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
+.exc .bd{grid-template-columns:1fr}
+.exc ol{margin:0;padding-left:22px}
+.ok{color:var(--ok)}
 .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .strip div{text-align:center;font-size:14px;font-weight:700;color:var(--navy)}
 .strip svg{width:100%;background:#FBF8F2;border:1px solid var(--line);border-radius:8px}
@@ -114,6 +118,14 @@ td.m small{display:block;font-weight:400;color:var(--muted);white-space:normal}
   #bar .tt{font-size:15px}
 }
 @media print{
+  .exc{display:grid;grid-template-columns:52mm 1fr}
+  .exc .hd{grid-column:1/-1;padding:4px 12px}
+  .exc .hd .pn{flex-basis:32px;height:32px;font-size:15px}
+  .exc .hd h4{font-size:15pt}
+  .exv{grid-template-columns:1fr;align-content:start;padding:8px 0 8px 10px}
+  .exc .bd{padding:8px 12px}
+  .exc dl{font-size:10pt;line-height:1.45;grid-template-columns:22mm 1fr;gap:3px 8px}
+  .exc.phase{margin:8px 0}
   @page{size:A4;margin:14mm 12mm}
   body{background:#fff;font-size:11pt;line-height:1.6}
   #bar,.noprint{display:none!important}
@@ -165,14 +177,14 @@ td.m small{display:block;font-weight:400;color:var(--muted);white-space:normal}
       <li><a href="#ch1"><span class="n">第一章</span><span class="t">認識投手的身體：為什麼投手不能只訓練手臂？</span><span class="s">✔ 已完成</span></a></li>
       <li><a href="#ch2"><span class="n">第二章</span><span class="t">投手會使用哪些肌肉？（六大區域）</span><span class="s">✔ 已完成</span></a></li>
       <li><a href="#ch3"><span class="n">第三章</span><span class="t">投球六大動作階段</span><span class="s">✔ 已完成</span></a></li>
-      <li><a href="#ch4"><span class="n">第四章</span><span class="t">認識 BC 5B 核心與旋轉力學</span><span class="s">見 P6</span></a></li>
-      <li><a href="#ch5"><span class="n">第五章</span><span class="t">BC 訓練動作圖鑑（23 個動作）</span><span class="s">見 P7、P8</span></a></li>
-      <li><a href="#ch6"><span class="n">第六章</span><span class="t">投手肩膀保護訓練</span><span class="s">見 P9</span></a></li>
-      <li><a href="#ch7"><span class="n">第七章</span><span class="t">投手專項 BC 課表（含 45 分鐘示範課）</span><span class="s">見 P10</span></a></li>
-      <li><a href="#ch8"><span class="n">第八章</span><span class="t">BC 訓練與投球能力的關係</span><span class="s">見 P6、P10</span></a></li>
-      <li><a href="#ch9"><span class="n">第九章</span><span class="t">投球數紀錄與休息安排</span><span class="s">見 P11、投球數紀錄表</span></a></li>
-      <li><a href="#ch10"><span class="n">第十章</span><span class="t">投手訓練安全觀念</span><span class="s">見 P11、P12</span></a></li>
-      <li><a href="#ref"><span class="n">附錄</span><span class="t">參考資料</span><span class="s">隨章節增加</span></a></li>
+      <li><a href="#ch4"><span class="n">第四章</span><span class="t">認識 BC 5B 核心與旋轉力學</span><span class="s">✔ 已完成</span></a></li>
+      <li><a href="#ch5"><span class="n">第五章</span><span class="t">BC 訓練動作圖鑑（23 個動作）</span><span class="s">✔ 已完成</span></a></li>
+      <li><a href="#ch6"><span class="n">第六章</span><span class="t">投手肩膀保護訓練</span><span class="s">✔ 已完成</span></a></li>
+      <li><a href="#ch7"><span class="n">第七章</span><span class="t">投手專項 BC 課表（含 45 分鐘示範課）</span><span class="s">✔ 已完成</span></a></li>
+      <li><a href="#ch8"><span class="n">第八章</span><span class="t">BC 訓練與投球能力的關係</span><span class="s">✔ 已完成</span></a></li>
+      <li><a href="#ch9"><span class="n">第九章</span><span class="t">投球數紀錄與休息安排</span><span class="s">✔ 已完成</span></a></li>
+      <li><a href="#ch10"><span class="n">第十章</span><span class="t">投手訓練安全觀念</span><span class="s">✔ 已完成</span></a></li>
+      <li><a href="#ref"><span class="n">附錄</span><span class="t">參考資料</span><span class="s">出處與連結</span></a></li>
     </ol>
     <h3>圖片怎麼看</h3>
     <div class="legend">
@@ -278,14 +290,177 @@ td.m small{display:block;font-weight:400;color:var(--muted);white-space:normal}
   </div>
 </section>
 
-<!-- ================= 第四～十章（內容在投影片單元 P6–P12） ================= -->
-<section class="chapter" id="ch4"><div class="ccover"><div class="no">CHAPTER 4</div><h2>認識 BC 5B 核心與旋轉力學</h2><div class="q">動作品質 100% 優先於速度</div></div><div class="cbody"><p>本章內容在投影片單元：<a href="p6-bc5b.html">P6 BC 5B 與五大訓練方向</a>。</p></div></section>
-<section class="chapter" id="ch5"><div class="ccover"><div class="no">CHAPTER 5</div><h2>BC 訓練動作圖鑑</h2><div class="q">核心穩定・單腳穩定・髖部及下肢・旋轉・側向與力量吸收</div></div><div class="cbody"><p>本章內容在投影片單元：<a href="p7-bc1.html">P7 動作圖鑑（一）</a>、<a href="p8-bc2.html">P8 動作圖鑑（二）</a>。</p></div></section>
-<section class="chapter" id="ch6"><div class="ccover"><div class="no">CHAPTER 6</div><h2>投手肩膀保護訓練</h2></div><div class="cbody"><p>本章內容在投影片單元：<a href="p9-shoulder.html">P9 肩膀保護訓練</a>。</p></div></section>
-<section class="chapter" id="ch7"><div class="ccover"><div class="no">CHAPTER 7</div><h2>投手專項 BC 課表</h2></div><div class="cbody"><p>本章內容在投影片單元：<a href="p10-program.html">P10 訓練課表</a>。</p></div></section>
-<section class="chapter" id="ch8"><div class="ccover"><div class="no">CHAPTER 8</div><h2>BC 訓練與投球能力的關係</h2></div><div class="cbody"><p>本章內容在投影片單元：<a href="p6-bc5b.html">P6 BC 5B 與五大訓練方向</a>、<a href="p10-program.html">P10 訓練課表</a>。</p></div></section>
-<section class="chapter" id="ch9"><div class="ccover"><div class="no">CHAPTER 9</div><h2>投球數紀錄與休息安排</h2></div><div class="cbody"><p>本章內容在投影片單元：<a href="p11-safety.html">P11 訓練安全</a>、<a href="pitcher-record.html">投球數紀錄表</a>。</p></div></section>
-<section class="chapter" id="ch10"><div class="ccover"><div class="no">CHAPTER 10</div><h2>投手訓練安全觀念</h2></div><div class="cbody"><p>本章內容在投影片單元：<a href="p11-safety.html">P11 訓練安全</a>、<a href="p12-trouble.html">P12 疑難雜症</a>。</p></div></section>
+<!-- ================= 第四～十章 ================= -->
+<section class="chapter" id="ch4">
+  <div class="ccover"><div class="no">CHAPTER 4</div><h2>認識 BC 5B 核心與旋轉力學</h2><div class="q">動作品質 100% 優先於速度</div></div>
+  <div class="cbody">
+    <p class="note noprint">▶ 上課用投影片：<a href="p6-bc5b.html">P6 BC 5B 與五大訓練方向</a></p>
+    <h3>4-1　什麼是 BC 5B？</h3>
+    <p>BC 5B 是日本<b>矢田修</b>老師提出的訓練方法。他是 MLB 投手<b>山本由伸</b>長期合作的訓練老師，所以也被叫做「矢田流」。BC＝<b>Bio Cell（生體・細胞）</b>，5B 是五個英文字母 B 開頭的訓練主題。</p>
+    <div class="key">核心觀念：身體是連在一起的整體，不是一塊一塊分開的零件。</div>
+    <h3>4-2　官方的 5 個 B</h3>
+    <table><thead><tr><th>主題</th><th>內容摘要</th></tr></thead><tbody>
+      <tr><td class="m">BREATH<small>呼吸</small></td><td>用專用的呼吸管（B-TUBE），練習把氣吸到肚子深處。</td></tr>
+      <tr><td class="m">BAR<small>平衡桿</small></td><td>用平衡桿認識自己身體哪裡不平衡，找到身體的「中心」。</td></tr>
+      <tr><td class="m">BOARD<small>連動板</small></td><td>利用有高低差的板子，讓骨盆周圍緊繃的地方放鬆。</td></tr>
+      <tr><td class="m">BASE TRUNK<small>基礎軀幹</small></td><td>跨坐在器材上訓練骨盆，把重量集中到身體中心。</td></tr>
+      <tr><td class="m">BRIDGE<small>橋</small></td><td>不只是柔軟度：在保持重心的同時，把力量發揮到最大。</td></tr>
+    </tbody></table>
+    <p class="note">資料來源：BC 官方網站 kinetic-lab.com（本教材的中文摘要）。官方沒有公開每個動作的詳細做法，需要專用器材和老師指導，本教材不自己編造官方動作，只學它的觀念。</p>
+    <h3>4-3　本教材的五大訓練方向</h3>
+    <table><thead><tr><th>方向</th><th>意思</th><th>對應動作</th></tr></thead><tbody>
+      <tr><td class="m">① 身體穩定</td><td>手腳在動，軀幹不亂動</td><td>A 核心穩定</td></tr>
+      <tr><td class="m">② 單腳支撐</td><td>抬腿、跨步都是單腳</td><td>B 單腳穩定</td></tr>
+      <tr><td class="m">③ 核心控制</td><td>下肢的力量傳上來不漏掉</td><td>A 核心穩定、C 髖部及下肢</td></tr>
+      <tr><td class="m">④ 身體旋轉</td><td>骨盆先轉、軀幹再轉</td><td>D 旋轉能力</td></tr>
+      <tr><td class="m">⑤ 力量吸收與減速</td><td>投完要停得住、收得好</td><td>E 側向與落地</td></tr>
+    </tbody></table>
+    <div class="key navy">這五大方向是本教材的教學分類，不是 BC 5B 的官方定義。</div>
+    <h3>4-4　七個關鍵名詞</h3>
+    <div id="terms"></div>
+    <h3>4-5　練習的順序：先穩，再快</h3>
+    <table><thead><tr><th>順序</th><th>練什麼</th></tr></thead><tbody>
+      <tr><td class="m">① 穩定</td><td>姿勢站得穩、撐得住（A、B）</td></tr>
+      <tr><td class="m">② 控制</td><td>動作中也能控制（C、慢速的 D）</td></tr>
+      <tr><td class="m">③ 力量</td><td>加一點阻力和次數</td></tr>
+      <tr><td class="m">④ 速度</td><td>最後才加快：旋轉拋、跳躍（E）。疲勞時不做高速旋轉和跳躍。</td></tr>
+    </tbody></table>
+    <div class="ends">
+      <div class="box2 coach"><h5>🧢 教練提醒</h5><ul><li>講 BC 5B 時，分清楚「官方內容」和「本教材分類」。</li><li>官方器材動作需要受過訓練的老師指導，不要看影片自己模仿。</li></ul></div>
+      <div class="box2 player"><h5>⚾ 選手記住這件事</h5><ul><li>先學會「不轉」，才學會「轉」。</li><li>先穩，再控制，再力量，最後才速度。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="ccover"><div class="no">CHAPTER 5</div><h2>BC 訓練動作圖鑑</h2><div class="q">核心穩定・單腳穩定・髖部及下肢・旋轉・側向與力量吸收</div></div>
+  <div class="cbody">
+    <p class="note noprint">▶ 上課用投影片：<a href="p7-bc1.html">P7 動作圖鑑（一）</a>、<a href="p8-bc2.html">P8 動作圖鑑（二）</a></p>
+    <p>共 23 個動作，分成 A～E 五組。每個動作的第一張圖是<b>開始</b>、第二張圖是<b>做到底</b>。參考量是國中生的入門建議，請教練依選手程度調整。</p>
+    <div class="key">單腳動作左右都要做，比較弱的那邊多練一點。會痛就停。</div>
+    <div id="exBC"></div>
+  </div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="ccover"><div class="no">CHAPTER 6</div><h2>投手肩膀保護訓練</h2><div class="q">加速靠前面，煞車靠後面</div></div>
+  <div class="cbody">
+    <p class="note noprint">▶ 上課用投影片：<a href="p9-shoulder.html">P9 肩膀保護訓練</a></p>
+    <p>投球時手臂甩得很快，球出手後要靠肩膀後側的肌肉把手臂「煞住」。所以投手不能只練往前投的力量，也要練<b>肩袖和肩胛骨</b>，讓肩膀穩定、停得住。</p>
+    <div class="key navy">用輕的彈力帶，慢慢做、控制好。肩膀保護訓練不是比力氣，做到動作變形就停。</div>
+    <div id="exS"></div>
+    <h3>什麼時候做？</h3>
+    <table><thead><tr><th>日子</th><th>做什麼</th></tr></thead><tbody>
+      <tr><td class="m">投球前暖身</td><td>S3、S4、S6 各 1 組，叫醒肩膀</td></tr>
+      <tr><td class="m">非投球日</td><td>S1、S2、S3 各 1–2 組，放在課表後段</td></tr>
+      <tr><td class="m">投很多球後隔天</td><td>只做很輕的 S1、S2，以恢復為主</td></tr>
+    </tbody></table>
+    <div class="ends">
+      <div class="box2 coach"><h5>🧢 教練提醒</h5><ul><li>S1 外旋和 S2 內旋要搭配，不要只練內旋。</li><li>彈力帶寧可太輕，不要太重。</li></ul></div>
+      <div class="box2 player"><h5>⚾ 選手記住這件事</h5><ul><li>煞車和油門一樣重要。</li><li>肩膀會痛就停下來，告訴教練。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="ccover"><div class="no">CHAPTER 7</div><h2>投手專項 BC 課表</h2><div class="q">升級看動作品質，不看週數</div></div>
+  <div class="cbody">
+    <p class="note noprint">▶ 上課用投影片：<a href="p10-program.html">P10 訓練課表</a></p>
+    <h3>7-1　四個階段</h3>
+    <table><thead><tr><th>階段</th><th>動作</th><th>組數・休息</th><th>進階條件</th></tr></thead><tbody>
+      <tr><td class="m">① 基礎控制<small>約 3–4 週</small></td><td>A1、A2、A3、B1、C1、C2</td><td>2 組，8–10 次或 20–30 秒；休息 45–60 秒</td><td>每個動作都能用正確姿勢做完；單腳站立左右都穩</td></tr>
+      <tr><td class="m">② 力量建立<small>約 3–4 週</small></td><td>A4、A5、B2、B3、C3、C4、C5</td><td>2–3 組，每邊 8–12 次；休息約 60 秒</td><td>單腳動作左右都穩、膝蓋不往內倒；身體不被彈力帶拉轉</td></tr>
+      <tr><td class="m">③ 旋轉協調<small>約 3–4 週</small></td><td>D1（慢速）、D2、D3、D4、B4</td><td>2–3 組，每邊 6–8 次；休息 60–90 秒</td><td>水袋轉完水能很快停住；旋轉時頭和身體不晃</td></tr>
+      <tr><td class="m">④ 動作整合<small>約 3–4 週</small></td><td>D5、E1、E2、E3、E4</td><td>2–3 組，每邊 5–6 次；休息約 90 秒</td><td>落地都能停住 2–3 秒、左右差異變小；持續維持前三階段</td></tr>
+    </tbody></table>
+    <div class="key">不是時間到就升級，而是動作品質達到進階條件才往下一階段。新加入的選手，一律從 ① 開始。</div>
+    <h3>7-2　非投球日：45 分鐘示範課</h3>
+    <table><thead><tr><th>時間</th><th>段落</th><th>內容</th></tr></thead><tbody>
+      <tr><td class="m">8 分</td><td>暖身</td><td>慢跑、動態伸展（腿擺、弓箭步走、手臂畫圈）</td></tr>
+      <tr><td class="m">8 分</td><td>核心穩定</td><td>A 組選 3 個（例：A1、A3、A5）</td></tr>
+      <tr><td class="m">7 分</td><td>單腳穩定</td><td>B 組選 2–3 個（例：B1、B3）</td></tr>
+      <tr><td class="m">8 分</td><td>髖部下肢</td><td>C 組選 2–3 個（例：C1、C4、C3）</td></tr>
+      <tr><td class="m">7 分</td><td>旋轉／落地</td><td>依階段選 D 或 E 組 2 個（例：D2、E2）；很累時改做穩定動作</td></tr>
+      <tr><td class="m">5 分</td><td>肩膀保護</td><td>S1、S2、S3 各 1–2 組（輕彈力帶）</td></tr>
+      <tr><td class="m">2 分</td><td>收操</td><td>慢走、伸展、喝水，記錄今天的狀況</td></tr>
+    </tbody></table>
+    <h3>7-3　依投球量調整</h3>
+    <table><thead><tr><th>日子</th><th>BC 訓練怎麼做</th></tr></thead><tbody>
+      <tr><td class="m">投球日</td><td>只做暖身用的輕量動作（A 組 1–2 個、S3、S4、S6 各 1 組）。不做跳躍、醫療球、重的訓練。</td></tr>
+      <tr><td class="m">投很多球後隔天</td><td>以恢復為主：輕鬆的 A、B、C 組和伸展，很輕的 S1、S2。不做旋轉爆發和跳躍。</td></tr>
+      <tr><td class="m">非投球日</td><td>做完整的 45 分鐘課表，依選手所在的階段選動作。</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="ccover"><div class="no">CHAPTER 8</div><h2>BC 訓練與投球能力的關係</h2><div class="q">全身連起來，力量才傳得到手</div></div>
+  <div class="cbody">
+    <p class="note noprint">▶ 上課用投影片：<a href="p6-bc5b.html">P6 BC 5B 與五大訓練方向</a>、<a href="p10-program.html">P10 訓練課表</a></p>
+    <h3>8-1　五大方向用在投球的哪裡？</h3>
+    <p class="note">每個階段都需要不只一種能力，這裡列的是主要的方向（和第三章相同）。</p>
+    <div id="phaseMap"></div>
+    <h3>8-2　只練某一條肌肉，和整體連動訓練的不同</h3>
+    <table><thead><tr><th></th><th>只練某一條肌肉</th><th>本教材的整體連動訓練</th></tr></thead><tbody>
+      <tr><td class="m">想法</td><td>手臂有力，球就快</td><td>全身連起來，力量才傳得到手</td></tr>
+      <tr><td class="m">練法</td><td>固定一個關節，反覆練一個動作</td><td>穩定、單腳、旋轉、落地一起練</td></tr>
+      <tr><td class="m">重點</td><td>重量和次數</td><td>動作品質和控制，再慢慢加量</td></tr>
+      <tr><td class="m">對投球</td><td>局部變強，但不一定用得上</td><td>動作更協調、更穩；不保證球速一定變快</td></tr>
+    </tbody></table>
+    <div class="key navy">兩者不是互相排斥。國中階段先把「動作學好、全身連起來」，是比較安全的順序。</div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="ccover"><div class="no">CHAPTER 9</div><h2>投球數紀錄與休息安排</h2><div class="q">每天記錄，才算得出要休息幾天</div></div>
+  <div class="cbody">
+    <p class="note noprint">▶ 上課用投影片：<a href="p11-safety.html">P11 訓練安全</a></p>
+    <p class="noprint">🖨 每月紀錄用的空白表格：<a href="pitcher-record.html">投球數紀錄表（A4）</a></p>
+    <h3>9-1　投幾球，要休息幾天？（13–14 歲）</h3>
+    <table><thead><tr><th>一天的投球數</th><th>至少休息</th></tr></thead><tbody>
+      <tr><td class="m">1–20 球</td><td>0 天</td></tr>
+      <tr><td class="m">21–35 球</td><td>1 天</td></tr>
+      <tr><td class="m">36–50 球</td><td>2 天</td></tr>
+      <tr><td class="m">51–65 球</td><td>3 天</td></tr>
+      <tr><td class="m">66–95 球</td><td>4 天</td></tr>
+    </tbody></table>
+    <ul><li>一天最多 <b>95 球</b>。</li><li><b>不可以連續三天</b>上場投球，不管球數多少。</li><li>同一天<b>不投兩場</b>比賽。</li><li>不投球的時候，避免當捕手；不要同時參加好幾個球隊。</li></ul>
+    <h3>9-2　一整年怎麼安排？</h3>
+    <ul><li>一年至少 <b>4 個月</b>不投球，其中 2–3 個月要連續。</li><li>12 個月內不超過 <b>100 局</b>。</li><li>變化球：先把直球和變速球投穩定，再開始學。</li></ul>
+    <p class="note">資料來源：MLB／USA Baseball Pitch Smart 13–14 歲投球建議。</p>
+  </div>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="ccover"><div class="no">CHAPTER 10</div><h2>投手訓練安全觀念</h2><div class="q">能一直投下去，才是好投手</div></div>
+  <div class="cbody">
+    <p class="note noprint">▶ 上課用投影片：<a href="p11-safety.html">P11 訓練安全</a>、<a href="p12-trouble.html">P12 疑難雜症</a></p>
+    <h3>10-1　疲勞的徵兆</h3>
+    <ul><li>控球變差、球速明顯變慢</li><li>動作變形：手肘掉下來、身體太早打開</li><li>手臂很沉重，兩球之間需要休息更久</li></ul>
+    <p>出現這些情形就告訴教練，換下來休息。疲勞時繼續投，受傷風險會增加。</p>
+    <h3>10-2　「痠」和「痛」不一樣</h3>
+    <table><thead><tr><th></th><th>特徵</th></tr></thead><tbody>
+      <tr><td class="m">肌肉痠<small>通常是正常的</small></td><td>訓練後 1–2 天出現，整塊肌肉痠痠的，活動、休息後慢慢變好</td></tr>
+      <tr><td class="m">要停下來的痛</td><td>刺痛、尖銳的痛或在關節裡面；手肘內側、肩膀前後痛；手指發麻、使不上力；越投越痛，或休息也不會好</td></tr>
+    </tbody></table>
+    <h3>10-3　手肘痛（發炎）怎麼處理？</h3>
+    <ol><li><b>馬上停止投球</b>，不要「再投一局」。</li><li><b>告訴教練和家長</b>：哪裡痛、什麼時候開始、今天投了幾球。</li><li><b>冰敷、讓手肘休息</b>：冰袋外面包毛巾，一次約 15–20 分鐘。</li><li><b>給醫師檢查</b>：看骨科或運動醫學科，不要自己判斷「只是發炎」。</li><li><b>醫師同意才回來</b>：從短距離、少球數慢慢加，又痛就再停。</li></ol>
+    <div class="key">國中生骨頭還在長大：手肘內側痛，可能是骨頭的生長板受傷（俗稱「少棒肘」）。手肘外側痛也要檢查。</div>
+    <p><b>要盡快就醫：</b>腫或發熱、伸不直或彎不起來、會卡住、無名指和小指發麻、休息或晚上也痛、被球打到或跌倒後痛。</p>
+    <h3>10-4　暖身、收操與恢復</h3>
+    <ul><li><b>投球前</b>：慢跑 → 動態伸展 → 肩膀喚醒（S3、S4、S6）→ 短距離傳球 → 投球。</li><li><b>投完後</b>：慢走 → 伸展 → 補水、記錄球數和身體感覺。</li><li><b>睡眠</b>：13–18 歲建議每晚睡 8–10 小時。</li><li><b>營養</b>：三餐有主食、蛋白質、蔬菜水果；營養補充品先和家長、醫師討論。</li></ul>
+    <h3>10-5　疑難雜症</h3>
+    <table><thead><tr><th>問題</th><th>可能的原因</th><th>可以練</th></tr></thead><tbody>
+      <tr><td class="m">手舉不高<small>引臂時手肘掉下來</small></td><td>上背轉不動、肩胛骨不會往上轉、手太晚拉起來、身體太早打開、累了</td><td>S5、S6、S3；落地停格、毛巾投球、胸口慢一點開</td></tr>
+      <tr><td class="m">跨步不穩</td><td>單腳站不穩、臀部沒力、跨太大步、方向不對、核心沒撐住、累了</td><td>B1、B4、E2、C3；抬腿停 2 秒、地上畫線、跨步落地停住</td></tr>
+    </tbody></table>
+    <div class="key">如果是「會痛」才舉不高，不是動作問題：先停止投球，照 10-3 處理。</div>
+    <div class="ends">
+      <div class="box2 coach"><h5>🧢 教練提醒</h5><ul><li>每位投手都記錄球數，照休息天數安排。</li><li>選手說會痛，立刻停止，並通知家長。</li></ul></div>
+      <div class="box2 player"><h5>⚾ 選手記住這件事</h5><ul><li>痛就停，說出來。</li><li>暖身、睡飽、吃好，是訓練的一部分。</li></ul></div>
+    </div>
+  </div>
+</section>
 
 <!-- ================= 參考資料 ================= -->
 <section class="chapter" id="ref">
@@ -297,12 +472,14 @@ td.m small{display:block;font-weight:400;color:var(--muted);white-space:normal}
       <li>Fleisig GS, Andrews JR, et al. (1995). Kinetics of baseball pitching with implications about injury mechanisms. <i>Am J Sports Med</i>, 23(2). <a href="https://pubmed.ncbi.nlm.nih.gov/7778711/">PubMed 7778711</a>　—　投球階段與肩肘受力（第一、三章）</li>
       <li>DiGiovine NM, Jobe FW, et al. (1992). An electromyographic analysis of the upper extremity in pitching. <i>J Shoulder Elbow Surg</i>, 1(1). <a href="https://pubmed.ncbi.nlm.nih.gov/22958966/">PubMed 22958966</a>　—　各階段上肢肌肉活動（第二、三章）</li>
       <li>Escamilla RF, Andrews JR. (2009). Shoulder muscle recruitment patterns and related biomechanics during upper extremity sports. <i>Sports Med</i>, 39(7). <a href="https://pubmed.ncbi.nlm.nih.gov/19530752/">PubMed 19530752</a>　—　肩袖、肩胛肌群在各階段的工作（第二、三章）</li>
-      <li>Reinold MM, Gill TJ. (2010). Current concepts in the evaluation and treatment of the shoulder in overhead throwing athletes, part 2. <i>Sports Health</i>, 2(2). <a href="https://pubmed.ncbi.nlm.nih.gov/23015928/">PubMed 23015928</a>・<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445082/">全文</a>　—　投手肩膀保護（第六章會再引用）</li>
+      <li>Reinold MM, Gill TJ. (2010). Current concepts in the evaluation and treatment of the shoulder in overhead throwing athletes, part 2. <i>Sports Health</i>, 2(2). <a href="https://pubmed.ncbi.nlm.nih.gov/23015928/">PubMed 23015928</a>・<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445082/">全文</a>　—　投手肩膀保護（第六章）</li>
       <li>Wilk KE, Obma P, et al. (2009). Shoulder injuries in the overhead athlete. <i>J Orthop Sports Phys Ther</i>, 39(2). <a href="https://pubmed.ncbi.nlm.nih.gov/19194026/">PubMed 19194026</a></li>
-      <li>Fleisig GS, Andrews JR, et al. (2011). Risk of serious injury for young baseball pitchers: a 10-year prospective study. <i>Am J Sports Med</i>, 39(2). <a href="https://pubmed.ncbi.nlm.nih.gov/21098816/">PubMed 21098816</a>　—　青少年投球量與受傷（第十章會再引用）</li>
+      <li>Fleisig GS, Andrews JR, et al. (2011). Risk of serious injury for young baseball pitchers: a 10-year prospective study. <i>Am J Sports Med</i>, 39(2). <a href="https://pubmed.ncbi.nlm.nih.gov/21098816/">PubMed 21098816</a>　—　青少年投球量與受傷（第十章）</li>
     </ol>
-    <h3>青少年投球指引</h3>
+    <h3>青少年投球指引與健康</h3>
     <ol class="ref">
+      <li>Klingele KE, Kocher MS. (2002). Little league elbow: valgus overload injury in the paediatric athlete. <i>Sports Med</i>, 32(15). <a href="https://pubmed.ncbi.nlm.nih.gov/12457420/">PubMed 12457420</a>　—　少棒肘（第十章）</li>
+      <li>Paruthi S, et al. (2016). 美國睡眠醫學會兒童青少年睡眠建議. <a href="https://pubmed.ncbi.nlm.nih.gov/27250809/">PubMed 27250809</a>　—　睡眠（第十章）</li>
       <li>MLB × USA Baseball. Pitch Smart：13–14 歲投球建議. <a href="https://www.mlb.com/pitch-smart/pitching-guidelines/ages-13-14">mlb.com/pitch-smart</a></li>
       <li>American Sports Medicine Institute（ASMI）. <a href="https://asmi.org/">asmi.org</a></li>
     </ol>
@@ -320,6 +497,8 @@ td.m small{display:block;font-weight:400;color:var(--muted);white-space:normal}
 </main>
 
 <script src="lib/pitcher.js"></script>
+<script src="lib/exfig.js"></script>
+<script src="lib/exdata.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const GRAY=n=>`https://commons.wikimedia.org/wiki/Special:FilePath/Gray${n}.png?width=500`;
@@ -469,6 +648,41 @@ $('#phases').innerHTML=PH.map((p,i)=>`
       </dl>
     </div>
   </div>`).join('');
+
+/* ---------- 第四章：名詞；第八章：六階段對應 ---------- */
+const tbl=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(q=>`<tr>${q.map((c,i)=>`<td${i?'':' class="m"'}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+$('#terms').innerHTML=tbl(['名詞','意思','投球時','可以練'],[
+  ['核心穩定<small>Core Stability</small>','手腳在動時，軀幹和骨盆保持穩定。','抬腿、跨步時身體不晃，力量才傳得上去。','A1 死蟲式、A3 棒式'],
+  ['抗旋轉<small>Anti-rotation</small>','有外力想讓身體轉，你控制住不讓它轉。','在「還不該轉」的時候，骨盆和肩膀先不打開。','A5 抗旋轉推、D4 半跪姿抗旋轉'],
+  ['旋轉爆發力<small>Rotational Power</small>','依照「腳 → 髖 → 軀幹 → 手」的順序快速轉動。','前腳落地後骨盆先轉、軀幹再轉，把力量送到手。','D1 水袋上下轉、D5 醫療球旋轉拋'],
+  ['離心控制<small>Eccentric Control</small>','肌肉一邊被拉長、一邊出力，像慢慢踩煞車。','前腳落地吸收衝力；出手後肩膀後側幫手臂減速。','B3 單腳蹲（慢慢蹲下）'],
+  ['單腳穩定<small>Single-leg Stability</small>','只用一隻腳時，骨盆水平、膝蓋對準腳尖。','抬腿時軸心腳、落地後前腳，都是單腳在撐。','B1 單腳站立、B2 單腳髖鉸鏈'],
+  ['髖與胸椎活動度<small>Hip & T-spine Mobility</small>','髖關節和上背（胸椎）能轉得夠、動得順。','這兩個地方太緊，手臂就要多甩來補，容易受傷。','C5 側向跨步、D3 站姿軀幹旋轉'],
+  ['減速<small>Deceleration</small>','把很快的動作安全地停下來。','球出手後，手臂和身體要一起把速度「收」掉。','E2 側向跳躍落地控制、E3 單腳落地平衡'],
+]);
+$('#phaseMap').innerHTML=tbl(['階段','身體在做什麼','訓練方向'],PH.map((p,i)=>[`${i+1}. ${p.zh}`,p.job,p.bc.map(b=>`<span class="tag o">${b}</span>`).join('')]));
+
+/* ---------- 第五、六章：動作卡（和投影片共用 EXDATA） ---------- */
+const exCard=e=>`<div class="phase exc">
+    <div class="hd"><span class="pn">${e.code}</span><h4>${e.name}　<small>${e.en}</small></h4></div>
+    <div class="exv">${[0,.6].map(t=>`<svg viewBox="0 0 700 420" data-ex="${e.code}" data-t="${t}"></svg>`).join('')}</div>
+    <div class="bd"><dl>
+      <dt>訓練目的</dt><dd>${e.goal}</dd>
+      <dt>使用肌群</dt><dd>${e.mus.join('、')}</dd>
+      <dt>正確動作</dt><dd><ol>${e.steps.map(x=>`<li>${x}</li>`).join('')}</ol></dd>
+      <dt>常見錯誤</dt><dd>${e.err.map(x=>`<div><span style="color:#D0263A">✗</span> ${x}</div>`).join('')}</dd>
+      <dt>為什麼要練</dt><dd>${e.why}</dd>
+      <dt>參考量</dt><dd><b>${e.dose}</b></dd>
+    </dl></div>
+  </div>`;
+const group=k=>Object.values(EXDATA).filter(e=>e.code[0]===k).map(exCard).join('');
+$('#exBC').innerHTML=[['A','核心穩定'],['B','單腳穩定'],['C','髖部及下肢'],['D','旋轉能力'],['E','側向力量及力量吸收']].map(([k,n])=>`<h3>${k}　${n}</h3>${group(k)}`).join('');
+$('#exS').innerHTML=group('S');
+document.querySelectorAll('svg[data-ex]').forEach(v=>exDraw(v,EXDATA[v.dataset.ex],+v.dataset.t));
+
+/* 手機：三欄以上的表格改成一張一張的卡片 */
+document.querySelectorAll('.cbody table:not(.mus)').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);if(h.length<3)return;
+  t.classList.add('mus');t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{c.dataset.l=h[i]}))});
 
 /* 列印時把提示詞展開 */
 addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));

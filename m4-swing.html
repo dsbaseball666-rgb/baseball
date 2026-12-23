@@ -626,7 +626,8 @@ document.querySelectorAll('.rate').forEach(b=>b.onclick=()=>{vid.playbackRate=+b
 vid.addEventListener('loadedmetadata',()=>{const s=document.querySelector('.rate.sel');vid.playbackRate=+s.dataset.rate});
 
 /* 自動載入 photos 資料夾裡的影片或照片 */
-(()=>{const t=document.createElement('video');
+(()=>{if(location.protocol==='https:')return; // 網站上沒有 photos 資料夾
+  const t=document.createElement('video');
   t.onloadedmetadata=()=>showMedia('video','photos/m4-swing.mp4');
   t.onerror=()=>{const im=new Image();im.onload=()=>showMedia('image','photos/m4-swing.jpg');im.src='photos/m4-swing.jpg'};
   t.preload='metadata';t.src='photos/m4-swing.mp4'})();
